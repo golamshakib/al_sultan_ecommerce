@@ -1,4 +1,4 @@
-
+// ignore_for_file: file_names
 
 import 'dart:developer';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,7 +32,6 @@ class AuthService {
       log('Error saving token: $e');
     }
   }
-
 
   static Future<void> logoutUser() async {
     try {

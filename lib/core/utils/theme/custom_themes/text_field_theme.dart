@@ -25,7 +25,7 @@ class AppTextFormFieldTheme {
       labelStyle: TextStyle(fontSize: 14, color: labelColor),
       hintStyle: TextStyle(fontSize: 14, color: hintColor),
       errorStyle: TextStyle(fontSize: 12, color: errorColor),
-      floatingLabelStyle: TextStyle(color: labelColor.withOpacity(0.8)),
+      floatingLabelStyle: TextStyle(color: labelColor.withAlpha(204)),
       border: OutlineInputBorder(
         borderRadius: borderRadius,
         borderSide: BorderSide(color: borderColor),
@@ -51,36 +51,42 @@ class AppTextFormFieldTheme {
   }
 
   static final InputDecorationTheme lightInputDecorationTheme =
-  _baseInputDecorationTheme(
-    labelColor: Colors.black,
-    hintColor: Colors.black54,
-    errorColor: Colors.red,
-    focusedErrorColor: Colors.orange,
-    prefixIconColor: Colors.grey,
-    suffixIconColor: Colors.grey,
-    borderColor: Colors.grey,
-    enabledBorderColor: Colors.grey,
-    focusedBorderColor: Colors.black,
-    errorBorderColor: Colors.red,
-    focusedErrorBorderColor: Colors.orange,
-    borderRadius: BorderRadius.circular(14),
-    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-  );
+      _baseInputDecorationTheme(
+        labelColor: Colors.black,
+        hintColor: Colors.black54,
+        errorColor: Colors.red,
+        focusedErrorColor: Colors.orange,
+        prefixIconColor: Colors.grey,
+        suffixIconColor: Colors.grey,
+        borderColor: Colors.grey,
+        enabledBorderColor: Colors.grey,
+        focusedBorderColor: Colors.black,
+        errorBorderColor: Colors.red,
+        focusedErrorBorderColor: Colors.orange,
+        borderRadius: BorderRadius.circular(14),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 16,
+        ),
+      );
 
   static final InputDecorationTheme darkInputDecorationTheme =
-  _baseInputDecorationTheme(
-    labelColor: Colors.white,
-    hintColor: Colors.white70,
-    errorColor: Colors.redAccent,
-    focusedErrorColor: Colors.orangeAccent,
-    prefixIconColor: Colors.grey,
-    suffixIconColor: Colors.grey,
-    borderColor: Colors.grey,
-    enabledBorderColor: Colors.grey,
-    focusedBorderColor: Colors.white,
-    errorBorderColor: Colors.redAccent,
-    focusedErrorBorderColor: Colors.orangeAccent,
-    borderRadius: BorderRadius.circular(14),
-    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-  );
+      _baseInputDecorationTheme(
+        labelColor: Colors.white,
+        hintColor: Colors.white70,
+        errorColor: Colors.redAccent,
+        focusedErrorColor: Colors.orangeAccent,
+        prefixIconColor: Colors.grey,
+        suffixIconColor: Colors.grey,
+        borderColor: Colors.grey,
+        enabledBorderColor: Colors.grey,
+        focusedBorderColor: Colors.white,
+        errorBorderColor: Colors.redAccent,
+        focusedErrorBorderColor: Colors.orangeAccent,
+        borderRadius: BorderRadius.circular(14),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 16,
+        ),
+      );
 }
