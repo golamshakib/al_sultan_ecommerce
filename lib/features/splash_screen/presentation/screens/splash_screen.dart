@@ -1,34 +1,22 @@
+import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
-
-import '../../../../core/utils/constants/app_colors.dart';
-import '../../../../core/utils/constants/app_sizes.dart';
 import '../../../../core/utils/constants/logo_path.dart';
 import '../../controllers/splash_controller.dart';
 
 class SplashScreen extends StatelessWidget {
   SplashScreen({super.key});
-  final controller = Get.put(SplashController());
+  final controller = Get.find<SplashController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
+      backgroundColor: Color(0xff10222E),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Spacer(),
-            SizedBox(height:  getHeight(70)),
-            Image.asset(LogoPath.appLogo, height: 54, width: 254,),
-            Spacer(),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 70.0),
-              child: SpinKitCircle(size: 60, color: AppColors.textWhite),
-            ),
-          ],
+          children: [Image.asset(LogoPath.logo, height: 200.h, width: 200.w)],
         ),
       ),
     );

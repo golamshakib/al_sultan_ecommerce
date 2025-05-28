@@ -6,8 +6,9 @@ import 'package:get/get.dart';
 import 'core/bindings/controller_binder.dart';
 import 'core/utils/constants/app_sizer.dart';
 import 'core/utils/constants/app_sizes.dart';
+import 'core/utils/constants/app_translations.dart';
 import 'core/utils/theme/theme.dart';
-
+import 'features/language/controller/language_controller.dart';
 
 class PlatformUtils {
   static bool get isIOS =>
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LanguageController languageController = Get.put(LanguageController());
     AppSizes().init(context);
     return Sizer(
       builder: (context, orientation, deviceType) {
@@ -34,10 +36,18 @@ class MyApp extends StatelessWidget {
           darkTheme: _getDarkTheme(),
           defaultTransition:
               PlatformUtils.isIOS ? Transition.cupertino : Transition.fade,
-          locale: Get.deviceLocale,
-          builder: (context, child) => PlatformUtils.isIOS
-              ? CupertinoTheme(data: const CupertinoThemeData(), child: child!)
-              : child!,
+          builder:
+              (context, child) =>
+                  PlatformUtils.isIOS
+                      ? CupertinoTheme(
+                        data: const CupertinoThemeData(),
+                        child: child!,
+                      )
+                      : child!,
+          // locale: const Locale('en', 'US'),
+          translations: AppTranslations(),
+          locale: Locale(languageController.language.value),
+          fallbackLocale: const Locale('en', 'US'),
         );
       },
     );
