@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // Brand Colors
-  static const Color primary = Color(0xFF1E3A5F);
+  static const Color primary = Color(0xFFFE6421);
   static const Color secondary = Color(0xFFFEC601);
   static const Color scaffoldBackgroundColor = Color(0xFFFEC601);
   static const Color accent = Color(0xFF89A7FF);
@@ -15,18 +15,12 @@ class AppColors {
   static const Gradient linearGradient = LinearGradient(
     begin: Alignment(0.0, 0.0),
     end: Alignment(0.707, -0.707),
-    colors: [
-      Color(0xfffffa9e),
-      Color(0xFFFAD0C4),
-      Color(0xFFFAD0C4),
-    ],
+    colors: [Color(0xfffffa9e), Color(0xFFFAD0C4), Color(0xFFFAD0C4)],
   );
 
-
-
   // Text Colors
-  static const Color textPrimary = Color(0xFF212121);
-  static const Color textSecondary = Color(0xFF757575);
+  static const Color textPrimary = Color(0xff141414);
+  static const Color textSecondary = Color(0xffFF4D00);
   static const Color textWhite = Color(0xFFFFFFFF);
 
   // Background Colors

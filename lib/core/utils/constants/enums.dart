@@ -1,6 +1,7 @@
-
 enum TextSizes { small, medium, large }
+
 enum OrderStatus { processing, shipped, delivered }
+
 enum PaymentMethods {
   paypal,
   googlePay,
@@ -9,5 +10,8 @@ enum PaymentMethods {
   masterCard,
   creditCard,
   razorPay,
-  paytm
+  paytm,
 }
+
+// ignore: constant_identifier_names
+enum Role { SELLER, BUYER }
