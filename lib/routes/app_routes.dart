@@ -15,8 +15,8 @@ class AppRoute {
 
   static List<GetPage> routes = [
     GetPage(name: init, page: () => SplashScreen()),
-    GetPage(name: loginScreen, page: () => const LoginScreen()),
-    GetPage(name: signUpScreen, page: () => const SignUpScreen()),
+    GetPage(name: loginScreen, page: () => LoginScreen()),
+    GetPage(name: signUpScreen, page: () => SignUpScreen()),
     GetPage(name: onboardingScreen, page: () => OnboardingScreen()),
     GetPage(name: onboardingTwoScreen, page: () => OnboardingTwoScreen()),
   ];

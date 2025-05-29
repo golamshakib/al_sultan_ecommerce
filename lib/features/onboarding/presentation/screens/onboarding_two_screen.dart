@@ -45,14 +45,14 @@ class OnboardingTwoScreen extends StatelessWidget {
                 SizedBox(height: 40.h),
                 CustomButton(
                   onPressed: () {
-                    Get.toNamed(AppRoute.loginScreen, arguments: Role.BUYER);
+                    Get.toNamed(AppRoute.loginScreen, arguments: arguments);
                   },
                   title: AppText.login.tr,
                 ),
                 SizedBox(height: 20.h),
                 CustomButton(
                   onPressed: () {
-                    Get.toNamed(AppRoute.signUpScreen, arguments: Role.SELLER);
+                    Get.toNamed(AppRoute.signUpScreen, arguments: arguments);
                   },
                   title: AppText.register.tr,
                   buttonColor: AppColors.textWhite,
