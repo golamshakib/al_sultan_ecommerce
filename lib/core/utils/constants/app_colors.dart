@@ -5,7 +5,8 @@ class AppColors {
 
   // Brand Colors
   static const Color primary = Color(0xFFFE6421);
-  static const Color secondary = Color(0xFFFEC601);
+  static const Color secondary = Color(0xff666666);
+  static const Color third = Color(0xffFFB899);
   static const Color scaffoldBackgroundColor = Color(0xFFFEC601);
   static const Color accent = Color(0xFF89A7FF);
   static const Color black = Colors.black;
@@ -19,7 +20,7 @@ class AppColors {
   );
 
   // Text Colors
-  static const Color textPrimary = Color(0xff141414);
+  static const Color textPrimary = Color(0xff191919);
   static const Color textSecondary = Color(0xffFF4D00);
   static const Color textWhite = Color(0xFFFFFFFF);
 

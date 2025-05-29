@@ -13,4 +13,24 @@ class AppText {
   static const String arabic = "arabic";
   static const String buyer = "buyer";
   static const String seller = "seller";
+  static const String buyerLoginTitle = "buyerLoginTitle";
+  static const String sellerLoginTitle = "sellerLoginTitle";
+  static const String noAccount = "noAccount";
+  static const String signUp = "signUp";
+  static const String email = "email";
+  static const String or = "or";
+  static const String phone = "phone";
+  static const String enter = "enter";
+  static const String number = "number";
+  static const String password = "password";
+  static const String enterPassword = "enterPassword";
+  static const String remember = "remember";
+  static const String forget = "forget";
+
+  ///
+  static const String confirm = "confirm";
+  static const String buyerSingUpTitle = "buyerSingUpTitle";
+  static const String sellerSingUpTitle = "sellerSingUpTitle";
+  static const String haveAccount = "haveAccount";
+  static const String name = "name";
 }

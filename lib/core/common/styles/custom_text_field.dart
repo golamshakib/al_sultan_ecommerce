@@ -62,10 +62,11 @@ class CustomTextField extends StatelessWidget {
       minLines: minLine,
       readOnly: readOnly,
       keyboardType: keyboardType,
-      obscureText: isPasswordField ? !(isPasswordVisible ?? false) : false,
+      obscureText: obscureText,
       controller: controller,
-      style: style ??
-          GoogleFonts.inter(
+      style:
+          style ??
+          GoogleFonts.outfit(
             color: AppColors.black,
             fontSize: 16.sp,
             height: 20.h / 14.h,
@@ -73,21 +74,24 @@ class CustomTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         prefixIcon: prefixIcon,
-        suffixIcon: isPasswordField
-            ? IconButton(
-                icon: Icon(
-                  isPasswordVisible ?? false
-                      ? Icons.visibility
-                      : Icons.visibility_off,
-                  color: const Color.fromRGBO(99, 111, 133, 1),
-                ),
-                onPressed: togglePasswordVisibility,
-              )
-            : suffix,
-        hintStyle: hintStyle ??
-            GoogleFonts.inter(
-              color: Color(0xFFA0A0A0),
+        suffixIcon:
+            isPasswordField
+                ? IconButton(
+                  icon: Icon(
+                    isPasswordVisible ?? false
+                        ? Icons.visibility
+                        : Icons.visibility_off,
+                    color: const Color.fromRGBO(99, 111, 133, 1),
+                  ),
+                  onPressed: togglePasswordVisibility,
+                )
+                : suffix,
+        hintStyle:
+            hintStyle ??
+            GoogleFonts.outfit(
+              color: Color(0xFF808080),
               fontSize: 16.sp,
+              fontWeight: FontWeight.w500,
               height: 20.h / 14.h,
             ),
         fillColor: fillColor ?? Colors.white,
@@ -107,7 +111,7 @@ class CustomTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
         ),
         contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 12.w),
-        errorStyle: GoogleFonts.inter(
+        errorStyle: GoogleFonts.outfit(
           color: Colors.redAccent,
           fontSize: 12.sp,
           fontWeight: FontWeight.w500,

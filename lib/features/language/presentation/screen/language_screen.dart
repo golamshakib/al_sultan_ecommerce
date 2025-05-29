@@ -46,7 +46,8 @@ class LanguageScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          fontWeight: FontWeight.w700,
+          isOutfit: true,
+          fontWeight: FontWeight.w600,
           text: AppText.languageTitle.tr,
           fontSize: 24.sp,
           color: AppColors.textPrimary,
@@ -82,13 +83,14 @@ class LanguageScreen extends StatelessWidget {
             ),
           ),
           child: CustomText(
+            isOutfit: true,
             text: language,
             color:
                 controller.selectedLanguage.value == value
                     ? AppColors.white
-                    : const Color(0xff636F85),
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
+                    : AppColors.textPrimary,
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),

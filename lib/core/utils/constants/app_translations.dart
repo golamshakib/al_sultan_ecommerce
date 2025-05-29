@@ -19,6 +19,26 @@ class AppTranslations extends Translations {
       AppText.onborading2Title: "Unlock a Better Experience",
       AppText.onborading2Subtitle:
           "Access Personalized Recommendations & Live Updates",
+      AppText.buyerLoginTitle: "Log In to Your Buyer Account",
+      AppText.sellerLoginTitle: "Log In to Your Seller Account",
+      AppText.noAccount: "Don’t have an account?",
+      AppText.signUp: "Sign Up",
+      AppText.email: "Email",
+      AppText.or: "or",
+      AppText.phone: "Phone",
+      AppText.enter: "Enter your",
+      AppText.number: "number",
+      AppText.password: "Password",
+      AppText.enterPassword: "Enter your password",
+      AppText.remember: "Remember me",
+      AppText.forget: "Forget Password?",
+
+      ///
+      AppText.confirm: "Confirm",
+      AppText.buyerSingUpTitle: "Create Your Buyer Account",
+      AppText.sellerSingUpTitle: "Create Your Seller Account",
+      AppText.haveAccount: "Already have an account?",
+      AppText.name: "Name",
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -34,6 +54,26 @@ class AppTranslations extends Translations {
       AppText.seller: "كن بائعًا",
       AppText.onborading2Title: "احصل على تجربة أفضل",
       AppText.onborading2Subtitle: "الوصول إلى توصيات مخصصة وتحديثات مباشرة",
+      AppText.buyerLoginTitle: "تسجيل الدخول إلى حساب المشتري الخاص بك",
+      AppText.sellerLoginTitle: "تسجيل الدخول إلى حساب البائع الخاص بك",
+      AppText.noAccount: "ليس لديك حساب؟",
+      AppText.signUp: "تسجيل",
+      AppText.email: "البريد الإلكتروني",
+      AppText.or: "أو",
+      AppText.phone: "الهاتف",
+      AppText.enter: "أدخل رقمك",
+      AppText.number: "رقم",
+      AppText.password: "كلمة المرور",
+      AppText.enterPassword: "أدخل كلمة مرورك",
+      AppText.remember: "تذكرني",
+      AppText.forget: "نسيت كلمة المرور؟",
+
+      ///
+      AppText.confirm: "تأكيد",
+      AppText.buyerSingUpTitle: "أنشئ حساب المشتري",
+      AppText.sellerSingUpTitle: "أنشئ حساب البائع",
+      AppText.haveAccount: "هل لديك حساب بالفعل؟",
+      AppText.name: "الاسم",
     },
   };
 }
