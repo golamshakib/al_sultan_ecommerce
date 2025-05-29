@@ -37,7 +37,7 @@ class CustomButton extends StatelessWidget {
           color: buttonColor is Color ? buttonColor : AppColors.primary,
           // Default color if no gradient is passed
           borderRadius: BorderRadius.circular(radius),
-          // border: Border.all(width: 1, color: borderColor ?? AppColors.primary),
+          border: Border.all(width: 1, color: borderColor ?? AppColors.primary),
         ),
         child: Center(
           child: Row(

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:al_sultan_ecommerce/core/common/styles/custom_button.dart';
 import 'package:al_sultan_ecommerce/core/common/styles/custom_text.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
@@ -61,8 +62,34 @@ class OtpScreen extends StatelessWidget {
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
             ),
-            SizedBox(height: 68.h),
+            SizedBox(height: 8.h),
             VerifyBox(),
+            Spacer(),
+            CustomButton(
+              onPressed:
+                  isSignup == true
+                      ? arguments == Role.SELLER
+                          ? () {
+                            Get.toNamed(
+                              AppRoute.locationScreen,
+                              arguments: arguments,
+                            );
+                          }
+                          : () {}
+                      : () {
+                        Get.toNamed(
+                          AppRoute.resetPasswordScreen,
+                          arguments: arguments,
+                        );
+                      },
+              title: AppText.next.tr,
+              buttonColor: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.third, AppColors.primary],
+              ),
+            ),
+            SizedBox(height: 16.h),
           ],
         ),
       ),

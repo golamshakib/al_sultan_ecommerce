@@ -1,4 +1,5 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -28,10 +29,10 @@ class VerifyBox extends StatelessWidget {
               borderRadius: BorderRadius.circular(4.h),
               fieldHeight: 49.h,
               fieldWidth: 48.w,
-              activeFillColor: Color(0xffE8E8E8),
+              activeFillColor: AppColors.primary,
               selectedFillColor: Color(0xffE8E8E8),
               inactiveFillColor: Colors.white,
-              activeColor: Color(0xffE8E8E8),
+              activeColor: AppColors.primary,
               selectedColor: Color(0xffE8E8E8),
               inactiveColor: Color(0xffE8E8E8),
               inactiveBorderWidth: 1.5.w,
@@ -54,20 +55,24 @@ class VerifyBox extends StatelessWidget {
                     ? GestureDetector(
                       onTap: () {
                         // controller.resendOtp();
+                        controller.startTimer();
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           CustomText(
-                            text: 'Didn’t receive a code? ',
-                            fontSize: 12.sp,
+                            isOutfit: true,
+                            text: AppText.receiveCode.tr,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w500,
                             color: Color(0xff696969),
                           ),
                           CustomText(
-                            text: 'Request again',
-                            fontSize: 12.sp,
+                            isOutfit: true,
+                            text: AppText.requestAgain.tr,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w500,
+                            color: AppColors.primary,
                           ),
                         ],
                       ),
@@ -76,16 +81,19 @@ class VerifyBox extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CustomText(
-                          text: 'Didn’t receive a code? ',
-                          fontSize: 12.sp,
+                          isOutfit: true,
+                          text: AppText.receiveCode.tr,
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.w500,
                           color: Color(0xff696969),
                         ),
                         CustomText(
+                          isOutfit: true,
                           text:
-                              'Resend code in 00:${controller.start.value.toString().padLeft(2, '0')}',
-                          fontSize: 12.sp,
+                              '${AppText.resendCode.tr} 00:${controller.start.value.toString().padLeft(2, '0')}',
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.w500,
+                          color: AppColors.primary,
                         ),
                       ],
                     ),

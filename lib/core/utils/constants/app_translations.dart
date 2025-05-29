@@ -8,7 +8,7 @@ class AppTranslations extends Translations {
       AppText.onboradingTitle: "Get the Best Experience",
       AppText.onboradingSubtitle:
           "Allow access to get personalized service recommendations and real-time updates.",
-      AppText.login: "Log in",
+      AppText.login: "Log In",
       AppText.register: "Register",
       AppText.languageTitle: 'Choose Your Preferred Language',
       AppText.next: 'Next',
@@ -31,7 +31,7 @@ class AppTranslations extends Translations {
       AppText.password: "Password",
       AppText.enterPassword: "Enter your password",
       AppText.remember: "Remember me",
-      AppText.forget: "Forget Password?",
+      AppText.forget: "Forget Password",
 
       /// sing up
       AppText.confirm: "Confirm",
@@ -46,7 +46,40 @@ class AppTranslations extends Translations {
           "We’ve sent a 6-digit verification code to your email. Enter it below to confirm your account",
       AppText.enterOtp: "Enter the OTP",
       AppText.send: "Send again",
-      AppText.rememberPassword: "Remember Password",
+      AppText.rememberPassword: "Remember Password?",
+
+      /// location
+      AppText.addLocation: 'Store Details',
+      AppText.locationSubTitle:
+          'Please provide the Details of your shop or Business',
+      AppText.selectLocation: 'Select Your Location',
+      AppText.location: 'Business Location',
+      AppText.businessName: 'Business Name',
+      AppText.productCategory: 'Product Category',
+      AppText.enterbusinessName: 'Enter your Business name',
+      AppText.selectproductCategory: 'Select Your Product Category',
+
+      /// reset Password
+      AppText.resetPassword: 'Reset your password',
+      AppText.resetPasswordTitle:
+          'Enter your new password below. Make sure it’s strong and secure',
+      AppText.resetPasswordButton: 'Reset Password',
+
+      /// verificaiton
+      AppText.receiveCode: 'Didn’t receive a code? ',
+      AppText.requestAgain: 'Request again',
+      AppText.resendCode: 'Resend code in',
+
+      /// Product Category
+      AppText.electronics: 'Electronics',
+      AppText.food: 'Food & Groceries',
+      AppText.clothing: 'Clothing & Shoes',
+      AppText.home: 'Home & Living',
+      AppText.health: 'Health & Beauty',
+      AppText.sports: 'Sports & Outdoors',
+      AppText.car: 'Car & Spare Parts',
+      AppText.construction: 'Construction & Hardware',
+      AppText.pharmacy: 'Pharmacy & Medical Supplies',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -74,7 +107,7 @@ class AppTranslations extends Translations {
       AppText.password: "كلمة المرور",
       AppText.enterPassword: "أدخل كلمة مرورك",
       AppText.remember: "تذكرني",
-      AppText.forget: "نسيت كلمة المرور؟",
+      AppText.forget: "نسيت كلمة المرور",
 
       ///
       AppText.confirm: "تأكيد",
@@ -89,7 +122,39 @@ class AppTranslations extends Translations {
           "لقد أرسلنا رمز تحقق مكونًا من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه لتأكيد حسابك",
       AppText.enterOtp: "أدخل كلمة المرور لمرة واحدة",
       AppText.send: "أرسل مرة أخرى",
-      AppText.rememberPassword: "تذكر كلمة المرور",
+      AppText.rememberPassword: "تذكر كلمة المرور؟",
+
+      /// location
+      AppText.addLocation: "تفاصيل المتجر",
+      AppText.locationSubTitle: "يرجى إدخال تفاصيل متجرك أو عملك",
+      AppText.selectLocation: "حدد موقعك",
+      AppText.location: "موقع العمل",
+      AppText.businessName: "اسم العمل",
+      AppText.productCategory: "فئة المنتج",
+      AppText.enterbusinessName: "أدخل اسم عملك",
+      AppText.selectproductCategory: "اختر فئة المنتج الخاص بك",
+
+      /// reset Password
+      AppText.resetPassword: "إعادة تعيين كلمة المرور",
+      AppText.resetPasswordTitle:
+          "أدخل كلمة المرور الجديدة أدناه. تأكد من أنها قوية وآمنة",
+      AppText.resetPasswordButton: 'إعادة تعيين كلمة المرور',
+
+      /// verificaiton
+      AppText.receiveCode: 'لم تستلم الرمز؟',
+      AppText.requestAgain: 'طلب مرة أخرى',
+      AppText.resendCode: 'إعادة إرسال الرمز في',
+
+      /// Product Category
+      AppText.electronics: "إلكترونيات",
+      AppText.food: "أطعمة وبقالة",
+      AppText.clothing: "ملابس وأحذية",
+      AppText.home: "المنزل والمعيشة",
+      AppText.health: "الصحة والجمال",
+      AppText.sports: "الرياضة والأنشطة الخارجية",
+      AppText.car: "سيارات وقطع غيار",
+      AppText.construction: "إنشاءات ومعدات",
+      AppText.pharmacy: "صيدليات ولوازم طبية",
     },
   };
 }

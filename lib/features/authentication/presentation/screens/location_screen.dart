@@ -1,0 +1,155 @@
+import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../../../../core/common/styles/custom_button.dart';
+import '../../../../core/common/styles/custom_text.dart';
+import '../../../../core/common/styles/custom_text_field.dart';
+import '../../../../core/utils/constants/app_colors.dart';
+import '../../../../core/utils/constants/app_texts.dart';
+import '../../../../core/utils/constants/enums.dart';
+import '../../controllers/location_controller.dart';
+
+class LocationScreen extends StatelessWidget {
+  LocationScreen({super.key});
+  final Role arguments = Get.arguments as Role;
+  final controller = Get.put(LocationController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 120.h),
+            CustomText(
+              text: AppText.addLocation.tr,
+              fontWeight: FontWeight.w600,
+              fontSize: 24.sp,
+            ),
+            SizedBox(height: 8.h),
+            CustomText(
+              text: AppText.locationSubTitle.tr,
+              isOutfit: true,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
+              color: AppColors.secondary,
+            ),
+            SizedBox(height: 60.h),
+            CustomText(
+              isOutfit: true,
+              text: AppText.businessName.tr,
+              fontSize: 16.sp,
+            ),
+            SizedBox(height: 8.h),
+            CustomTextField(
+              controller: controller.businessNameController,
+              hintText: AppText.enterbusinessName.tr,
+            ),
+            SizedBox(height: 16.h),
+            CustomText(
+              isOutfit: true,
+              text: AppText.productCategory.tr,
+              fontSize: 16.sp,
+            ),
+            SizedBox(height: 8.h),
+            CustomTextField(
+              readOnly: true,
+              controller: controller.productCategoryController,
+              hintText: AppText.selectproductCategory.tr,
+              suffix: PopupMenuButton<String>(
+                color: AppColors.white,
+                icon: Icon(Icons.keyboard_arrow_down, color: Color(0xff8F8F8F)),
+                onSelected: controller.setCategory,
+                itemBuilder:
+                    (_) =>
+                        controller.categoryType
+                            .map(
+                              (category) => PopupMenuItem(
+                                value: category,
+                                child: CustomText(
+                                  text: category,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            )
+                            .toList(),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            CustomText(
+              isOutfit: true,
+              text: AppText.location.tr,
+              fontSize: 16.sp,
+            ),
+            SizedBox(height: 8.h),
+            CustomTextField(
+              controller: controller.cityController,
+              hintText: AppText.selectLocation.tr,
+              readOnly: true,
+              suffix: GestureDetector(
+                child: Icon(Icons.place_outlined),
+                onTap: () {
+                  controller.toggleMapVisibility();
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return Dialog(
+                        child: SizedBox(
+                          height: 400.h,
+                          width: 300.w,
+                          child: Obx(() {
+                            final initialPosition =
+                                controller.userLocation.value ??
+                                controller.selectedLatLng.value ??
+                                LatLng(0.00, 0.00);
+
+                            return GoogleMap(
+                              myLocationEnabled: true,
+                              initialCameraPosition: CameraPosition(
+                                target: initialPosition,
+                                zoom: 14.0,
+                              ),
+                              onTap: (latLng) {
+                                controller.handleMapTap(latLng);
+                              },
+                              markers:
+                                  controller.selectedLatLng.value != null
+                                      ? {
+                                        Marker(
+                                          markerId: MarkerId("selected"),
+                                          position:
+                                              controller.selectedLatLng.value!,
+                                        ),
+                                      }
+                                      : {},
+                            );
+                          }),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+            Spacer(),
+            CustomButton(
+              onPressed: () {},
+              title: AppText.next.tr,
+              buttonColor: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.third, AppColors.primary],
+              ),
+            ),
+            SizedBox(height: 16.h),
+          ],
+        ),
+      ),
+    );
+  }
+}
