@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/common/styles/custom_text.dart';
 import '../../../../core/utils/constants/app_colors.dart';
+import '../../../../core/utils/constants/app_texts.dart';
 import '../../../../core/utils/constants/icon_path.dart';
 import '../../controllers/seller_nav_bar_controller.dart';
 
@@ -37,7 +38,7 @@ class SellerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.home,
                   isText: true,
-                  label: 'Home',
+                  label: AppText.homeNav.tr,
                   index: 0,
                   controller: controller,
                 ),
@@ -45,7 +46,7 @@ class SellerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.prorduct,
                   isText: true,
-                  label: 'My Posts',
+                  label: AppText.posts.tr,
                   index: 1,
                   controller: controller,
                 ),
@@ -63,7 +64,7 @@ class SellerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.chat,
                   isText: true,
-                  label: 'Chat',
+                  label: AppText.chat.tr,
                   index: 3,
                   controller: controller,
                 ),
@@ -71,7 +72,7 @@ class SellerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.profile,
                   isText: true,
-                  label: 'Profile',
+                  label: AppText.profile.tr,
                   index: 4,
                   controller: controller,
                 ),

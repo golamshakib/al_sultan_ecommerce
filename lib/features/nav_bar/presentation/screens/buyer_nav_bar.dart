@@ -1,4 +1,5 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/common/styles/custom_text.dart';
@@ -37,7 +38,7 @@ class BuyerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.home,
                   isText: true,
-                  label: 'Home',
+                  label: AppText.homeNav.tr,
                   index: 0,
                   controller: controller,
                 ),
@@ -45,7 +46,7 @@ class BuyerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.prorduct,
                   isText: true,
-                  label: 'My Posts',
+                  label: AppText.posts.tr,
                   index: 1,
                   controller: controller,
                 ),
@@ -63,7 +64,7 @@ class BuyerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.chat,
                   isText: true,
-                  label: 'Chat',
+                  label: AppText.chat.tr,
                   index: 3,
                   controller: controller,
                 ),
@@ -71,7 +72,7 @@ class BuyerNavBar extends StatelessWidget {
                   isColor: true,
                   icon: IconPath.profile,
                   isText: true,
-                  label: 'Profile',
+                  label: AppText.profile.tr,
                   index: 4,
                   controller: controller,
                 ),

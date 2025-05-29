@@ -80,6 +80,33 @@ class AppTranslations extends Translations {
       AppText.car: 'Car & Spare Parts',
       AppText.construction: 'Construction & Hardware',
       AppText.pharmacy: 'Pharmacy & Medical Supplies',
+
+      /// Nav Bar
+      AppText.homeNav: 'Home',
+      AppText.posts: 'My Posts',
+      AppText.chat: 'Chat',
+      AppText.profile: 'Profile',
+
+      /// profile
+      AppText.language: 'Language',
+      AppText.passwordManager: 'Password Manager',
+      AppText.help: 'Help Center',
+      AppText.policy: 'Privacy Policy',
+      AppText.delete: 'Delete Account',
+      AppText.logOut: 'Log Out',
+
+      ///logout
+      AppText.yes: 'Yes, Logout',
+      AppText.cancel: 'Cancel',
+      AppText.areYou: 'Are you sure you want to log out?',
+
+      /// Delete
+      AppText.yesDelete: 'Yes, Delete',
+      AppText.areDelete: 'Are you sure you want to Delete Account?',
+      AppText.saveChanges: 'Save Change',
+      AppText.languageSuccessful: 'Language has been Change Successfully',
+      AppText.new1: 'New',
+      AppText.current: 'Current',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -155,6 +182,33 @@ class AppTranslations extends Translations {
       AppText.car: "سيارات وقطع غيار",
       AppText.construction: "إنشاءات ومعدات",
       AppText.pharmacy: "صيدليات ولوازم طبية",
+
+      /// Nav Bar
+      AppText.homeNav: "الرئيسية",
+      AppText.posts: "منشوراتي",
+      AppText.chat: "دردشة",
+      AppText.profile: "الملف الشخصي",
+
+      /// profile
+      AppText.language: "اللغة",
+      AppText.passwordManager: "مدير كلمات المرور",
+      AppText.help: "مركز المساعدة",
+      AppText.policy: "سياسة الخصوصية",
+      AppText.delete: "حذف الحساب",
+      AppText.logOut: "تسجيل الخروج",
+
+      ///logout
+      AppText.yes: ' نعم، تسجيل الخروج',
+      AppText.cancel: 'إلغاء',
+      AppText.areYou: ' هل أنت متأكد من رغبتك في تسجيل الخروج؟',
+
+      /// Delete
+      AppText.yesDelete: ' نعم، حذف',
+      AppText.areDelete: ' هل أنت متأكد من رغبتك في حذف الحساب؟',
+      AppText.saveChanges: 'حفظ التغيير',
+      AppText.languageSuccessful: 'تم تغيير اللغة بنجاح',
+      AppText.new1: 'جديد',
+      AppText.current: 'حاضِر',
     },
   };
 }

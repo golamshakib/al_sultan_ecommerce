@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../home/presentation/screen/buyer_home_screen.dart';
+import '../../profile/presentation/screen/profile_screen.dart';
 
 class BuyerNavBarController extends GetxController {
   int selectedIndex = 0;
@@ -11,7 +12,7 @@ class BuyerNavBarController extends GetxController {
     BuyerHomeScreen(),
     BuyerHomeScreen(),
     BuyerHomeScreen(),
-    BuyerHomeScreen(),
+    ProfileScreen(),
     // FavouriteScreen(),
     // ProductScreen(),
     // ChatScreen(),

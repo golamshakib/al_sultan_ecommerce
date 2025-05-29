@@ -71,4 +71,32 @@ class AppText {
   static const String car = 'car';
   static const String construction = 'construction';
   static const String pharmacy = 'pharmacy';
+
+  /// Nav Bar
+  static const String homeNav = 'homeNav';
+  static const String posts = 'posts';
+  static const String chat = 'chat';
+  static const String profile = 'profile';
+
+  /// profile
+  static const String language = 'language';
+  static const String passwordManager = 'passwordManager';
+  static const String help = 'help';
+  static const String policy = 'policy';
+  static const String delete = 'delete';
+  static const String logOut = 'logOut';
+
+  ///logout
+  static const String cancel = 'cancel';
+  static const String yes = 'yes';
+  static const String areYou = 'areYou';
+
+  ///Delete
+  static const String areDelete = 'areDelete';
+  static const String yesDelete = 'yesDelete';
+  static const String saveChanges = 'saveChanges';
+  static const String languageSuccessful = 'languageSuccessful';
+  static const String current = 'current';
+  static const String new1 = 'new1';
+  
 }

@@ -9,6 +9,8 @@ import '../features/nav_bar/presentation/screens/buyer_nav_bar.dart';
 import '../features/nav_bar/presentation/screens/seller_nav_bar.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_two_screen.dart';
+import '../features/profile/presentation/screen/change_password_screen.dart';
+import '../features/profile/presentation/screen/profile_language_screen.dart';
 import '../features/splash_screen/presentation/screens/splash_screen.dart';
 
 class AppRoute {
@@ -22,6 +24,8 @@ class AppRoute {
   static String resetPasswordScreen = "/resetPasswordScreen";
   static String buyerNavBar = "/buyerNavBar";
   static String sellerNavBar = "/sellerNavBar";
+  static String profileLanguageScreen = "/profileLanguageScreen";
+  static String changePasswordScreen = "/changePasswordScreen";
 
   static List<GetPage> routes = [
     GetPage(name: init, page: () => SplashScreen()),
@@ -34,5 +38,7 @@ class AppRoute {
     GetPage(name: resetPasswordScreen, page: () => ResetPasswordScreen()),
     GetPage(name: buyerNavBar, page: () => BuyerNavBar()),
     GetPage(name: sellerNavBar, page: () => SellerNavBar()),
+    GetPage(name: profileLanguageScreen, page: () => ProfileLanguageScreen()),
+    GetPage(name: changePasswordScreen, page: () => ChangePasswordScreen()),
   ];
 }
