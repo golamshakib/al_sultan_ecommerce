@@ -85,6 +85,7 @@ class AppText {
   static const String policy = 'policy';
   static const String delete = 'delete';
   static const String logOut = 'logOut';
+  static const String subcription = 'subcription';
 
   ///logout
   static const String cancel = 'cancel';

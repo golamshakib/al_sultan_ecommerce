@@ -94,6 +94,7 @@ class AppTranslations extends Translations {
       AppText.policy: 'Privacy Policy',
       AppText.delete: 'Delete Account',
       AppText.logOut: 'Log Out',
+      AppText.subcription: 'Upgrade to Pro',
 
       ///logout
       AppText.yes: 'Yes, Logout',
@@ -199,6 +200,7 @@ class AppTranslations extends Translations {
       AppText.policy: "سياسة الخصوصية",
       AppText.delete: "حذف الحساب",
       AppText.logOut: "تسجيل الخروج",
+      AppText.subcription: 'الترقية إلى الإصدار الاحترافي',
 
       ///logout
       AppText.yes: ' نعم، تسجيل الخروج',

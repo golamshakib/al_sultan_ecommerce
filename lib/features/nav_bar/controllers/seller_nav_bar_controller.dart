@@ -12,7 +12,7 @@ class SellerNavBarController extends GetxController {
     SellerHomeScreen(),
     SellerHomeScreen(),
     ChatScreen(),
-    ProfileScreen(),
+    ProfileScreen(needSubcription: true),
     // FavouriteScreen(),
     // ProductScreen(),
     // ChatScreen(),

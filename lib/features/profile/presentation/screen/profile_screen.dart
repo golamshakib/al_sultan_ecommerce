@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final bool needSubcription;
+  const ProfileScreen({super.key, required this.needSubcription});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 35.h),
               ProfileHeader(name: 'Esther Howard', image: ImagePath.profile),
               SizedBox(height: 28.h),
-              ProfileList(),
+              ProfileList(needSubcription: needSubcription),
             ],
           ),
         ),

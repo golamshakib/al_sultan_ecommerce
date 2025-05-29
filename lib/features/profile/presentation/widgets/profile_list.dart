@@ -9,7 +9,8 @@ import 'delete_bottom_sheet.dart';
 import 'profile_list_widget.dart';
 
 class ProfileList extends StatelessWidget {
-  const ProfileList({super.key});
+  final bool needSubcription;
+  const ProfileList({super.key, required this.needSubcription});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,16 @@ class ProfileList extends StatelessWidget {
             Get.toNamed(AppRoute.changePasswordScreen);
           },
         ),
-
+        if (needSubcription == true) ...[
+          SizedBox(height: 8.h),
+          ProfileListWidget(
+            icon: IconPath.crown,
+            title: AppText.subcription.tr,
+            onTap: () {
+              Get.toNamed(AppRoute.subscriptionScreen);
+            },
+          ),
+        ],
         SizedBox(height: 8.h),
         ProfileListWidget(
           icon: IconPath.info,

@@ -13,6 +13,7 @@ import '../features/profile/presentation/screen/change_password_screen.dart';
 import '../features/profile/presentation/screen/help_screen.dart';
 import '../features/profile/presentation/screen/policy_screen.dart';
 import '../features/profile/presentation/screen/profile_language_screen.dart';
+import '../features/profile/presentation/screen/subscription_screen.dart';
 import '../features/splash_screen/presentation/screens/splash_screen.dart';
 
 class AppRoute {
@@ -30,6 +31,7 @@ class AppRoute {
   static String changePasswordScreen = "/changePasswordScreen";
   static String helpScreen = "/helpScreen";
   static String policyScreen = "/policyScreen";
+  static String subscriptionScreen = "/subscriptionScreen";
 
   static List<GetPage> routes = [
     GetPage(name: init, page: () => SplashScreen()),
@@ -46,5 +48,6 @@ class AppRoute {
     GetPage(name: changePasswordScreen, page: () => ChangePasswordScreen()),
     GetPage(name: helpScreen, page: () => HelpScreen()),
     GetPage(name: policyScreen, page: () => PolicyScreen()),
+    GetPage(name: subscriptionScreen, page: () => SubscriptionScreen()),
   ];
 }
