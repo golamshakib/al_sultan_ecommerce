@@ -22,7 +22,6 @@ class ProfileList extends StatelessWidget {
             Get.toNamed(AppRoute.profileLanguageScreen);
           },
         ),
-
         SizedBox(height: 8.h),
         ProfileListWidget(
           icon: IconPath.key,
@@ -37,7 +36,7 @@ class ProfileList extends StatelessWidget {
           icon: IconPath.info,
           title: AppText.help.tr,
           onTap: () {
-            // Get.toNamed(AppRoute.helpScreen);
+            Get.toNamed(AppRoute.helpScreen);
           },
         ),
         SizedBox(height: 8.h),
@@ -45,7 +44,7 @@ class ProfileList extends StatelessWidget {
           icon: IconPath.lock,
           title: AppText.policy.tr,
           onTap: () {
-            // Get.toNamed(AppRoute.helpScreen);
+            Get.toNamed(AppRoute.policyScreen);
           },
         ),
         SizedBox(height: 8.h),

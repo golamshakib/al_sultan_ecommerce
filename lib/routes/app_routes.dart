@@ -10,6 +10,8 @@ import '../features/nav_bar/presentation/screens/seller_nav_bar.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_two_screen.dart';
 import '../features/profile/presentation/screen/change_password_screen.dart';
+import '../features/profile/presentation/screen/help_screen.dart';
+import '../features/profile/presentation/screen/policy_screen.dart';
 import '../features/profile/presentation/screen/profile_language_screen.dart';
 import '../features/splash_screen/presentation/screens/splash_screen.dart';
 
@@ -26,6 +28,8 @@ class AppRoute {
   static String sellerNavBar = "/sellerNavBar";
   static String profileLanguageScreen = "/profileLanguageScreen";
   static String changePasswordScreen = "/changePasswordScreen";
+  static String helpScreen = "/helpScreen";
+  static String policyScreen = "/policyScreen";
 
   static List<GetPage> routes = [
     GetPage(name: init, page: () => SplashScreen()),
@@ -40,5 +44,7 @@ class AppRoute {
     GetPage(name: sellerNavBar, page: () => SellerNavBar()),
     GetPage(name: profileLanguageScreen, page: () => ProfileLanguageScreen()),
     GetPage(name: changePasswordScreen, page: () => ChangePasswordScreen()),
+    GetPage(name: helpScreen, page: () => HelpScreen()),
+    GetPage(name: policyScreen, page: () => PolicyScreen()),
   ];
 }
