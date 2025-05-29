@@ -27,10 +27,17 @@ class AppText {
   static const String remember = "remember";
   static const String forget = "forget";
 
-  ///
+  /// sing up
   static const String confirm = "confirm";
   static const String buyerSingUpTitle = "buyerSingUpTitle";
   static const String sellerSingUpTitle = "sellerSingUpTitle";
   static const String haveAccount = "haveAccount";
   static const String name = "name";
+
+  /// otp
+  static const String otpVerification = "otpVerification";
+  static const String otpTitle = "otpTitle";
+  static const String enterOtp = "enterOtp";
+  static const String send = "send";
+  static const String rememberPassword = "rememberPassword";
 }

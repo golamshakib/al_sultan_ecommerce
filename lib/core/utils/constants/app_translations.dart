@@ -33,12 +33,20 @@ class AppTranslations extends Translations {
       AppText.remember: "Remember me",
       AppText.forget: "Forget Password?",
 
-      ///
+      /// sing up
       AppText.confirm: "Confirm",
       AppText.buyerSingUpTitle: "Create Your Buyer Account",
       AppText.sellerSingUpTitle: "Create Your Seller Account",
       AppText.haveAccount: "Already have an account?",
       AppText.name: "Name",
+
+      /// otp
+      AppText.otpVerification: "OTP Verification",
+      AppText.otpTitle:
+          "We’ve sent a 6-digit verification code to your email. Enter it below to confirm your account",
+      AppText.enterOtp: "Enter the OTP",
+      AppText.send: "Send again",
+      AppText.rememberPassword: "Remember Password",
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -74,6 +82,14 @@ class AppTranslations extends Translations {
       AppText.sellerSingUpTitle: "أنشئ حساب البائع",
       AppText.haveAccount: "هل لديك حساب بالفعل؟",
       AppText.name: "الاسم",
+
+      /// otp
+      AppText.otpVerification: "التحقق من كلمة المرور لمرة واحدة",
+      AppText.otpTitle:
+          "لقد أرسلنا رمز تحقق مكونًا من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه لتأكيد حسابك",
+      AppText.enterOtp: "أدخل كلمة المرور لمرة واحدة",
+      AppText.send: "أرسل مرة أخرى",
+      AppText.rememberPassword: "تذكر كلمة المرور",
     },
   };
 }

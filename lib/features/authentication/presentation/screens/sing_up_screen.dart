@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/features/authentication/controllers/sing_up_controller.dart';
+import 'package:al_sultan_ecommerce/features/authentication/presentation/screens/otp_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -120,7 +121,9 @@ class SignUpScreen extends StatelessWidget {
             ),
             Spacer(),
             CustomButton(
-              onPressed: () {},
+              onPressed: () {
+                Get.to(() => OtpScreen(isSignup: true), arguments: arguments);
+              },
               title: AppText.signUp.tr,
               buttonColor: LinearGradient(
                 begin: Alignment.topCenter,
