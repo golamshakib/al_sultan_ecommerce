@@ -5,6 +5,8 @@ import '../features/authentication/presentation/screens/location_screen.dart';
 import '../features/authentication/presentation/screens/login_screen.dart';
 import '../features/authentication/presentation/screens/reset_password_screen.dart';
 import '../features/authentication/presentation/screens/sing_up_screen.dart';
+import '../features/nav_bar/presentation/screens/buyer_nav_bar.dart';
+import '../features/nav_bar/presentation/screens/seller_nav_bar.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_two_screen.dart';
 import '../features/splash_screen/presentation/screens/splash_screen.dart';
@@ -18,6 +20,8 @@ class AppRoute {
   static String locationScreen = "/locationScreen";
   static String forgetPasswordScreen = "/forgetPasswordScreen";
   static String resetPasswordScreen = "/resetPasswordScreen";
+  static String buyerNavBar = "/buyerNavBar";
+  static String sellerNavBar = "/sellerNavBar";
 
   static List<GetPage> routes = [
     GetPage(name: init, page: () => SplashScreen()),
@@ -28,5 +32,7 @@ class AppRoute {
     GetPage(name: locationScreen, page: () => LocationScreen()),
     GetPage(name: forgetPasswordScreen, page: () => ForgetPasswordScreen()),
     GetPage(name: resetPasswordScreen, page: () => ResetPasswordScreen()),
+    GetPage(name: buyerNavBar, page: () => BuyerNavBar()),
+    GetPage(name: sellerNavBar, page: () => SellerNavBar()),
   ];
 }

@@ -75,7 +75,9 @@ class OtpScreen extends StatelessWidget {
                               arguments: arguments,
                             );
                           }
-                          : () {}
+                          : () {
+                            Get.toNamed(AppRoute.buyerNavBar);
+                          }
                       : () {
                         Get.toNamed(
                           AppRoute.resetPasswordScreen,

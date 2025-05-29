@@ -108,7 +108,14 @@ class LoginScreen extends StatelessWidget {
             ),
             Spacer(),
             CustomButton(
-              onPressed: () {},
+              onPressed:
+                  arguments == Role.BUYER
+                      ? () {
+                        Get.toNamed(AppRoute.buyerNavBar);
+                      }
+                      : () {
+                        Get.toNamed(AppRoute.sellerNavBar);
+                      },
               title: AppText.login.tr,
               buttonColor: LinearGradient(
                 begin: Alignment.topCenter,

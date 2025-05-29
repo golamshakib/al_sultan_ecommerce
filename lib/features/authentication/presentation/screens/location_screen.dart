@@ -9,6 +9,7 @@ import '../../../../core/common/styles/custom_text_field.dart';
 import '../../../../core/utils/constants/app_colors.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../../../core/utils/constants/enums.dart';
+import '../../../../routes/app_routes.dart';
 import '../../controllers/location_controller.dart';
 
 class LocationScreen extends StatelessWidget {
@@ -138,7 +139,9 @@ class LocationScreen extends StatelessWidget {
             ),
             Spacer(),
             CustomButton(
-              onPressed: () {},
+              onPressed: () {
+                Get.toNamed(AppRoute.sellerNavBar);
+              },
               title: AppText.next.tr,
               buttonColor: LinearGradient(
                 begin: Alignment.topCenter,

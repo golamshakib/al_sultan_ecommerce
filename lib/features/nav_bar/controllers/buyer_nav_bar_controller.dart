@@ -1,0 +1,36 @@
+import 'package:get/get.dart';
+
+import '../../home/presentation/screen/buyer_home_screen.dart';
+
+class BuyerNavBarController extends GetxController {
+  int selectedIndex = 0;
+  int get currentIndex => selectedIndex;
+
+  List screens = [
+    BuyerHomeScreen(),
+    BuyerHomeScreen(),
+    BuyerHomeScreen(),
+    BuyerHomeScreen(),
+    BuyerHomeScreen(),
+    // FavouriteScreen(),
+    // ProductScreen(),
+    // ChatScreen(),
+    // ProfileScreen(),
+  ];
+
+  void changeIndex(int index) {
+    if (selectedIndex == index) {
+      return;
+    }
+    selectedIndex = index;
+    update();
+  }
+
+  void backToHome() {
+    changeIndex(0);
+  }
+
+  void backToChat() {
+    changeIndex(3);
+  }
+}
