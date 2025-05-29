@@ -98,5 +98,7 @@ class AppText {
   static const String languageSuccessful = 'languageSuccessful';
   static const String current = 'current';
   static const String new1 = 'new1';
-  
+
+  /// chat
+  static const String messages = "messages";
 }

@@ -107,6 +107,9 @@ class AppTranslations extends Translations {
       AppText.languageSuccessful: 'Language has been Change Successfully',
       AppText.new1: 'New',
       AppText.current: 'Current',
+
+      /// chat
+      AppText.messages: "Inbox",
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -209,6 +212,9 @@ class AppTranslations extends Translations {
       AppText.languageSuccessful: 'تم تغيير اللغة بنجاح',
       AppText.new1: 'جديد',
       AppText.current: 'حاضِر',
+
+      /// chat
+      AppText.messages: "صندوق الوارد",
     },
   };
 }

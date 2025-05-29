@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../chat/presentation/screen/chat_screen.dart';
 import '../../home/presentation/screen/seller_home_screen.dart';
 import '../../profile/presentation/screen/profile_screen.dart';
 
@@ -10,7 +11,7 @@ class SellerNavBarController extends GetxController {
     SellerHomeScreen(),
     SellerHomeScreen(),
     SellerHomeScreen(),
-    SellerHomeScreen(),
+    ChatScreen(),
     ProfileScreen(),
     // FavouriteScreen(),
     // ProductScreen(),
