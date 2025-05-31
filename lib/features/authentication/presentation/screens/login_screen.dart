@@ -89,14 +89,14 @@ class LoginScreen extends StatelessWidget {
                 Remember(),
                 GestureDetector(
                   onTap: () {
-                    // Get.toNamed(
-                    //   AppRoute.forgetPasswordScreen,
-                    //   arguments: arguments,
-                    // );
+                    Get.toNamed(
+                      AppRoute.forgetPasswordScreen,
+                      arguments: arguments,
+                    );
                   },
                   child: CustomText(
                     isOutfit: true,
-                    text: AppText.forget.tr,
+                    text: "${AppText.forget.tr}?",
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.primary,
@@ -108,7 +108,14 @@ class LoginScreen extends StatelessWidget {
             ),
             Spacer(),
             CustomButton(
-              onPressed: () {},
+              onPressed:
+                  arguments == Role.BUYER
+                      ? () {
+                        Get.toNamed(AppRoute.buyerNavBar);
+                      }
+                      : () {
+                        Get.toNamed(AppRoute.sellerNavBar);
+                      },
               title: AppText.login.tr,
               buttonColor: LinearGradient(
                 begin: Alignment.topCenter,

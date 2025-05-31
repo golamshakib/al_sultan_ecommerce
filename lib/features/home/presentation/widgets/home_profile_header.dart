@@ -1,0 +1,71 @@
+import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:al_sultan_ecommerce/features/profile/controller/profile_controller.dart';
+import 'package:shimmer/shimmer.dart';
+import '../../../../core/common/styles/custom_text.dart';
+
+class HomeProfileHeader extends StatelessWidget {
+  HomeProfileHeader({super.key});
+  final profileController = Get.put(ProfileController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Obx(() {
+          if (profileController.isLoading.value &&
+              profileController.profileModel.value == null) {
+            return Shimmer.fromColors(
+              baseColor: Colors.grey[300]!,
+              highlightColor: Colors.grey[100]!,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(width: 120.w, height: 18.h, color: Colors.white),
+                  SizedBox(height: 8.h),
+                  Container(width: 80.w, height: 14.h, color: Colors.white),
+                ],
+              ),
+            );
+          }
+          final profile = profileController.profileModel.value;
+          if (profile == null || profile.data == null) {
+            return const Center(
+              child: CustomText(text: 'No profile data available'),
+            );
+          }
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomText(
+                text: profile.data?.name ?? '',
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w500,
+              ),
+              CustomText(
+                text: profile.data?.location ?? '',
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+                color: Color(0xff000000).withAlpha(127),
+              ),
+            ],
+          );
+        }),
+        GestureDetector(
+          onTap: () {},
+          child: Container(
+            padding: EdgeInsets.all(6.h),
+            decoration: BoxDecoration(
+              color: Color(0xffF6F6F6),
+              borderRadius: BorderRadius.circular(36.h),
+            ),
+            child: Icon(Icons.notifications, size: 24.sp),
+          ),
+        ),
+      ],
+    );
+  }
+}

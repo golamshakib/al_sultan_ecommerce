@@ -40,4 +40,95 @@ class AppText {
   static const String enterOtp = "enterOtp";
   static const String send = "send";
   static const String rememberPassword = "rememberPassword";
+
+  /// location
+  static const String addLocation = "addLocation";
+  static const String locationSubTitle = "locationSubTitle";
+  static const String selectLocation = "selectLocation";
+  static const String location = 'location';
+  static const String businessName = 'businessName';
+  static const String productCategory = 'productCategory';
+  static const String enterbusinessName = 'enterbusinessName';
+  static const String selectproductCategory = 'selectproductCategory';
+
+  /// reset password
+  static const String resetPassword = 'resetPassword';
+  static const String resetPasswordButton = 'resetPasswordButton';
+  static const String resetPasswordTitle = 'resetPasswordTitle';
+
+  /// verification
+  static const String receiveCode = 'receiveCode';
+  static const String resendCode = 'resendCode';
+  static const String requestAgain = 'requestAgain';
+
+  /// Product Category
+  static const String electronics = 'electronics';
+  static const String food = 'food';
+  static const String clothing = 'clothing';
+  static const String home = 'home';
+  static const String health = 'health';
+  static const String sports = 'sports';
+  static const String car = 'car';
+  static const String construction = 'construction';
+  static const String pharmacy = 'pharmacy';
+
+  /// Nav Bar
+  static const String homeNav = 'homeNav';
+  static const String posts = 'posts';
+  static const String chat = 'chat';
+  static const String profile = 'profile';
+
+  /// profile
+  static const String language = 'language';
+  static const String passwordManager = 'passwordManager';
+  static const String help = 'help';
+  static const String policy = 'policy';
+  static const String delete = 'delete';
+  static const String logOut = 'logOut';
+  static const String subcription = 'subcription';
+
+  ///logout
+  static const String cancel = 'cancel';
+  static const String yes = 'yes';
+  static const String areYou = 'areYou';
+
+  ///Delete
+  static const String areDelete = 'areDelete';
+  static const String yesDelete = 'yesDelete';
+  static const String saveChanges = 'saveChanges';
+  static const String languageSuccessful = 'languageSuccessful';
+  static const String current = 'current';
+  static const String new1 = 'new1';
+
+  /// chat
+  static const String messages = "messages";
+
+  /// Help
+  static const String helpCenter = 'helpCenter';
+
+  /// Subscription
+  static const String subscribe = 'subscribe';
+  static const String month = 'month';
+  static const String year = 'year';
+  static const String monthly = 'monthly';
+  static const String yearly = 'yearly';
+  static const String access = 'access';
+
+  /// Seller Home Screen
+  static const String recentPost = 'recentPost';
+  static const String productName = 'productName';
+  static const String brand = 'brand';
+  static const String address = 'address';
+
+  /// post
+  static const String postDetail = 'postDetail';
+  static const String buyerName = 'buyerName';
+  static const String category = 'category';
+  static const String description = 'description';
+  static const String comment = 'comment';
+  static const String viewComment = 'viewComment';
+  static const String createComment = 'createComment';
+  static const String distance = "distance";
+  static const String enterComment = "enterComment";
+    static const String sameBrand = "sameBrand";
 }

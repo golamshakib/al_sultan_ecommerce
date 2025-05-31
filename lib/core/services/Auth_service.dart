@@ -1,6 +1,8 @@
 // ignore_for_file: file_names
 
 import 'dart:developer';
+import 'package:al_sultan_ecommerce/routes/app_routes.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
@@ -44,7 +46,7 @@ class AuthService {
   }
 
   static Future<void> goToLogin() async {
-    // Get.offAllNamed('/login');
+    Get.offAllNamed(AppRoute.onboardingScreen);
   }
 
   // Getter for token
