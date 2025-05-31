@@ -25,26 +25,7 @@ class HelpScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: [
-              CustomText(
-                text: "Help",
-                fontWeight: FontWeight.w600,
-                fontSize: 16.sp,
-              ),
-              SizedBox(height: 16.h),
-              _buildSection(
-                "Need guidance? Browse our helpful resources to find detailed explanations and troubleshooting tips. Whether you’re a seller or customer, we’ve made sure you have everything you need to enjoy seamless service",
-              ),
-              CustomText(
-                text: "Support",
-                fontWeight: FontWeight.w600,
-                fontSize: 16.sp,
-              ),
-              SizedBox(height: 16.h),
-              _buildSection(
-                "Experiencing difficulties? Don’t worry—our support team is just a message away. Get in touch for www.alSultan.com with account issues, booking problems, or anything else you need help with. We’re here to make things right!",
-              ),
-            ],
+            children: [_buildSection(AppText.helpCenter.tr)],
           ),
         ),
       ),

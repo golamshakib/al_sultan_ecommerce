@@ -94,7 +94,7 @@ class AppTranslations extends Translations {
       AppText.policy: 'Privacy Policy',
       AppText.delete: 'Delete Account',
       AppText.logOut: 'Log Out',
-      AppText.subcription: 'Upgrade to Pro',
+      AppText.subcription: 'Subscription',
 
       ///logout
       AppText.yes: 'Yes, Logout',
@@ -111,6 +111,10 @@ class AppTranslations extends Translations {
 
       /// chat
       AppText.messages: "Inbox",
+
+      /// help
+      AppText.helpCenter:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -200,7 +204,7 @@ class AppTranslations extends Translations {
       AppText.policy: "سياسة الخصوصية",
       AppText.delete: "حذف الحساب",
       AppText.logOut: "تسجيل الخروج",
-      AppText.subcription: 'الترقية إلى الإصدار الاحترافي',
+      AppText.subcription: 'الاشتراك',
 
       ///logout
       AppText.yes: ' نعم، تسجيل الخروج',
@@ -217,6 +221,10 @@ class AppTranslations extends Translations {
 
       /// chat
       AppText.messages: "صندوق الوارد",
+
+      /// help
+      AppText.helpCenter:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut Labore et dolore magna aliqua. إننا لا نسمح إلا بالحد الأدنى من النشاط الذي نمارسه من خلال العمل، ولا نتركه بعيدًا عن أي شيء يترتب على ذلك.',
     },
   };
 }

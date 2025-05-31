@@ -9,8 +9,7 @@ class SellerNavBarController extends GetxController {
 
   List screens = [
     SellerHomeScreen(),
-    SellerHomeScreen(),
-    SellerHomeScreen(),
+
     ChatScreen(),
     ProfileScreen(needSubcription: true),
     // FavouriteScreen(),

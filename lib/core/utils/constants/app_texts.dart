@@ -102,4 +102,8 @@ class AppText {
 
   /// chat
   static const String messages = "messages";
+
+  /// Help
+  static const String helpCenter = 'helpCenter';
+  
 }
