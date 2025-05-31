@@ -129,4 +129,6 @@ class AppText {
   static const String viewComment = 'viewComment';
   static const String createComment = 'createComment';
   static const String distance = "distance";
+  static const String enterComment = "enterComment";
+    static const String sameBrand = "sameBrand";
 }

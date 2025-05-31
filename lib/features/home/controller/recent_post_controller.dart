@@ -74,6 +74,7 @@ class RecentPostController extends GetxController {
           category: "mobile",
           address: "Dhaka",
           description: "nothing",
+          isComment: true,
           image: [
             "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
             "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",

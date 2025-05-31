@@ -10,6 +10,8 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
+import 'create_comment_screen.dart';
+import 'view_comment_screen.dart';
 
 class SingleRecentPostScreen extends StatelessWidget {
   final String id;
@@ -145,12 +147,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: "${AppText.buyerName.tr}: ",
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
                     text: postData.buyerName ?? 'N/A',
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ],
@@ -161,12 +163,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: "${AppText.productName.tr}: ",
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
                     text: postData.productName ?? 'N/A',
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ],
@@ -177,12 +179,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: "${AppText.brand.tr}: ",
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
                     text: postData.brand ?? 'N/A',
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ],
@@ -193,12 +195,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: "${AppText.category.tr}: ",
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
                     text: postData.category ?? 'N/A',
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ],
@@ -209,12 +211,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                 children: [
                   CustomText(
                     text: "${AppText.address.tr}: ",
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
                     text: postData.address ?? 'N/A',
-                    fontSize: 12.sp,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ],
@@ -223,7 +225,7 @@ class SingleRecentPostScreen extends StatelessWidget {
               // Description
               CustomText(
                 text: "${AppText.description.tr}: ",
-                fontSize: 12.sp,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
               ),
               SizedBox(height: 12.h),
@@ -239,22 +241,33 @@ class SingleRecentPostScreen extends StatelessWidget {
                 ),
                 child: CustomText(
                   text: postData.description ?? 'No description available',
-                  fontSize: 12.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w400,
                   color: Color(0xff5E5E5E),
                 ),
               ),
               SizedBox(height: 49.h),
               // Comment Button
-              CustomButton(onPressed: () {}, title: AppText.comment.tr),
-              SizedBox(height: 22.h),
+              if (postData.isComment == false)
+                CustomButton(
+                  onPressed: () {
+                    Get.to(
+                      () => CreateCommentScreen(postId: postData.id ?? ''),
+                    );
+                  },
+                  title: AppText.comment.tr,
+                ),
               // View Comment Button
-              CustomButton(
-                onPressed: () {},
-                title: AppText.viewComment.tr,
-                buttonColor: AppColors.white,
-                buttonTextColor: AppColors.primary,
-              ),
+              if (postData.isComment == true) ...[
+                CustomButton(
+                  onPressed: () {
+                    Get.to(() => ViewCommentScreen(postId: postData.id ?? ''));
+                  },
+                  title: AppText.viewComment.tr,
+                  buttonColor: AppColors.white,
+                  buttonTextColor: AppColors.primary,
+                ),
+              ],
             ],
           ),
         );

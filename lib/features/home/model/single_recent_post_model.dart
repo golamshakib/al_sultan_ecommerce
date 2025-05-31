@@ -39,6 +39,7 @@ class Datum {
   String? address;
   String? description;
   List<String>? image;
+  bool? isComment;
 
   Datum({
     this.id,
@@ -49,6 +50,7 @@ class Datum {
     this.address,
     this.description,
     this.image,
+    this.isComment,
   });
 
   Datum.fromJson(Map<String, dynamic> json) {
@@ -59,6 +61,7 @@ class Datum {
     category = json['category'];
     address = json['address'];
     description = json['description'];
+    isComment = json['isComment'];
     image = json['image'].cast<String>();
   }
 
@@ -71,6 +74,7 @@ class Datum {
     data['category'] = category;
     data['address'] = address;
     data['description'] = description;
+    data['isComment'] = isComment;
     data['image'] = image;
     return data;
   }

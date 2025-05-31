@@ -139,6 +139,8 @@ class AppTranslations extends Translations {
       AppText.viewComment: 'View Comment',
       AppText.createComment: 'Create Comment',
       AppText.distance: 'Distance',
+      AppText.enterComment: 'Please Enter the Comment',
+      AppText.sameBrand: 'Same Brand',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -273,6 +275,8 @@ class AppTranslations extends Translations {
       AppText.viewComment: 'عرض التعليق',
       AppText.createComment: 'إنشاء تعليق',
       AppText.distance: 'مسافة',
+      AppText.enterComment: 'الرجاء إدخال التعليق',
+      AppText.sameBrand: 'نفس العلامة التجارية',
     },
   };
 }

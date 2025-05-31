@@ -47,54 +47,63 @@ class RecentPostBox extends StatelessWidget {
             ),
           ),
           SizedBox(width: 15.w),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.productName.tr}: ",
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: name,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.brand.tr}: ",
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: brand,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.address.tr}: ",
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: location,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
-              ),
-            ],
+          Expanded(
+            // Add Expanded here
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.productName.tr}: ",
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    Expanded(
+                      child: CustomText(
+                        textOverflow: TextOverflow.ellipsis,
+                        text: name,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.brand.tr}: ",
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    CustomText(
+                      text: brand,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.address.tr}: ",
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    Expanded(
+                      child: CustomText(
+                        textOverflow: TextOverflow.ellipsis,
+                        text: location,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
