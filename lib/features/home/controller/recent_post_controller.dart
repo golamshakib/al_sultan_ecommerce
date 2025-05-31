@@ -2,15 +2,17 @@ import 'dart:developer';
 
 import 'package:get/get.dart';
 import '../model/recent_post_model.dart';
+import '../model/single_recent_post_model.dart';
 
 class RecentPostController extends GetxController {
   var recentPostModel = Rxn<RecentPostModel>();
+  var singleRecentPostModel = Rxn<SingleRecentPostModel>();
   var isLoading = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    fetchRecentPostData(); // Fetch data when the controller is initialized
+    fetchRecentPostData();
   }
 
   Future<void> fetchRecentPostData() async {
@@ -47,6 +49,37 @@ class RecentPostController extends GetxController {
             brand: "Apple",
           ),
         ],
+      );
+    } catch (e) {
+      // Handle error if needed
+      log("Error: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchSingleRecentPostData() async {
+    isLoading.value = true;
+    try {
+      // Simulated demo data
+      singleRecentPostModel.value = SingleRecentPostModel(
+        success: true,
+        statusCode: 200,
+        message: "Tool fetched successfully",
+        data: Datum(
+          id: "682dd91cd7b33eb03190063b",
+          buyerName: "Md Rakib",
+          productName: "Iphone",
+          brand: "mobile",
+          category: "mobile",
+          address: "Dhaka",
+          description: "nothing",
+          image: [
+            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
+          ],
+        ),
       );
     } catch (e) {
       // Handle error if needed

@@ -129,6 +129,16 @@ class AppTranslations extends Translations {
       AppText.productName: 'Product Name',
       AppText.brand: 'Brand',
       AppText.address: 'Address',
+
+      /// post
+      AppText.postDetail: 'Post Details',
+      AppText.buyerName: 'Buyer Name',
+      AppText.category: 'Category',
+      AppText.description: 'Description',
+      AppText.comment: 'Comment',
+      AppText.viewComment: 'View Comment',
+      AppText.createComment: 'Create Comment',
+      AppText.distance: 'Distance',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -253,6 +263,16 @@ class AppTranslations extends Translations {
       AppText.productName: 'اسم المنتج',
       AppText.brand: 'ماركة',
       AppText.address: 'عنوان',
+
+      /// Post
+      AppText.postDetail: 'تفاصيل المنشور',
+      AppText.buyerName: 'اسم المشتري',
+      AppText.category: 'فئة',
+      AppText.description: 'وصف',
+      AppText.comment: 'تعليق',
+      AppText.viewComment: 'عرض التعليق',
+      AppText.createComment: 'إنشاء تعليق',
+      AppText.distance: 'مسافة',
     },
   };
 }

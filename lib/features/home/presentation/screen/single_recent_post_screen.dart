@@ -1,0 +1,264 @@
+import 'package:al_sultan_ecommerce/core/common/styles/custom_button.dart';
+import 'package:al_sultan_ecommerce/core/common/styles/custom_text.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/image_path.dart';
+import 'package:al_sultan_ecommerce/features/home/controller/recent_post_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
+
+import '../../../../core/common/widgets/custom_app_bar.dart';
+import '../../../../core/utils/constants/app_texts.dart';
+
+class SingleRecentPostScreen extends StatelessWidget {
+  final String id;
+  SingleRecentPostScreen({super.key, required this.id});
+  final controller = Get.put(RecentPostController());
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.fetchSingleRecentPostData();
+    });
+
+    return Scaffold(
+      appBar: CustomAppBar(title: AppText.postDetail.tr),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.all(16.0),
+            child: Shimmer.fromColors(
+              baseColor: Colors.grey[300]!,
+              highlightColor: Colors.grey[100]!,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 200.0,
+                    width: double.infinity,
+                    color: Colors.white,
+                  ),
+                  SizedBox(height: 16.0),
+                  Container(height: 20.0, width: 150.0, color: Colors.white),
+                  SizedBox(height: 8.0),
+                  Container(height: 16.0, width: 200.0, color: Colors.white),
+                  SizedBox(height: 8.0),
+                  Container(height: 16.0, width: 100.0, color: Colors.white),
+                  SizedBox(height: 8.0),
+                  Container(height: 16.0, width: 120.0, color: Colors.white),
+                  SizedBox(height: 8.0),
+                  Container(height: 16.0, width: 250.0, color: Colors.white),
+                  SizedBox(height: 16.0),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 14.0,
+                          width: double.infinity,
+                          color: Colors.white,
+                        ),
+                        SizedBox(height: 8.0),
+                        Container(
+                          height: 14.0,
+                          width: double.infinity,
+                          color: Colors.white,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 16.0),
+                  Container(
+                    height: 40.0,
+                    width: double.infinity,
+                    color: Colors.white,
+                  ),
+                  SizedBox(height: 8.0),
+                  Container(
+                    height: 40.0,
+                    width: double.infinity,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        // Handle null or empty data
+        if (controller.singleRecentPostModel.value == null ||
+            controller.singleRecentPostModel.value!.data == null) {
+          return Center(child: CustomText(text: "No data available"));
+        }
+
+        // Get the post data
+        final postData = controller.singleRecentPostModel.value!.data!;
+
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 24.h),
+              if (postData.image != null && postData.image!.isNotEmpty)
+                SizedBox(
+                  height: 120.h,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(
+                      3,
+                      (index) => Expanded(
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: 5.0),
+                          child:
+                              postData.image!.length > index
+                                  ? Image.network(
+                                    postData.image![index],
+                                    fit: BoxFit.fill,
+                                    width: double.infinity,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Image.asset(
+                                        ImagePath.placeholder,
+                                        fit: BoxFit.fill,
+                                        width: double.infinity,
+                                      );
+                                    },
+                                  )
+                                  : Image.asset(
+                                    ImagePath.placeholder,
+                                    fit: BoxFit.fill,
+                                    width: double.infinity,
+                                  ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              SizedBox(height: 18.h),
+              // Buyer Name
+              Row(
+                children: [
+                  CustomText(
+                    text: "${AppText.buyerName.tr}: ",
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  CustomText(
+                    text: postData.buyerName ?? 'N/A',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              // Product Name
+              Row(
+                children: [
+                  CustomText(
+                    text: "${AppText.productName.tr}: ",
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  CustomText(
+                    text: postData.productName ?? 'N/A',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              // Brand
+              Row(
+                children: [
+                  CustomText(
+                    text: "${AppText.brand.tr}: ",
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  CustomText(
+                    text: postData.brand ?? 'N/A',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              // Category
+              Row(
+                children: [
+                  CustomText(
+                    text: "${AppText.category.tr}: ",
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  CustomText(
+                    text: postData.category ?? 'N/A',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              // Address
+              Row(
+                children: [
+                  CustomText(
+                    text: "${AppText.address.tr}: ",
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  CustomText(
+                    text: postData.address ?? 'N/A',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              // Description
+              CustomText(
+                text: "${AppText.description.tr}: ",
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+              ),
+              SizedBox(height: 12.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 22.5.w,
+                  vertical: 12.h,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Color(0xffDCDCDC)),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                child: CustomText(
+                  text: postData.description ?? 'No description available',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff5E5E5E),
+                ),
+              ),
+              SizedBox(height: 49.h),
+              // Comment Button
+              CustomButton(onPressed: () {}, title: AppText.comment.tr),
+              SizedBox(height: 22.h),
+              // View Comment Button
+              CustomButton(
+                onPressed: () {},
+                title: AppText.viewComment.tr,
+                buttonColor: AppColors.white,
+                buttonTextColor: AppColors.primary,
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+}

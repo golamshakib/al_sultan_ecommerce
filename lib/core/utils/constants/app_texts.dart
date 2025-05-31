@@ -119,4 +119,14 @@ class AppText {
   static const String productName = 'productName';
   static const String brand = 'brand';
   static const String address = 'address';
+
+  /// post
+  static const String postDetail = 'postDetail';
+  static const String buyerName = 'buyerName';
+  static const String category = 'category';
+  static const String description = 'description';
+  static const String comment = 'comment';
+  static const String viewComment = 'viewComment';
+  static const String createComment = 'createComment';
+  static const String distance = "distance";
 }

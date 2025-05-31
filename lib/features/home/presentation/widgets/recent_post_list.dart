@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../screen/single_recent_post_screen.dart';
 import 'recent_post_box.dart';
 
 class RecentPostList extends StatelessWidget {
@@ -86,7 +87,9 @@ class RecentPostList extends StatelessWidget {
         itemBuilder: (context, index) {
           final post = recentPostController.recentPostModel.value!.data![index];
           return GestureDetector(
-            onTap: () {},
+            onTap: () {
+              Get.to(() => SingleRecentPostScreen(id: post.id ?? ''));
+            },
             child: RecentPostBox(
               name: post.productName ?? "Unknown",
               image: post.image ?? "",
