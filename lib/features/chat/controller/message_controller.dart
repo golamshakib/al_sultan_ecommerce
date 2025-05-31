@@ -45,7 +45,8 @@ class MessageController extends GetxController {
             id: "user_001",
             name: "John Doe",
             email: "john.doe@example.com",
-            profileImage: "",
+            profileImage:
+                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
           ),
           lastMessage: "Hey, how's it going?",
           lastMessageDate:
@@ -59,7 +60,8 @@ class MessageController extends GetxController {
             id: "user_002",
             name: "Jane Smith",
             email: "jane.smith@example.com",
-            profileImage: "",
+            profileImage:
+                "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
           ),
           lastMessage: "Can we meet tomorrow?",
           lastMessageDate:
@@ -73,7 +75,8 @@ class MessageController extends GetxController {
             id: "user_003",
             name: "Alice Johnson",
             email: "alice.johnson@example.com",
-            profileImage: "",
+            profileImage:
+                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
           ),
           lastMessage: "Thanks for the update!",
           lastMessageDate:
@@ -87,7 +90,8 @@ class MessageController extends GetxController {
             id: "user_004",
             name: "Bob Williams",
             email: "bob.williams@example.com",
-            profileImage: "",
+            profileImage:
+                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
           ),
           lastMessage: "Check out this link!",
           lastMessageDate:

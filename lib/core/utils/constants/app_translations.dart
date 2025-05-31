@@ -115,6 +115,20 @@ class AppTranslations extends Translations {
       /// help
       AppText.helpCenter:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
+
+      /// Subscription
+      AppText.subscribe: "Subscribe",
+      AppText.month: "One Month",
+      AppText.year: "One Year",
+      AppText.monthly: "Billed monthly",
+      AppText.yearly: "Billed Yearly",
+      AppText.access: "Full access to rituals, meditations and journeys",
+
+      /// Seller Home Screen
+      AppText.recentPost: 'Recent Post',
+      AppText.productName: 'Product Name',
+      AppText.brand: 'Brand',
+      AppText.address: 'Address',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -225,6 +239,20 @@ class AppTranslations extends Translations {
       /// help
       AppText.helpCenter:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut Labore et dolore magna aliqua. إننا لا نسمح إلا بالحد الأدنى من النشاط الذي نمارسه من خلال العمل، ولا نتركه بعيدًا عن أي شيء يترتب على ذلك.',
+
+      /// Subscription
+      AppText.subscribe: "يشترك",
+      AppText.month: "شهر واحد",
+      AppText.year: "سنة واحدة",
+      AppText.monthly: "يتم دفع الفاتورة شهريًا",
+      AppText.yearly: "يتم الفوترة سنويًا",
+      AppText.access: "الوصول الكامل إلى الطقوس والتأملات والرحلات",
+
+      /// Seller Home Screen
+      AppText.recentPost: 'آخر المشاركات',
+      AppText.productName: 'اسم المنتج',
+      AppText.brand: 'ماركة',
+      AppText.address: 'عنوان',
     },
   };
 }

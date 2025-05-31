@@ -9,13 +9,8 @@ class SellerNavBarController extends GetxController {
 
   List screens = [
     SellerHomeScreen(),
-
     ChatScreen(),
     ProfileScreen(needSubcription: true),
-    // FavouriteScreen(),
-    // ProductScreen(),
-    // ChatScreen(),
-    // ProfileScreen(),
   ];
 
   void changeIndex(int index) {

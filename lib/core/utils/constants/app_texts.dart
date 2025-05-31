@@ -105,5 +105,18 @@ class AppText {
 
   /// Help
   static const String helpCenter = 'helpCenter';
-  
+
+  /// Subscription
+  static const String subscribe = 'subscribe';
+  static const String month = 'month';
+  static const String year = 'year';
+  static const String monthly = 'monthly';
+  static const String yearly = 'yearly';
+  static const String access = 'access';
+
+  /// Seller Home Screen
+  static const String recentPost = 'recentPost';
+  static const String productName = 'productName';
+  static const String brand = 'brand';
+  static const String address = 'address';
 }

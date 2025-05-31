@@ -5,4 +5,5 @@ class ImagePath {
   static const String onboarding1 = '$_basePath/onboarding1.png';
   static const String profile = '$_basePath/profile.png';
   static const String round = '$_basePath/round.png';
+  static const String placeholder = '$_basePath/placeholder.png';
 }

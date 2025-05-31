@@ -1,7 +1,6 @@
 import 'package:al_sultan_ecommerce/core/common/styles/custom_text.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
-import 'package:al_sultan_ecommerce/core/utils/constants/image_path.dart';
 import 'package:al_sultan_ecommerce/features/profile/presentation/widgets/profile_header.dart';
 import 'package:al_sultan_ecommerce/features/profile/presentation/widgets/profile_list.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +26,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 35.h),
-              ProfileHeader(name: 'Esther Howard', image: ImagePath.profile),
+              ProfileHeader(),
               SizedBox(height: 28.h),
               ProfileList(needSubcription: needSubcription),
             ],
