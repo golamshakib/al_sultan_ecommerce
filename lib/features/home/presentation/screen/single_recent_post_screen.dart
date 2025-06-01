@@ -10,12 +10,14 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
+import '../../../buyer_post/presentation/screen/buyer_view_comment_sceen.dart';
 import 'create_comment_screen.dart';
 import 'view_comment_screen.dart';
 
 class SingleRecentPostScreen extends StatelessWidget {
+  final bool isBuyer;
   final String id;
-  SingleRecentPostScreen({super.key, required this.id});
+  SingleRecentPostScreen({super.key, required this.id, required this.isBuyer});
   final controller = Get.put(RecentPostController());
 
   @override
@@ -141,22 +143,25 @@ class SingleRecentPostScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              SizedBox(height: 18.h),
+
               // Buyer Name
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.buyerName.tr}: ",
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: postData.buyerName ?? 'N/A',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
-              ),
+              if (isBuyer == false) ...[
+                SizedBox(height: 18.h),
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.buyerName.tr}: ",
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    CustomText(
+                      text: postData.buyerName ?? 'N/A',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ],
+                ),
+              ],
               SizedBox(height: 12.h),
               // Product Name
               Row(
@@ -246,27 +251,64 @@ class SingleRecentPostScreen extends StatelessWidget {
                   color: Color(0xff5E5E5E),
                 ),
               ),
+              SizedBox(height: 8.h),
+              if (isBuyer == true) ...[
+                CustomText(
+                  text: "${postData.comment} ${AppText.comments.tr}",
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.secondary,
+                ),
+              ],
               SizedBox(height: 49.h),
-              // Comment Button
-              if (postData.isComment == false)
+
+              /// Buyer View Comment Button
+              if (isBuyer == true) ...[
                 CustomButton(
                   onPressed: () {
                     Get.to(
-                      () => CreateCommentScreen(postId: postData.id ?? ''),
+                      () => BuyerViewCommentSceen(postId: postData.id ?? ''),
                     );
                   },
-                  title: AppText.comment.tr,
+                  title: AppText.viewComment.tr,
                 ),
-              // View Comment Button
-              if (postData.isComment == true) ...[
+                SizedBox(height: 22.h),
                 CustomButton(
                   onPressed: () {
-                    Get.to(() => ViewCommentScreen(postId: postData.id ?? ''));
+                    // Get.to(
+                    //   () => CreateCommentScreen(postId: postData.id ?? ''),
+                    // );
                   },
-                  title: AppText.viewComment.tr,
+                  title: AppText.closePost.tr,
                   buttonColor: AppColors.white,
                   buttonTextColor: AppColors.primary,
                 ),
+              ],
+
+              /// Comment Button
+              if (isBuyer == false) ...[
+                if (postData.isComment == false)
+                  CustomButton(
+                    onPressed: () {
+                      Get.to(
+                        () => CreateCommentScreen(postId: postData.id ?? ''),
+                      );
+                    },
+                    title: AppText.comment.tr,
+                  ),
+                // View Comment Button
+                if (postData.isComment == true) ...[
+                  CustomButton(
+                    onPressed: () {
+                      Get.to(
+                        () => ViewCommentScreen(postId: postData.id ?? ''),
+                      );
+                    },
+                    title: AppText.viewComment.tr,
+                    buttonColor: AppColors.white,
+                    buttonTextColor: AppColors.primary,
+                  ),
+                ],
               ],
             ],
           ),

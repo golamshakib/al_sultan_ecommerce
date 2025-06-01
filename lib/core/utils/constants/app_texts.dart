@@ -136,4 +136,9 @@ class AppText {
   static const String categories = 'categories';
   static const String userGuideline = 'userGuideline';
   static const String homeScreenTitle = 'homeScreenTitle';
+
+  /// Buyer Post
+  static const String closePost = "closePost";
+  static const String comments = "comments";
+  static const String sendMessage = "sendMessage";
 }

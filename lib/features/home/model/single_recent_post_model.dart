@@ -38,6 +38,7 @@ class Datum {
   String? category;
   String? address;
   String? description;
+  int? comment;
   List<String>? image;
   bool? isComment;
 
@@ -50,6 +51,7 @@ class Datum {
     this.address,
     this.description,
     this.image,
+    this.comment,
     this.isComment,
   });
 
@@ -61,7 +63,8 @@ class Datum {
     category = json['category'];
     address = json['address'];
     description = json['description'];
-    isComment = json['isComment'];
+    description = json['description'];
+    comment = json['comment'];
     image = json['image'].cast<String>();
   }
 
@@ -75,6 +78,7 @@ class Datum {
     data['address'] = address;
     data['description'] = description;
     data['isComment'] = isComment;
+    data['comment'] = comment;
     data['image'] = image;
     return data;
   }

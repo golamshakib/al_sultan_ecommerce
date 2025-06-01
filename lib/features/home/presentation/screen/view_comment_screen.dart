@@ -3,7 +3,7 @@ import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shimmer/shimmer.dart'; // Import shimmer package
+import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../controller/comment_controller.dart';
@@ -15,8 +15,7 @@ class ViewCommentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Fetch the comment data when the screen loads
-    controller.fetchSingleRecentPostData();
+    controller.fetchsSellerComment();
 
     return Scaffold(
       appBar: CustomAppBar(title: AppText.viewComment.tr),
@@ -25,7 +24,6 @@ class ViewCommentScreen extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 36.h),
-            // Use GetBuilder to reactively update the UI based on controller data
             GetBuilder<CommentController>(
               builder: (controller) {
                 if (controller.isLoading.value) {
@@ -68,46 +66,57 @@ class ViewCommentScreen extends StatelessWidget {
                     ),
                   );
                 } else if (controller.commentModel.value == null ||
-                    controller.commentModel.value!.data == null) {
+                    controller.commentModel.value!.data == null ||
+                    controller.commentModel.value!.data!.isEmpty) {
                   return Center(child: CustomText(text: "No comments found"));
                 } else {
-                  final data = controller.commentModel.value!.data!;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(
-                        text: data.name ?? "Unknown User",
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.sp,
-                      ),
-                      SizedBox(height: 4.h),
-                      CustomText(
-                        text: "${AppText.distance.tr}: ${data.distance}km",
-                        fontWeight: FontWeight.w400,
-                        fontSize: 16.sp,
-                        color: AppColors.secondary,
-                      ),
-                      SizedBox(height: 4.h),
-                      CustomText(
-                        text: "${AppText.brand.tr}: ${data.brand}",
-                        fontWeight: FontWeight.w400,
-                        fontSize: 16.sp,
-                        color: AppColors.secondary,
-                      ),
-                      SizedBox(height: 12.h),
-                      CustomText(
-                        text: "${AppText.comment.tr}:",
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16.sp,
-                      ),
-                      SizedBox(height: 4.h),
-                      CustomText(
-                        text: data.comment ?? "",
-                        fontWeight: FontWeight.w400,
-                        fontSize: 16.sp,
-                        color: AppColors.secondary,
-                      ),
-                    ],
+                  final data = controller.commentModel.value!.data![0];
+                  return Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(12.h),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Color(0xffDCDCDC)),
+                      borderRadius: BorderRadius.circular(8.h),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: data.name ?? "Unknown User",
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.sp,
+                        ),
+                        SizedBox(height: 4.h),
+                        CustomText(
+                          text:
+                              "${AppText.distance.tr}: ${data.distance ?? 0}km",
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16.sp,
+                          color: AppColors.secondary,
+                        ),
+                        SizedBox(height: 4.h),
+                        CustomText(
+                          text:
+                              "${AppText.brand.tr}: ${data.brand ?? 'Unknown'}",
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16.sp,
+                          color: AppColors.secondary,
+                        ),
+                        SizedBox(height: 12.h),
+                        CustomText(
+                          text: "${AppText.comment.tr}:",
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.sp,
+                        ),
+                        SizedBox(height: 4.h),
+                        CustomText(
+                          text: data.comment ?? "",
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16.sp,
+                          color: AppColors.secondary,
+                        ),
+                      ],
+                    ),
                   );
                 }
               },

@@ -22,7 +22,7 @@ class SellerHomeScreen extends StatelessWidget {
             SizedBox(height: 38.h),
             CustomText(text: AppText.recentPost.tr, fontSize: 18.sp),
             SizedBox(height: 14.h),
-            Expanded(child: RecentPostList()),
+            Expanded(child: RecentPostList(isBuyer: false)),
           ],
         ),
       ),
