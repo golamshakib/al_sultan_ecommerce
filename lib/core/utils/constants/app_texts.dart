@@ -130,5 +130,10 @@ class AppText {
   static const String createComment = 'createComment';
   static const String distance = "distance";
   static const String enterComment = "enterComment";
-    static const String sameBrand = "sameBrand";
+  static const String sameBrand = "sameBrand";
+
+  /// Buyer Home Screen
+  static const String categories = 'categories';
+  static const String userGuideline = 'userGuideline';
+  static const String homeScreenTitle = 'homeScreenTitle';
 }

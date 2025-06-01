@@ -6,7 +6,8 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/styles/custom_text.dart';
 
 class HomeProfileHeader extends StatelessWidget {
-  HomeProfileHeader({super.key});
+  final bool isLocation;
+  HomeProfileHeader({super.key, required this.isLocation});
   final profileController = Get.put(ProfileController());
 
   @override
@@ -45,12 +46,13 @@ class HomeProfileHeader extends StatelessWidget {
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w500,
               ),
-              CustomText(
-                text: profile.data?.location ?? '',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w400,
-                color: Color(0xff000000).withAlpha(127),
-              ),
+              if (isLocation == true)
+                CustomText(
+                  text: profile.data?.location ?? '',
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff000000).withAlpha(127),
+                ),
             ],
           );
         }),

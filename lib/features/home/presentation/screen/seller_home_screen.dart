@@ -18,7 +18,7 @@ class SellerHomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 14.h),
-            HomeProfileHeader(),
+            HomeProfileHeader(isLocation: true),
             SizedBox(height: 38.h),
             CustomText(text: AppText.recentPost.tr, fontSize: 18.sp),
             SizedBox(height: 14.h),
