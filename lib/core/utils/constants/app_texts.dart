@@ -146,4 +146,16 @@ class AppText {
   static const String sellerDetails = "sellerDetails";
   static const String sellerTitle = "sellerTitle";
   static const String shopName = "shopName";
+
+  /// Notification
+  static const String notifications = "notifications";
+  static const String yesterday = 'yesterday';
+  static const String noNotifications = 'noNotifications';
+  static const String hour = 'hour';
+  static const String newNotifications = 'newNotifications';
+  static const String notificationRead = 'notificationRead';
+
+  /// AppSnackBar
+  static const String error = 'error';
+  static const String success = 'success';
 }

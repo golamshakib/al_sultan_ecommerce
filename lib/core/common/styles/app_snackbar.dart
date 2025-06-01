@@ -1,12 +1,13 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'custom_text.dart';
 
 class AppSnackBar {
-  static void showError(String message, {String title = 'Error'}) {
+  static void showError(String message, {String? title}) {
     Get.snackbar(
-      title,
+      title ?? AppText.error.tr, // Translate inside the method
       message,
       snackPosition: SnackPosition.TOP,
       backgroundColor: Colors.red.withAlpha(230),
@@ -19,7 +20,7 @@ class AppSnackBar {
       isDismissible: true,
       snackStyle: SnackStyle.FLOATING,
       titleText: CustomText(
-        text: title,
+        text: title ?? AppText.error.tr, // Use translated value
         fontSize: 16.sp,
         fontWeight: FontWeight.bold,
         color: Colors.white,
@@ -33,9 +34,9 @@ class AppSnackBar {
     );
   }
 
-  static void showSuccess(String message, {String title = 'Success'}) {
+  static void showSuccess(String message, {String? title}) {
     Get.snackbar(
-      title,
+      title ?? AppText.success.tr, // Translate inside the method
       message,
       snackPosition: SnackPosition.TOP,
       backgroundColor: Colors.green.withAlpha(230),
@@ -48,7 +49,7 @@ class AppSnackBar {
       isDismissible: true,
       snackStyle: SnackStyle.FLOATING,
       titleText: CustomText(
-        text: title,
+        text: title ?? AppText.success.tr, // Use translated value
         fontSize: 16.sp,
         fontWeight: FontWeight.bold,
         color: Colors.white,

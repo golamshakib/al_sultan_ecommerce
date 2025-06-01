@@ -157,6 +157,18 @@ class AppTranslations extends Translations {
       AppText.sellerDetails: "Seller Details",
       AppText.sellerTitle: "Seller",
       AppText.shopName: "Shop Name",
+
+      /// Notification
+      AppText.notifications: 'Notification',
+      AppText.yesterday: 'Yesterday',
+      AppText.noNotifications: 'No notifications available',
+      AppText.hour: 'hour',
+      AppText.newNotifications: 'New Notifications',
+      AppText.notificationRead: 'Notification marked as read',
+
+      /// AppSnackBar
+      AppText.error: 'Error',
+      AppText.success: 'Success',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -309,6 +321,18 @@ class AppTranslations extends Translations {
       AppText.sellerDetails: "تفاصيل البائع",
       AppText.sellerTitle: "بائع",
       AppText.shopName: "اسم المتجر",
+
+      /// Notification
+      AppText.notifications: 'إشعار',
+      AppText.yesterday: 'أمس',
+      AppText.noNotifications: 'لا توجد إشعارات متاحة',
+      AppText.hour: 'ساعة',
+      AppText.newNotifications: 'الإشعارات الجديدة',
+      AppText.notificationRead: 'تم وضع علامة على الإشعار كمقروء',
+
+      /// AppSnackBar
+      AppText.error: 'خطأ',
+      AppText.success: 'نجاح',
     },
   };
 }

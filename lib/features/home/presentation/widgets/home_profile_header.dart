@@ -1,4 +1,5 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/features/notification/presentation/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:al_sultan_ecommerce/features/profile/controller/profile_controller.dart';
@@ -57,7 +58,9 @@ class HomeProfileHeader extends StatelessWidget {
           );
         }),
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            Get.to(() => NotificationScreen());
+          },
           child: Container(
             padding: EdgeInsets.all(6.h),
             decoration: BoxDecoration(
