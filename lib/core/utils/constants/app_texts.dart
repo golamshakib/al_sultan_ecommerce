@@ -141,4 +141,9 @@ class AppText {
   static const String closePost = "closePost";
   static const String comments = "comments";
   static const String sendMessage = "sendMessage";
+
+  /// Seller Detail
+  static const String sellerDetails = "sellerDetails";
+  static const String sellerTitle = "sellerTitle";
+  static const String shopName = "shopName";
 }

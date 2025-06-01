@@ -11,6 +11,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../../buyer_post/presentation/screen/buyer_view_comment_sceen.dart';
+import '../../../buyer_post/presentation/screen/close_post_screen.dart';
 import 'create_comment_screen.dart';
 import 'view_comment_screen.dart';
 
@@ -275,9 +276,7 @@ class SingleRecentPostScreen extends StatelessWidget {
                 SizedBox(height: 22.h),
                 CustomButton(
                   onPressed: () {
-                    // Get.to(
-                    //   () => CreateCommentScreen(postId: postData.id ?? ''),
-                    // );
+                    Get.to(() => ClosePostScreen(postId: postData.id ?? ''));
                   },
                   title: AppText.closePost.tr,
                   buttonColor: AppColors.white,

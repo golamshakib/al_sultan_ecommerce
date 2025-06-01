@@ -152,6 +152,11 @@ class AppTranslations extends Translations {
       AppText.closePost: 'Close Post',
       AppText.comments: 'Comments',
       AppText.sendMessage: 'Send Message',
+
+      /// Seller Detail
+      AppText.sellerDetails: "Seller Details",
+      AppText.sellerTitle: "Seller",
+      AppText.shopName: "Shop Name",
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -299,6 +304,11 @@ class AppTranslations extends Translations {
       AppText.closePost: 'إغلاق المنشور',
       AppText.comments: 'تعليقات',
       AppText.sendMessage: 'إرسال رسالة',
+
+      /// Seller Detail
+      AppText.sellerDetails: "تفاصيل البائع",
+      AppText.sellerTitle: "بائع",
+      AppText.shopName: "اسم المتجر",
     },
   };
 }
