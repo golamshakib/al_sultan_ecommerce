@@ -26,7 +26,7 @@ class CommentController extends GetxController {
     isLoading.value = false;
   }
 
-  Future<void> fetchSingleRecentPostData() async {
+  Future<void> fetchsSellerComment() async {
     isLoading.value = true;
     try {
       // Simulated demo data
@@ -34,13 +34,50 @@ class CommentController extends GetxController {
         success: true,
         statusCode: 200,
         message: "Tool fetched successfully",
-        data: Data(
-          id: "682dd91cd7b33eb03190063b",
-          name: "Md Rakib",
-          distance: 2,
-          brand: "mobile",
-          comment: "Mori ja tui",
-        ),
+        data: [
+          Data(
+            id: "682dd91cd7b33eb03190063b",
+            name: "Md Rakib",
+            distance: 2,
+            brand: "mobile",
+            comment: "Mori ja tui",
+          ),
+        ],
+      );
+    } catch (e) {
+      // Handle error if needed
+      log("Error: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchsBuyerComment() async {
+    isLoading.value = true;
+    try {
+      // Simulated demo data
+      commentModel.value = CommentModel(
+        success: true,
+        statusCode: 200,
+        message: "Tool fetched successfully",
+        data: [
+          Data(
+            id: "682dd91cd7b33eb03190063b",
+            name: "Md Rakib",
+            distance: 2,
+            brand: "mobile",
+            comment: "Mori ja tui",
+            sameBrand: true,
+          ),
+          Data(
+            id: "682dd91cd7b33eb03190063b",
+            name: "Md Rakib",
+            distance: 5,
+            brand: "mobile",
+            comment: "GOri Nam",
+            sameBrand: false,
+          ),
+        ],
       );
     } catch (e) {
       // Handle error if needed

@@ -130,5 +130,32 @@ class AppText {
   static const String createComment = 'createComment';
   static const String distance = "distance";
   static const String enterComment = "enterComment";
-    static const String sameBrand = "sameBrand";
+  static const String sameBrand = "sameBrand";
+
+  /// Buyer Home Screen
+  static const String categories = 'categories';
+  static const String userGuideline = 'userGuideline';
+  static const String homeScreenTitle = 'homeScreenTitle';
+
+  /// Buyer Post
+  static const String closePost = "closePost";
+  static const String comments = "comments";
+  static const String sendMessage = "sendMessage";
+
+  /// Seller Detail
+  static const String sellerDetails = "sellerDetails";
+  static const String sellerTitle = "sellerTitle";
+  static const String shopName = "shopName";
+
+  /// Notification
+  static const String notifications = "notifications";
+  static const String yesterday = 'yesterday';
+  static const String noNotifications = 'noNotifications';
+  static const String hour = 'hour';
+  static const String newNotifications = 'newNotifications';
+  static const String notificationRead = 'notificationRead';
+
+  /// AppSnackBar
+  static const String error = 'error';
+  static const String success = 'success';
 }

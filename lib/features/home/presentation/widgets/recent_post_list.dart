@@ -9,7 +9,8 @@ import '../screen/single_recent_post_screen.dart';
 import 'recent_post_box.dart';
 
 class RecentPostList extends StatelessWidget {
-  RecentPostList({super.key});
+  final bool isBuyer;
+  RecentPostList({super.key, required this.isBuyer});
   final recentPostController = Get.put(RecentPostController());
 
   @override
@@ -88,7 +89,10 @@ class RecentPostList extends StatelessWidget {
           final post = recentPostController.recentPostModel.value!.data![index];
           return GestureDetector(
             onTap: () {
-              Get.to(() => SingleRecentPostScreen(id: post.id ?? ''));
+              Get.to(
+                () =>
+                    SingleRecentPostScreen(id: post.id ?? '', isBuyer: isBuyer),
+              );
             },
             child: RecentPostBox(
               name: post.productName ?? "Unknown",

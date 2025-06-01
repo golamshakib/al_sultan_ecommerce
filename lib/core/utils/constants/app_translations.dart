@@ -141,6 +141,34 @@ class AppTranslations extends Translations {
       AppText.distance: 'Distance',
       AppText.enterComment: 'Please Enter the Comment',
       AppText.sameBrand: 'Same Brand',
+
+      /// Buyer Home Screen
+      AppText.categories: 'Categories',
+      AppText.userGuideline: 'User Guideline',
+      AppText.homeScreenTitle:
+          'In this marketplace app, buyers initiate the process by submitting a request, selecting their desired item category from a dropdown list that includes options like electronics, food, pharmaceuticals, and more. The request is then published and made visible to relevant sellers, who are notified and can browse active requests. Interested sellers submit offers with detailed information, pricing, and availability. The app facilitates geographic connections using tools like Google Maps, allowing buyers to consider offers based on price, quality, seller ratings, and location. Once a buyer selects an offer, secure payment is processed through the app, with an option for onsite payment if the seller is subscribed. Sellers handle delivery, and the app provides real-time shipping updates. After completion, both parties can leave ratings and feedback, fostering trust and improving the platform’s reliability.',
+
+      /// Buyer Post
+      AppText.closePost: 'Close Post',
+      AppText.comments: 'Comments',
+      AppText.sendMessage: 'Send Message',
+
+      /// Seller Detail
+      AppText.sellerDetails: "Seller Details",
+      AppText.sellerTitle: "Seller",
+      AppText.shopName: "Shop Name",
+
+      /// Notification
+      AppText.notifications: 'Notification',
+      AppText.yesterday: 'Yesterday',
+      AppText.noNotifications: 'No notifications available',
+      AppText.hour: 'hour',
+      AppText.newNotifications: 'New Notifications',
+      AppText.notificationRead: 'Notification marked as read',
+
+      /// AppSnackBar
+      AppText.error: 'Error',
+      AppText.success: 'Success',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -277,6 +305,34 @@ class AppTranslations extends Translations {
       AppText.distance: 'مسافة',
       AppText.enterComment: 'الرجاء إدخال التعليق',
       AppText.sameBrand: 'نفس العلامة التجارية',
+
+      /// Buyer Home Screen
+      AppText.categories: 'فئات',
+      AppText.userGuideline: 'دليل المستخدم',
+      AppText.homeScreenTitle:
+          'في تطبيق السوق هذا، يبدأ المشترون عملية الشراء بإرسال طلب، واختيار فئة المنتج المطلوبة من قائمة منسدلة تتضمن خيارات مثل الإلكترونيات، والمواد الغذائية، والأدوية، وغيرها. يُنشر الطلب بعد ذلك ويُتاح للبائعين المعنيين، الذين يتلقون إشعارًا ويتمكنون من تصفح الطلبات النشطة. يُقدم البائعون المهتمون عروضًا تتضمن معلومات مفصلة، ​​والأسعار، والتوافر. يُسهّل التطبيق التواصل الجغرافي باستخدام أدوات مثل خرائط جوجل، مما يسمح للمشترين بتقييم العروض بناءً على السعر، والجودة، وتقييمات البائع، والموقع. بمجرد اختيار المشتري لعرض ما، تتم معالجة الدفع الآمن من خلال التطبيق، مع إمكانية الدفع في الموقع إذا كان البائع مشتركًا. يتولى البائعون عملية التسليم، ويوفر التطبيق تحديثات فورية للشحن. بعد إتمام عملية الشراء، يمكن لكلا الطرفين ترك تقييماتهم وملاحظاتهم، مما يعزز الثقة ويعزز موثوقية المنصة.',
+
+      /// Buyer Post
+      AppText.closePost: 'إغلاق المنشور',
+      AppText.comments: 'تعليقات',
+      AppText.sendMessage: 'إرسال رسالة',
+
+      /// Seller Detail
+      AppText.sellerDetails: "تفاصيل البائع",
+      AppText.sellerTitle: "بائع",
+      AppText.shopName: "اسم المتجر",
+
+      /// Notification
+      AppText.notifications: 'إشعار',
+      AppText.yesterday: 'أمس',
+      AppText.noNotifications: 'لا توجد إشعارات متاحة',
+      AppText.hour: 'ساعة',
+      AppText.newNotifications: 'الإشعارات الجديدة',
+      AppText.notificationRead: 'تم وضع علامة على الإشعار كمقروء',
+
+      /// AppSnackBar
+      AppText.error: 'خطأ',
+      AppText.success: 'نجاح',
     },
   };
 }
