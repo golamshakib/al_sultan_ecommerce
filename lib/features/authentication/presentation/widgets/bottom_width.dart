@@ -21,16 +21,14 @@ class BottomWidth extends StatelessWidget {
     return Row(
       children: [
         CustomText(
-          isOutfit: true,
           text: mainLine,
           fontSize: 14.sp,
-          color: AppColors.secondary,
-          fontWeight: FontWeight.w600,
+          color: AppColors.light,
+          fontWeight: FontWeight.w400,
         ),
         GestureDetector(
           onTap: subLineOnTap,
           child: CustomText(
-            isOutfit: true,
             text: " $subLine",
             fontSize: 14.sp,
             color: AppColors.primary,

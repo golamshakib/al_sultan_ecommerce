@@ -45,7 +45,6 @@ class ForgetPasswordScreen extends StatelessWidget {
             ),
             SizedBox(height: 60.h),
             CustomText(
-              isOutfit: true,
               text: "${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr}",
               fontSize: 16.sp,
             ),
@@ -62,11 +61,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 Get.to(() => OtpScreen(isSignup: false), arguments: arguments);
               },
               title: AppText.next.tr,
-              buttonColor: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.third, AppColors.primary],
-              ),
+              buttonColor: AppColors.primary,
             ),
             SizedBox(height: 16.h),
           ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/common/styles/custom_text.dart';
+import '../../../../core/utils/constants/app_colors.dart';
 import '../../controllers/login_controller.dart';
 
 class Remember extends StatelessWidget {
@@ -29,7 +30,7 @@ class Remember extends StatelessWidget {
                   margin: EdgeInsets.only(right: 8.sp),
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    border: Border.all(color: Colors.black, width: 0.5),
+                    border: Border.all(color: AppColors.light, width: 1.w),
                   ),
                   child:
                       controller.isRemember.value
@@ -38,7 +39,7 @@ class Remember extends StatelessWidget {
                               width: 10.sp,
                               height: 10.sp,
                               decoration: const BoxDecoration(
-                                color: Colors.black,
+                                color: AppColors.primary,
                                 shape: BoxShape.rectangle,
                               ),
                             ),
@@ -46,11 +47,10 @@ class Remember extends StatelessWidget {
                           : null,
                 ),
                 CustomText(
-                  isOutfit: true,
                   text: AppText.remember.tr,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xff666666),
+                  color: AppColors.light,
                 ),
               ],
             ),

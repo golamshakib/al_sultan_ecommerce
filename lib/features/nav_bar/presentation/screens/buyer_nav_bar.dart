@@ -106,18 +106,19 @@ class BuyerNavBar extends StatelessWidget {
             icon,
             color:
                 isColor
-                    ? (isSelected ? AppColors.primary : Color(0xff696969))
+                    ? (isSelected ? AppColors.primary : AppColors.light)
                     : null,
             width: width ?? 24.w,
             height: height ?? 24.h,
+            fit: BoxFit.fill,
           ),
           if (isText == true) ...[
             SizedBox(height: 4.h),
             CustomText(
               text: label,
-              color: isSelected ? AppColors.primary : Colors.grey,
-              fontSize: 12,
-              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+              color: isSelected ? AppColors.primary : AppColors.light,
+              fontSize: 12.sp,
+              fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
             ),
           ],
         ],

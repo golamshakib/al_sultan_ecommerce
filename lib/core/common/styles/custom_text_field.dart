@@ -66,9 +66,9 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       style:
           style ??
-          GoogleFonts.outfit(
+          GoogleFonts.poppins(
             color: AppColors.black,
-            fontSize: 16.sp,
+            fontSize: 14.sp,
             height: 20.h / 14.h,
           ),
       decoration: InputDecoration(
@@ -81,37 +81,37 @@ class CustomTextField extends StatelessWidget {
                     isPasswordVisible ?? false
                         ? Icons.visibility
                         : Icons.visibility_off,
-                    color: const Color.fromRGBO(99, 111, 133, 1),
+                    color: AppColors.light,
                   ),
                   onPressed: togglePasswordVisibility,
                 )
                 : suffix,
         hintStyle:
             hintStyle ??
-            GoogleFonts.outfit(
-              color: Color(0xFF808080),
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w500,
+            GoogleFonts.poppins(
+              color: AppColors.light,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w400,
               height: 20.h / 14.h,
             ),
-        fillColor: fillColor ?? Colors.white,
+        fillColor: fillColor ?? AppColors.white,
         filled: true,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
-            color: borderColor ?? Color(0xFFEFEFEF),
+            color: borderColor ?? AppColors.stock,
             width: 1.w,
           ),
           borderRadius: BorderRadius.circular(radius),
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(
-            color: borderColor ?? Color(0xFFDADADA),
+            color: borderColor ?? AppColors.primary,
             width: 1.w,
           ),
           borderRadius: BorderRadius.circular(radius),
         ),
         contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 12.w),
-        errorStyle: GoogleFonts.outfit(
+        errorStyle: GoogleFonts.poppins(
           color: Colors.redAccent,
           fontSize: 12.sp,
           fontWeight: FontWeight.w500,

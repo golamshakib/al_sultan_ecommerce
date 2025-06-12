@@ -12,7 +12,6 @@ class CustomText extends StatelessWidget {
   final TextOverflow? textOverflow;
   final TextDecoration? decoration;
   final Color? decorationColor;
-  final bool? isOutfit;
 
   final TextAlign? textAlign;
   const CustomText({
@@ -26,7 +25,6 @@ class CustomText extends StatelessWidget {
     this.decoration,
     this.decorationColor,
     this.textAlign,
-    this.isOutfit,
   });
 
   @override
@@ -34,24 +32,14 @@ class CustomText extends StatelessWidget {
     return Text(
       textAlign: textAlign,
       text,
-      style:
-          isOutfit == true
-              ? GoogleFonts.outfit(
-                decoration: decoration,
-                decorationColor: decorationColor ?? const Color(0xffA59F92),
-                fontSize: fontSize ?? 16.sp,
-                //letterSpacing: 1,
-                color: color ?? AppColors.textPrimary,
-                fontWeight: fontWeight ?? FontWeight.w600,
-              )
-              : GoogleFonts.inter(
-                decoration: decoration,
-                decorationColor: decorationColor ?? const Color(0xffA59F92),
-                fontSize: fontSize ?? 16.sp,
-                //letterSpacing: 1,
-                color: color ?? AppColors.textPrimary,
-                fontWeight: fontWeight ?? FontWeight.w600,
-              ),
+      style: GoogleFonts.poppins(
+        decoration: decoration,
+        decorationColor: decorationColor ?? const Color(0xffA59F92),
+        fontSize: fontSize ?? 16.sp,
+        //letterSpacing: 1,
+        color: color ?? AppColors.primary,
+        fontWeight: fontWeight ?? FontWeight.w600,
+      ),
       overflow: textOverflow,
       maxLines: maxLines,
     );
