@@ -29,18 +29,23 @@ class CreateCommentScreen extends StatelessWidget {
               hintText: AppText.createComment.tr,
               maxLine: 3,
             ),
-            SizedBox(height: 16.h), // Space between text field and checkbox
+            SizedBox(height: 8.h), // Space between text field and checkbox
             Obx(
               () => Row(
                 children: [
                   Checkbox(
-                    activeColor: AppColors.primary,
+                    activeColor: AppColors.light,
                     value: controller.sameBrand.value,
                     onChanged: (bool? value) {
                       controller.sameBrand.value = value ?? false;
                     },
                   ),
-                  CustomText(text: AppText.sameBrand, fontSize: 16.sp),
+                  CustomText(
+                    text: AppText.sameBrand.tr,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.light,
+                  ),
                 ],
               ),
             ),
@@ -49,7 +54,7 @@ class CreateCommentScreen extends StatelessWidget {
               onPressed: () {
                 controller.postComment();
               },
-              title: AppText.comment.tr,
+              title: AppText.submitOffer.tr,
             ),
           ],
         ),

@@ -158,4 +158,6 @@ class AppText {
   /// AppSnackBar
   static const String error = 'error';
   static const String success = 'success';
+
+  static const String submitOffer = 'submitOffer';
 }

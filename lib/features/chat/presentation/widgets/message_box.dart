@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,7 @@ class MessageBox extends StatelessWidget {
   final String image;
   final String subtitle;
   final String time;
-  final bool isRead;
+
   final VoidCallback onTap;
 
   MessageBox({
@@ -21,7 +22,7 @@ class MessageBox extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.time,
-    required this.isRead,
+
     required this.onTap,
     required this.image,
   });
@@ -84,11 +85,12 @@ class MessageBox extends StatelessWidget {
                               width: 40.w,
                               height: 40.h,
                               child: CircularProgressIndicator(
-                                value: loadingProgress.expectedTotalBytes !=
-                                        null
-                                    ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
-                                    : null,
+                                value:
+                                    loadingProgress.expectedTotalBytes != null
+                                        ? loadingProgress
+                                                .cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                        : null,
                               ),
                             );
                           },
@@ -112,13 +114,12 @@ class MessageBox extends StatelessWidget {
                       text: title,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
-                      color: const Color.fromRGBO(45, 45, 45, 1),
                     ),
                     CustomText(
                       text: subtitle,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w400,
-                      color: const Color.fromRGBO(99, 111, 133, 1),
+                      color: AppColors.light,
                     ),
                   ],
                 ),
@@ -126,21 +127,12 @@ class MessageBox extends StatelessWidget {
             ),
             Column(
               children: [
-                if (!isRead)
-                  Container(
-                    width: 8.w,
-                    height: 8.w,
-                    decoration: const BoxDecoration(
-                      color: Color.fromRGBO(74, 144, 226, 1),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
                 SizedBox(height: 4.h),
                 CustomText(
                   text: time,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w400,
-                  color: const Color.fromRGBO(99, 111, 133, 1),
+                  color: AppColors.light,
                 ),
               ],
             ),

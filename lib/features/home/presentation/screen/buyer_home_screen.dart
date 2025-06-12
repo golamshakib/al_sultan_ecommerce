@@ -33,7 +33,7 @@ class BuyerHomeScreen extends StatelessWidget {
                 text: AppText.homeScreenTitle.tr,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.secondary,
+                color: AppColors.light,
               ),
               SizedBox(height: 16.h),
             ],

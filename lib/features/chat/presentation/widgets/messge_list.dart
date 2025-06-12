@@ -81,7 +81,7 @@ class MessageList extends StatelessWidget {
             title: user?.name ?? '',
             subtitle: message.lastMessage ?? '',
             time: controller.formatTime(message.lastMessageDate),
-            isRead: true,
+
             image:
                 user?.profileImage?.isNotEmpty == true
                     ? user!.profileImage!

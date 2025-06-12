@@ -34,7 +34,7 @@ class CustomText extends StatelessWidget {
       text,
       style: GoogleFonts.poppins(
         decoration: decoration,
-        decorationColor: decorationColor ?? const Color(0xffA59F92),
+        decorationColor: decorationColor ?? AppColors.primary,
         fontSize: fontSize ?? 16.sp,
         //letterSpacing: 1,
         color: color ?? AppColors.primary,
