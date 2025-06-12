@@ -20,24 +20,21 @@ class OnboardingScreen extends StatelessWidget {
             ImagePath.onboarding,
             fit: BoxFit.fill,
             width: 400.w,
-            height: 450.h,
+            height: 500.h,
           ),
           Spacer(),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: Column(
               children: [
-                CustomText(
-                  text: AppText.onboradingTitle.tr,
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.w700,
-                ),
+                CustomText(text: AppText.onboradingTitle.tr, fontSize: 24.sp),
                 SizedBox(height: 12.h),
                 CustomText(
                   textAlign: TextAlign.center,
                   text: AppText.onboradingSubtitle.tr,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w400,
+                  color: AppColors.light,
                 ),
                 SizedBox(height: 40.h),
                 CustomButton(
@@ -59,7 +56,7 @@ class OnboardingScreen extends StatelessWidget {
                   },
                   title: AppText.seller.tr,
                   buttonColor: AppColors.textWhite,
-                  buttonTextColor: AppColors.textSecondary,
+                  buttonTextColor: AppColors.primary,
                 ),
                 SizedBox(height: 60.h),
               ],

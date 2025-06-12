@@ -35,7 +35,7 @@ class Categories extends StatelessWidget {
                   height: 80.h,
                   padding: EdgeInsets.all(8.h),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withAlpha(92),
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(8.h),
                   ),
                   child: Align(
@@ -44,7 +44,7 @@ class Categories extends StatelessWidget {
                       textAlign: TextAlign.center,
                       text: categories[index].tr,
                       fontSize: 14.sp,
-                      color: AppColors.primary,
+                      color: AppColors.white,
                     ),
                   ),
                 ),

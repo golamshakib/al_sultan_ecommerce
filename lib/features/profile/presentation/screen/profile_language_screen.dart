@@ -65,7 +65,7 @@ class ProfileLanguageScreen extends StatelessWidget {
             color:
                 controller.selectedLanguage.value == value
                     ? AppColors.primary
-                    : AppColors.white,
+                    : Color(0xFFFAFAFA),
             borderRadius: BorderRadius.circular(8.h),
             border: Border.all(
               color:

@@ -39,7 +39,7 @@ class ResetPasswordScreen extends StatelessWidget {
               text: AppText.resetPasswordTitle.tr,
               fontWeight: FontWeight.w400,
               fontSize: 14.sp,
-              color: AppColors.secondary,
+              color: AppColors.light,
             ),
             SizedBox(height: 8.h),
             BottomWidth(
@@ -50,11 +50,7 @@ class ResetPasswordScreen extends StatelessWidget {
               },
             ),
             SizedBox(height: 60.h),
-            CustomText(
-              isOutfit: true,
-              text: AppText.password.tr,
-              fontSize: 16.sp,
-            ),
+            CustomText(text: AppText.password.tr, fontSize: 16.sp),
             SizedBox(height: 8.h),
             Obx(
               () => CustomTextField(
@@ -65,9 +61,9 @@ class ResetPasswordScreen extends StatelessWidget {
                 suffix: IconButton(
                   icon: Icon(
                     controller.isPasswordVisible.value
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: Color(0xff1C1C1C),
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    color: AppColors.light,
                   ),
                   onPressed: controller.togglePasswordVisibility,
                 ),
@@ -75,7 +71,6 @@ class ResetPasswordScreen extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             CustomText(
-              isOutfit: true,
               text: "${AppText.confirm.tr} ${AppText.password.tr}",
               fontSize: 16.sp,
             ),
@@ -89,9 +84,9 @@ class ResetPasswordScreen extends StatelessWidget {
                 suffix: IconButton(
                   icon: Icon(
                     controller.isConfirmPasswordVisible.value
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: Color(0xff1C1C1C),
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    color: AppColors.light,
                   ),
                   onPressed: controller.toggleConfirmPasswordVisibility,
                 ),
@@ -103,11 +98,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 Get.toNamed(AppRoute.loginScreen, arguments: arguments);
               },
               title: AppText.resetPasswordButton.tr,
-              buttonColor: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.third, AppColors.primary],
-              ),
+              buttonColor: AppColors.primary,
             ),
             SizedBox(height: 16.h),
           ],

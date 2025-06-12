@@ -30,23 +30,24 @@ class VerifyBox extends StatelessWidget {
               fieldHeight: 49.h,
               fieldWidth: 48.w,
               activeFillColor: AppColors.primary,
-              selectedFillColor: Color(0xffE8E8E8),
+              selectedFillColor: AppColors.light,
               inactiveFillColor: Colors.white,
               activeColor: AppColors.primary,
-              selectedColor: Color(0xffE8E8E8),
+              selectedColor: AppColors.light,
               inactiveColor: Color(0xffE8E8E8),
               inactiveBorderWidth: 1.5.w,
             ),
             cursorColor: AppColors.primary,
             keyboardType: TextInputType.number,
-            textStyle: GoogleFonts.inter(
+            textStyle: GoogleFonts.poppins(
               fontSize: 24.sp,
               fontWeight: FontWeight.w700,
+              color: AppColors.white,
             ),
             enableActiveFill: true,
           ),
         ),
-        SizedBox(height: 89.h),
+        SizedBox(height: 10.h),
         // Timer or Resend
         Obx(() {
           return Center(
@@ -57,42 +58,40 @@ class VerifyBox extends StatelessWidget {
                         // controller.resendOtp();
                         controller.startTimer();
                       },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 4.0,
                         children: [
                           CustomText(
-                            isOutfit: true,
                             text: AppText.receiveCode.tr,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xff696969),
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.light,
                           ),
                           CustomText(
-                            isOutfit: true,
                             text: AppText.requestAgain.tr,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w400,
                             color: AppColors.primary,
                           ),
                         ],
                       ),
                     )
-                    : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    : Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 4.0,
                       children: [
                         CustomText(
-                          isOutfit: true,
                           text: AppText.receiveCode.tr,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w400,
                           color: Color(0xff696969),
                         ),
                         CustomText(
-                          isOutfit: true,
                           text:
                               '${AppText.resendCode.tr} 00:${controller.start.value.toString().padLeft(2, '0')}',
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w400,
                           color: AppColors.primary,
                         ),
                       ],

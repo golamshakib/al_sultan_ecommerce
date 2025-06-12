@@ -55,7 +55,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     IconPath.back,
                     width: 44.w,
                     height: 44.h,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                   ),
                 ),
               )
@@ -72,7 +72,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               text: title,
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
-              color: Color.fromRGBO(45, 45, 45, 1),
             ),
           ],
         ),

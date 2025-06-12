@@ -19,7 +19,7 @@ class BuyerViewCommentSceen extends StatelessWidget {
   Widget build(BuildContext context) {
     controller.fetchsBuyerComment();
     return Scaffold(
-      appBar: CustomAppBar(title: AppText.comment.tr),
+      appBar: CustomAppBar(title: AppText.viewComment.tr),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.h),
         child: Column(
@@ -88,35 +88,35 @@ class BuyerViewCommentSceen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                CustomText(
-                                  text: data.name ?? "Unknown User",
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16.sp,
-                                ),
-                                SizedBox(height: 4.h),
-                                CustomText(
-                                  text:
-                                      "${AppText.distance.tr}: ${data.distance ?? 0}km",
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 16.sp,
-                                  color: AppColors.secondary,
-                                ),
+                                CustomText(text: data.name ?? "Unknown User"),
                                 SizedBox(height: 4.h),
                                 Row(
                                   children: [
                                     CustomText(
-                                      text:
-                                          "${AppText.brand.tr}: ${data.brand ?? 'Unknown'} ",
+                                      text: "${AppText.distance.tr}: ",
+                                    ),
+                                    CustomText(
+                                      text: "${data.distance ?? 0}km",
                                       fontWeight: FontWeight.w400,
-                                      fontSize: 16.sp,
-                                      color: AppColors.secondary,
+                                      color: AppColors.light,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 4.h),
+                                Row(
+                                  children: [
+                                    CustomText(text: "${AppText.brand.tr}: "),
+                                    CustomText(
+                                      text: "${data.brand ?? 'Unknown'} ",
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.light,
                                     ),
                                     if (data.sameBrand == true) ...[
                                       CustomText(
                                         text: "(${AppText.sameBrand.tr})",
                                         fontWeight: FontWeight.w400,
                                         fontSize: 16.sp,
-                                        color: AppColors.secondary,
+                                        color: AppColors.light,
                                       ),
                                     ],
                                   ],
@@ -128,11 +128,19 @@ class BuyerViewCommentSceen extends StatelessWidget {
                                   fontSize: 16.sp,
                                 ),
                                 SizedBox(height: 4.h),
-                                CustomText(
-                                  text: data.comment ?? "",
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 16.sp,
-                                  color: AppColors.secondary,
+                                Container(
+                                  width: double.infinity,
+                                  padding: EdgeInsets.all(12.h),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: AppColors.stock),
+                                    borderRadius: BorderRadius.circular(8.h),
+                                  ),
+                                  child: CustomText(
+                                    text: data.comment ?? "",
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 16.sp,
+                                    color: AppColors.light,
+                                  ),
                                 ),
                                 SizedBox(height: 16.h),
                                 Padding(

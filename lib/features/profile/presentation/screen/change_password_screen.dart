@@ -36,13 +36,13 @@ class ChangePasswordScreen extends StatelessWidget {
                   obscureText: controller.isOldPasswordVisible.value,
                   controller: controller.currentPasswordController,
                   hintText: AppText.enterPassword.tr,
-                  prefixIcon: Icon(Icons.lock_outline),
+
                   suffix: GestureDetector(
                     child: Icon(
                       controller.isOldPasswordVisible.value
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: Color(0xff1C1C1C),
+                      color: AppColors.light,
                     ),
                     onTap: () {
                       controller.toggleOldPasswordVisibility();
@@ -62,13 +62,12 @@ class ChangePasswordScreen extends StatelessWidget {
                   obscureText: controller.isNewPasswordVisible.value,
                   controller: controller.newPasswordController,
                   hintText: AppText.enterPassword.tr,
-                  prefixIcon: Icon(Icons.lock_outline),
                   suffix: GestureDetector(
                     child: Icon(
                       controller.isNewPasswordVisible.value
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: Color(0xff1C1C1C),
+                      color: AppColors.light,
                     ),
                     onTap: () {
                       controller.toggleNewPasswordVisibility();
@@ -87,14 +86,13 @@ class ChangePasswordScreen extends StatelessWidget {
                   validator: (value) => AppValidator.validatePassword(value),
                   obscureText: controller.isConfirmPasswordVisible.value,
                   controller: controller.confirmPasswordController,
-                  prefixIcon: Icon(Icons.lock_outline),
                   hintText: AppText.enterPassword.tr,
                   suffix: GestureDetector(
                     child: Icon(
                       controller.isConfirmPasswordVisible.value
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: Color(0xff1C1C1C),
+                      color: AppColors.light,
                     ),
                     onTap: () {
                       controller.toggleConfirmPasswordVisibility();

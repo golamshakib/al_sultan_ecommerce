@@ -30,8 +30,9 @@ class RecentPostList extends StatelessWidget {
                   vertical: 10.5.h,
                 ),
                 decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.h),
                   color: Colors.white,
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
                       color: Color.fromRGBO(0, 0, 0, 0.16),
                       offset: Offset(0, 1),

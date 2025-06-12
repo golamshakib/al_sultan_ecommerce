@@ -46,11 +46,9 @@ class LanguageScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          isOutfit: true,
           fontWeight: FontWeight.w600,
           text: AppText.languageTitle.tr,
           fontSize: 24.sp,
-          color: AppColors.textPrimary,
         ),
         SizedBox(height: 54.h),
         _buildLanguageTile(AppText.english.tr, 'en'),
@@ -73,7 +71,7 @@ class LanguageScreen extends StatelessWidget {
             color:
                 controller.selectedLanguage.value == value
                     ? AppColors.primary
-                    : AppColors.white,
+                    : Color(0xFFFAFAFA),
             borderRadius: BorderRadius.circular(8.h),
             border: Border.all(
               color:
@@ -83,7 +81,6 @@ class LanguageScreen extends StatelessWidget {
             ),
           ),
           child: CustomText(
-            isOutfit: true,
             text: language,
             color:
                 controller.selectedLanguage.value == value

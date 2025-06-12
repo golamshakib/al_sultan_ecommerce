@@ -1,3 +1,4 @@
+import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/features/notification/presentation/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
@@ -45,14 +46,14 @@ class HomeProfileHeader extends StatelessWidget {
               CustomText(
                 text: profile.data?.name ?? '',
                 fontSize: 18.sp,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
               if (isLocation == true)
                 CustomText(
                   text: profile.data?.location ?? '',
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xff000000).withAlpha(127),
+                  color: AppColors.light,
                 ),
             ],
           );
@@ -64,10 +65,14 @@ class HomeProfileHeader extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.all(6.h),
             decoration: BoxDecoration(
-              color: Color(0xffF6F6F6),
+              color: AppColors.light,
               borderRadius: BorderRadius.circular(36.h),
             ),
-            child: Icon(Icons.notifications, size: 24.sp),
+            child: Icon(
+              Icons.notifications,
+              size: 24.sp,
+              color: AppColors.primary,
+            ),
           ),
         ),
       ],

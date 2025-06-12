@@ -136,10 +136,10 @@ class AppTranslations extends Translations {
       AppText.category: 'Category',
       AppText.description: 'Description',
       AppText.comment: 'Comment',
-      AppText.viewComment: 'View Comment',
-      AppText.createComment: 'Create Comment',
+      AppText.viewComment: 'View Offer',
+      AppText.createComment: 'Create Offer',
       AppText.distance: 'Distance',
-      AppText.enterComment: 'Please Enter the Comment',
+      AppText.enterComment: 'Please Enter the Offer',
       AppText.sameBrand: 'Same Brand',
 
       /// Buyer Home Screen
@@ -150,7 +150,7 @@ class AppTranslations extends Translations {
 
       /// Buyer Post
       AppText.closePost: 'Close Post',
-      AppText.comments: 'Comments',
+      AppText.comments: 'Offers',
       AppText.sendMessage: 'Send Message',
 
       /// Seller Detail
@@ -169,6 +169,7 @@ class AppTranslations extends Translations {
       /// AppSnackBar
       AppText.error: 'Error',
       AppText.success: 'Success',
+      AppText.submitOffer: 'Submit Offer',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -300,10 +301,10 @@ class AppTranslations extends Translations {
       AppText.category: 'فئة',
       AppText.description: 'وصف',
       AppText.comment: 'تعليق',
-      AppText.viewComment: 'عرض التعليق',
-      AppText.createComment: 'إنشاء تعليق',
+      AppText.viewComment: 'عرض العرض',
+      AppText.createComment: 'إنشاء عرض',
       AppText.distance: 'مسافة',
-      AppText.enterComment: 'الرجاء إدخال التعليق',
+      AppText.enterComment: 'الرجاء إدخال العرض',
       AppText.sameBrand: 'نفس العلامة التجارية',
 
       /// Buyer Home Screen
@@ -314,7 +315,7 @@ class AppTranslations extends Translations {
 
       /// Buyer Post
       AppText.closePost: 'إغلاق المنشور',
-      AppText.comments: 'تعليقات',
+      AppText.comments: 'العروض',
       AppText.sendMessage: 'إرسال رسالة',
 
       /// Seller Detail
@@ -333,6 +334,7 @@ class AppTranslations extends Translations {
       /// AppSnackBar
       AppText.error: 'خطأ',
       AppText.success: 'نجاح',
+      AppText.submitOffer: 'إرسال العرض',
     },
   };
 }

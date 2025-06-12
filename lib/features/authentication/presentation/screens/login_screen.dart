@@ -47,9 +47,7 @@ class LoginScreen extends StatelessWidget {
             ),
             SizedBox(height: 60.h),
             CustomText(
-              isOutfit: true,
               text: "${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr}",
-              fontSize: 16.sp,
             ),
             SizedBox(height: 8.h),
             CustomTextField(
@@ -58,11 +56,7 @@ class LoginScreen extends StatelessWidget {
                   "${AppText.enter.tr} ${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr} ${AppText.number.tr} ",
             ),
             SizedBox(height: 16.h),
-            CustomText(
-              isOutfit: true,
-              text: AppText.password.tr,
-              fontSize: 16.sp,
-            ),
+            CustomText(text: AppText.password.tr, fontSize: 16.sp),
             SizedBox(height: 8.h),
             Obx(
               () => CustomTextField(
@@ -74,7 +68,7 @@ class LoginScreen extends StatelessWidget {
                     controller.isPasswordVisible.value
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
-                    color: AppColors.textPrimary,
+                    color: AppColors.light,
                   ),
                   onTap: () {
                     controller.togglePasswordVisibility();
@@ -95,7 +89,6 @@ class LoginScreen extends StatelessWidget {
                     );
                   },
                   child: CustomText(
-                    isOutfit: true,
                     text: "${AppText.forget.tr}?",
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -117,11 +110,7 @@ class LoginScreen extends StatelessWidget {
                         Get.toNamed(AppRoute.sellerNavBar);
                       },
               title: AppText.login.tr,
-              buttonColor: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.third, AppColors.primary],
-              ),
+              buttonColor: AppColors.primary,
             ),
             SizedBox(height: 16.h),
           ],

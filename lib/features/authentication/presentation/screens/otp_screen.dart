@@ -31,18 +31,13 @@ class OtpScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 120.h),
-            CustomText(
-              text: AppText.otpVerification.tr,
-              isOutfit: true,
-              fontSize: 24.sp,
-            ),
+            CustomText(text: AppText.otpVerification.tr, fontSize: 24.sp),
             SizedBox(height: 8.h),
             CustomText(
               text: AppText.otpTitle.tr,
-              isOutfit: true,
               fontSize: 14.sp,
               fontWeight: FontWeight.w400,
-              color: AppColors.secondary,
+              color: AppColors.light,
             ),
             SizedBox(height: 12.h),
             BottomWidth(
@@ -56,12 +51,7 @@ class OtpScreen extends StatelessWidget {
               },
             ),
             SizedBox(height: 68.h),
-            CustomText(
-              text: AppText.enterOtp.tr,
-              isOutfit: true,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
-            ),
+            CustomText(text: AppText.enterOtp.tr, fontSize: 14.sp),
             SizedBox(height: 8.h),
             VerifyBox(),
             Spacer(),
@@ -85,11 +75,7 @@ class OtpScreen extends StatelessWidget {
                         );
                       },
               title: AppText.next.tr,
-              buttonColor: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.third, AppColors.primary],
-              ),
+              buttonColor: AppColors.primary,
             ),
             SizedBox(height: 16.h),
           ],
