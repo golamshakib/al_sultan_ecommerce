@@ -1,5 +1,6 @@
 import 'package:al_sultan_ecommerce/core/common/styles/custom_button.dart';
 import 'package:al_sultan_ecommerce/core/common/styles/custom_text.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -61,14 +62,14 @@ class SubscriptionScreen extends StatelessWidget {
           CustomText(
             text: subtitle1,
             fontSize: 14.sp,
-            color: Color(0xff955E41),
+            color: AppColors.light,
             fontWeight: FontWeight.w400,
           ),
           SizedBox(height: 18.h),
           CustomText(
             text: subtitle2,
             fontSize: 14.sp,
-            color: Color(0xff955E41),
+            color: AppColors.light,
             fontWeight: FontWeight.w400,
           ),
           SizedBox(height: 18.h),

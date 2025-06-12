@@ -11,6 +11,8 @@ class ProfileListWidget extends StatelessWidget {
   final bool isButton;
   final bool switchValue;
   final ValueChanged<bool>? onSwitchChanged;
+  final Color? iconColor;
+  final Color? textColor;
 
   const ProfileListWidget({
     super.key,
@@ -20,6 +22,8 @@ class ProfileListWidget extends StatelessWidget {
     this.isButton = false,
     this.switchValue = false,
     this.onSwitchChanged,
+    this.iconColor,
+    this.textColor,
   });
 
   @override
@@ -45,14 +49,14 @@ class ProfileListWidget extends StatelessWidget {
                 height: 24.h,
                 width: 24.w,
                 fit: BoxFit.cover,
-                color: AppColors.theme,
+                color: iconColor ?? AppColors.primary,
               ),
               SizedBox(width: 8.w),
               CustomText(
                 text: title,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w400,
-                color: AppColors.textPrimary,
+                color: textColor ?? AppColors.textPrimary,
               ),
             ],
           ),
@@ -72,7 +76,7 @@ class ProfileListWidget extends StatelessWidget {
               : Icon(
                 Icons.arrow_forward_ios,
                 size: 20.sp,
-                color: Color(0xff01AC66),
+                color: iconColor ?? AppColors.primary,
               ),
         ],
       ),

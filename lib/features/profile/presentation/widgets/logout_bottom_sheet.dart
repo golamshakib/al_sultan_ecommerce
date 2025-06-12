@@ -21,11 +21,7 @@ class LogoutBottomSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(height: 24.h),
-              CustomText(
-                text: AppText.logOut.tr,
-                fontSize: 18.sp,
-                color: Color(0xff242424),
-              ),
+              CustomText(text: AppText.logOut.tr, fontSize: 18.sp),
               SizedBox(height: 12.h),
               Divider(color: Color(0xff000000).withAlpha(25)),
               SizedBox(height: 12.h),
@@ -34,7 +30,7 @@ class LogoutBottomSheet extends StatelessWidget {
                 text: AppText.areYou.tr,
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w400,
-                color: Color(0xff797979),
+                color: AppColors.light,
               ),
               SizedBox(height: 40.h),
               Row(
@@ -42,7 +38,7 @@ class LogoutBottomSheet extends StatelessWidget {
                   Expanded(
                     child: CustomButton(
                       buttonColor: AppColors.white,
-                      buttonTextColor: AppColors.textSecondary,
+                      buttonTextColor: AppColors.primary,
                       borderColor: AppColors.primary,
                       radius: 78.h,
                       onPressed: () {

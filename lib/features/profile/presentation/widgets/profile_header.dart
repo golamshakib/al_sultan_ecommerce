@@ -79,7 +79,7 @@ class ProfileHeader extends StatelessWidget {
                         padding: EdgeInsets.all(6.w),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.theme,
+                          color: AppColors.primary,
                           border: Border.all(
                             color: const Color(0xffF9F9F9),
                             width: 1.5.w,
@@ -147,7 +147,7 @@ class ProfileHeader extends StatelessWidget {
                     },
                     child: Icon(
                       controller.isEditingName.value ? Icons.check : Icons.edit,
-                      color: AppColors.theme,
+                      color: AppColors.primary,
                       size: 20.sp,
                     ),
                   ),

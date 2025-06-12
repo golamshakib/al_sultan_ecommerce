@@ -1,3 +1,4 @@
+import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:al_sultan_ecommerce/features/profile/presentation/widgets/logout_bottom_sheet.dart';
@@ -67,6 +68,8 @@ class ProfileList extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         ProfileListWidget(
+          iconColor: AppColors.theme,
+          textColor: AppColors.theme,
           icon: IconPath.logout,
           title: AppText.logOut.tr,
           onTap: () {

@@ -15,7 +15,7 @@ class HelpScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(title: AppText.help.tr),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
         child: Container(
           padding: EdgeInsets.all(12.h),
           decoration: BoxDecoration(
@@ -40,9 +40,9 @@ class HelpScreen extends StatelessWidget {
           text: title,
           fontWeight: FontWeight.w500,
           fontSize: 14.sp,
-          color: AppColors.secondary,
+          color: AppColors.light,
         ),
-        SizedBox(height: 8.h),
+        // SizedBox(height: 8.h),
         // ...paragraphs.map(
         //   (paragraph) => Padding(
         //     padding: EdgeInsets.only(bottom: 8.h),
@@ -54,7 +54,7 @@ class HelpScreen extends StatelessWidget {
         //     ),
         //   ),
         // ),
-        SizedBox(height: 16.h),
+        // SizedBox(height: 16.h),
       ],
     );
   }
