@@ -18,7 +18,7 @@ class CreateCommentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: AppText.comment.tr),
+      appBar: CustomAppBar(title: AppText.createComment.tr),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.h),
         child: Column(
