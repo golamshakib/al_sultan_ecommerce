@@ -71,6 +71,7 @@ class AppText {
   static const String car = 'car';
   static const String construction = 'construction';
   static const String pharmacy = 'pharmacy';
+  static const String logistics = 'logistics';
 
   /// Nav Bar
   static const String homeNav = 'homeNav';
