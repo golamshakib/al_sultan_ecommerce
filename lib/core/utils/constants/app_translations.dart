@@ -80,6 +80,7 @@ class AppTranslations extends Translations {
       AppText.car: 'Car & Spare Parts',
       AppText.construction: 'Construction & Hardware',
       AppText.pharmacy: 'Pharmacy & Medical Supplies',
+      AppText.logistics: 'Logistics & Service',
 
       /// Nav Bar
       AppText.homeNav: 'Home',
@@ -245,6 +246,7 @@ class AppTranslations extends Translations {
       AppText.car: "سيارات وقطع غيار",
       AppText.construction: "إنشاءات ومعدات",
       AppText.pharmacy: "صيدليات ولوازم طبية",
+      AppText.logistics: 'الخدمات اللوجستية والخدمات',
 
       /// Nav Bar
       AppText.homeNav: "الرئيسية",
