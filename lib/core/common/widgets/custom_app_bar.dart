@@ -39,56 +39,59 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      automaticallyImplyLeading: false,
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      leading:
-          showBackArrow
-              ? Padding(
-                padding: EdgeInsets.only(left: 16.w, top: 12.h),
-                child: GestureDetector(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Image.asset(
-                    IconPath.back,
-                    width: 44.w,
-                    height: 44.h,
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              )
-              : null,
-      title: Padding(
-        padding: EdgeInsets.only(top: 8.h),
-        child: Row(
-          children: [
-            if (isImage) ...[
-              Image.asset(image1!, width: 40.w, height: 40.h),
-              SizedBox(width: 8.w),
-            ],
-            CustomText(
-              text: title,
-              fontSize: 18.sp,
-              fontWeight: FontWeight.w600,
-            ),
-          ],
-        ),
-      ),
-      centerTitle: false,
-      actions:
-          isIcon && image != null
-              ? [
-                Padding(
-                  padding: EdgeInsets.only(right: 24.w),
+    return Material(
+      color: Colors.white, // Match AppBar background color
+      child: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        leading:
+            showBackArrow
+                ? Padding(
+                  padding: EdgeInsets.only(left: 16.w, top: 12.h),
                   child: GestureDetector(
-                    onTap: onTap,
-                    child: Image.asset(image!, width: 24.w, height: 24.h),
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Image.asset(
+                      IconPath.back,
+                      width: 44.w,
+                      height: 44.h,
+                      fit: BoxFit.fill,
+                    ),
                   ),
-                ),
-              ]
-              : null,
+                )
+                : null,
+        title: Padding(
+          padding: EdgeInsets.only(top: 8.h),
+          child: Row(
+            children: [
+              if (isImage) ...[
+                Image.asset(image1!, width: 40.w, height: 40.h),
+                SizedBox(width: 8.w),
+              ],
+              CustomText(
+                text: title,
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ],
+          ),
+        ),
+        centerTitle: false,
+        actions:
+            isIcon && image != null
+                ? [
+                  Padding(
+                    padding: EdgeInsets.only(right: 24.w),
+                    child: GestureDetector(
+                      onTap: onTap,
+                      child: Image.asset(image!, width: 24.w, height: 24.h),
+                    ),
+                  ),
+                ]
+                : null,
+      ),
     );
   }
 }
