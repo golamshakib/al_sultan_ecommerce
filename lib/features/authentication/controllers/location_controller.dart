@@ -34,6 +34,7 @@ class LocationController extends GetxController {
         AppText.car.tr,
         AppText.construction.tr,
         AppText.pharmacy.tr,
+        AppText.logistics.tr,
       ].obs;
 
   void setCategory(String category) {

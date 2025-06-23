@@ -49,7 +49,7 @@ class NotificationList extends StatelessWidget {
               baseColor: Colors.grey[300]!,
               highlightColor: Colors.grey[100]!,
               child: Container(
-                margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                // margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 padding: EdgeInsets.all(16.w),
                 decoration: BoxDecoration(
                   color: Colors.white,
