@@ -189,4 +189,19 @@ class AppText {
   static const String addressMinLength = 'addressMinLength';
   static const String zipCodeRequired = 'zipCodeRequired';
   static const String invalidZipCode = 'invalidZipCode';
+
+  /// OtpController strings
+  static const String otpResentSuccess = 'otpResentSuccess';
+  static const String failedToResendOtp = 'failedToResendOtp';
+  static const String requestTimedOut = 'requestTimedOut';
+  static const String errorResendingOtp = 'errorResendingOtp';
+  static const String pleaseEnterOtp = 'pleaseEnterOtp';
+  static const String otpInvalid = 'otpInvalid';
+  static const String otpIncorrect = 'otpIncorrect';
+  static const String otpExpired = 'otpExpired';
+  static const String otpVerificationSuccess = 'otpVerificationSuccess';
+  static const String failedToRetrieveAccessToken =
+      'failedToRetrieveAccessToken';
+  static const String emailVerificationSuccess = 'emailVerificationSuccess';
+  static const String errorVerifyingOtp = 'errorVerifyingOtp';
 }

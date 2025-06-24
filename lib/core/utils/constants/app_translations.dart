@@ -202,6 +202,20 @@ class AppTranslations extends Translations {
       AppText.addressMinLength: 'Address must be at least 10 characters.',
       AppText.zipCodeRequired: 'ZIP Code is required.',
       AppText.invalidZipCode: 'Invalid ZIP Code format.',
+
+      AppText.otpResentSuccess: 'OTP resent successfully',
+      AppText.failedToResendOtp: 'Failed to resend OTP',
+      AppText.requestTimedOut: 'Request timed out. Please try again.',
+      AppText.errorResendingOtp: 'An error occurred while resending OTP',
+      AppText.pleaseEnterOtp: 'Please enter your OTP',
+      AppText.otpInvalid: 'OTP must be 6 digits',
+      AppText.otpIncorrect: 'OTP is incorrect',
+      AppText.otpExpired: 'OTP is expired',
+      AppText.otpVerificationSuccess: 'OTP verification has been successful',
+      AppText.failedToRetrieveAccessToken: 'Failed to retrieve access token',
+      AppText.emailVerificationSuccess:
+          'Email verification has been successful',
+      AppText.errorVerifyingOtp: 'An error occurred during OTP verification',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -402,6 +416,19 @@ class AppTranslations extends Translations {
       AppText.zipCodeRequired: 'الرمز البريدي مطلوب.',
       AppText.invalidZipCode: 'تنسيق الرمز البريدي غير صالح.',
       AppText.emailExist: 'عنوان البريد الإلكترونى هذا مسجل بالفعل',
+
+      AppText.otpResentSuccess: 'تم إعادة إرسال رمز التحقق بنجاح',
+      AppText.failedToResendOtp: 'فشل في إعادة إرسال رمز التحقق',
+      AppText.requestTimedOut: 'انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.',
+      AppText.errorResendingOtp: 'حدث خطأ أثناء إعادة إرسال رمز التحقق',
+      AppText.pleaseEnterOtp: 'يرجى إدخال رمز التحقق',
+      AppText.otpInvalid: 'يجب أن يكون رمز التحقق مكونًا من 6 أرقام',
+      AppText.otpIncorrect: 'رمز التحقق غير صحيح',
+      AppText.otpExpired: 'انتهت صلاحية رمز التحقق',
+      AppText.otpVerificationSuccess: 'تم التحقق من رمز التحقق بنجاح',
+      AppText.failedToRetrieveAccessToken: 'فشل في استرداد رمز الوصول',
+      AppText.emailVerificationSuccess: 'تم التحقق من البريد الإلكتروني بنجاح',
+      AppText.errorVerifyingOtp: 'حدث خطأ أثناء التحقق من رمز التحقق',
     },
   };
 }

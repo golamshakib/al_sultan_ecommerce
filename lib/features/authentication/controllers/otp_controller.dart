@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 
 import '../../../core/common/styles/app_snackbar.dart';
 import '../../../core/services/network_caller.dart';
+import '../../../core/utils/constants/app_texts.dart';
 import '../../../core/utils/constants/app_urls.dart';
 import '../../../core/utils/logging/logger.dart';
 import '../presentation/screens/location_screen.dart';
@@ -81,20 +82,20 @@ class OtpController extends GetxController {
 
       if (response.isSuccess) {
         log('OTP resent successfully');
-        AppSnackBar.showSuccess("OTP resent successfully");
+        AppSnackBar.showSuccess(AppText.otpResentSuccess.tr);
         resetState();
       } else {
-        final message = "Failed to resend OTP";
+        final message = AppText.failedToResendOtp.tr;
         log('OTP resend failed: $message');
         AppSnackBar.showError(message);
       }
     } on TimeoutException {
       log('OTP resend timed out');
-      AppSnackBar.showError("Request timed out. Please try again.");
+      AppSnackBar.showError(AppText.requestTimedOut.tr);
     } catch (e) {
       log('Error resending OTP: $e');
       AppLoggerHelper.error('Error resending OTP: $e');
-      AppSnackBar.showError("An error occurred while resending OTP");
+      AppSnackBar.showError(AppText.errorResendingOtp.tr);
     } finally {
       isLoading.value = false;
       log('isLoading set to false');
@@ -105,12 +106,12 @@ class OtpController extends GetxController {
     final otp = otpController.text.trim();
 
     if (otp.isEmpty) {
-      AppSnackBar.showError("Please enter your OTP");
+      AppSnackBar.showError(AppText.pleaseEnterOtp.tr);
       return;
     }
 
     if (otp.length != 6 || int.tryParse(otp) == null) {
-      AppSnackBar.showError("OTP must be 6 digits");
+      AppSnackBar.showError(AppText.otpInvalid.tr);
       return;
     }
 
@@ -132,48 +133,48 @@ class OtpController extends GetxController {
       final responseData = jsonDecode(response.body) as Map<String, dynamic>;
 
       if (response.statusCode == 400) {
-        AppSnackBar.showError("OTP is Incorrect");
+        AppSnackBar.showError(AppText.otpIncorrect.tr);
       } else if (response.statusCode == 408) {
-        AppSnackBar.showError("OTP is Expired");
+        AppSnackBar.showError(AppText.otpExpired.tr);
       } else if (response.statusCode == 307) {
         String? accesstoken = responseData['data']['accessToken'];
         if (accesstoken != null) {
           log('Access token retrieved: $accesstoken');
-          AppSnackBar.showSuccess("OTP Verification has been Successful");
+          AppSnackBar.showSuccess(AppText.otpVerificationSuccess.tr);
           Get.to(
             () => LocationScreen(accesstoken: accesstoken),
             arguments: arguments,
           );
         } else {
           log('Access token not found in response');
-          AppSnackBar.showError("Failed to retrieve access token");
+          AppSnackBar.showError(AppText.failedToRetrieveAccessToken.tr);
         }
       } else if (response.statusCode == 308) {
         String? accesstoken = responseData['data']['accessToken'];
         if (accesstoken != null) {
           log('Access token retrieved: $accesstoken');
-          AppSnackBar.showSuccess("OTP Verification has been Successful");
+          AppSnackBar.showSuccess(AppText.otpVerificationSuccess.tr);
           Get.to(
             () => ResetPasswordScreen(accessToken: accesstoken),
             arguments: arguments,
           );
         } else {
           log('Access token not found in response');
-          AppSnackBar.showError("Failed to retrieve access token");
+          AppSnackBar.showError(AppText.failedToRetrieveAccessToken.tr);
         }
       } else if (response.statusCode == 200) {
-        AppSnackBar.showSuccess("Email Verification has been Successful");
+        AppSnackBar.showSuccess(AppText.emailVerificationSuccess.tr);
         Get.offAll(() => LoginScreen(), arguments: arguments);
       } else {
         log(
           'Unexpected status code: ${response.statusCode}, responseData: ${response.body}',
         );
-        AppSnackBar.showError("An error occurred during OTP verification");
+        AppSnackBar.showError(AppText.errorVerifyingOtp.tr);
       }
     } catch (e) {
       log('Error verifying OTP: $e');
       AppLoggerHelper.error('Error verifying OTP: $e');
-      AppSnackBar.showError("An error occurred during OTP verification");
+      AppSnackBar.showError(AppText.errorVerifyingOtp.tr);
     } finally {
       isLoading.value = false;
     }
