@@ -14,4 +14,7 @@ class AppUrls {
   static const String forgotPassword = "$_baseUrl/auth/forgot-password";
   static const String resetPassword = "$_baseUrl/auth/reset-password";
   static const String changePassword = "$_baseUrl/auth/change-password";
+
+  /// store
+  static const String stores = '$_baseUrl/stores/create';
 }

@@ -216,6 +216,19 @@ class AppTranslations extends Translations {
       AppText.emailVerificationSuccess:
           'Email verification has been successful',
       AppText.errorVerifyingOtp: 'An error occurred during OTP verification',
+
+      AppText.selectServices: 'Select services',
+      AppText.locationServicesDisabled: 'Location services are disabled',
+      AppText.locationPermissionDenied: 'Location permission denied',
+      AppText.locationPermissionPermanentlyDenied:
+          'Location permission permanently denied',
+      AppText.errorGettingLocation: 'Error getting location: %s',
+      AppText.errorFetchingAddress: 'Error fetching address: %s',
+      AppText.pleaseSelectLocation: 'Please select a location on the map',
+      AppText.invalidStoreCategory: 'Invalid store category selected',
+      AppText.storeCreatedSuccess: 'Store created successfully',
+      AppText.failedToCreateStore: 'Failed to create store',
+      AppText.errorStoringLocation: 'Error storing location: %s',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -429,6 +442,19 @@ class AppTranslations extends Translations {
       AppText.failedToRetrieveAccessToken: 'فشل في استرداد رمز الوصول',
       AppText.emailVerificationSuccess: 'تم التحقق من البريد الإلكتروني بنجاح',
       AppText.errorVerifyingOtp: 'حدث خطأ أثناء التحقق من رمز التحقق',
+
+      AppText.selectServices: 'اختر الخدمات',
+      AppText.locationServicesDisabled: 'خدمات الموقع معطلة',
+      AppText.locationPermissionDenied: 'تم رفض إذن الموقع',
+      AppText.locationPermissionPermanentlyDenied:
+          'تم رفض إذن الموقع بشكل دائم',
+      AppText.errorGettingLocation: 'خطأ في الحصول على الموقع: %s',
+      AppText.errorFetchingAddress: 'خطأ في جلب العنوان: %s',
+      AppText.pleaseSelectLocation: 'يرجى تحديد موقع على الخريطة',
+      AppText.invalidStoreCategory: 'تم تحديد فئة متجر غير صالحة',
+      AppText.storeCreatedSuccess: 'تم إنشاء المتجر بنجاح',
+      AppText.failedToCreateStore: 'فشل في إنشاء المتجر',
+      AppText.errorStoringLocation: 'خطأ في تخزين الموقع: %s',
     },
   };
 }

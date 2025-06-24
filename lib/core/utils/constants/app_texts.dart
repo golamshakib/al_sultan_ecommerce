@@ -204,4 +204,18 @@ class AppText {
       'failedToRetrieveAccessToken';
   static const String emailVerificationSuccess = 'emailVerificationSuccess';
   static const String errorVerifyingOtp = 'errorVerifyingOtp';
+
+  /// LocationController strings
+  static const String selectServices = 'selectServices';
+  static const String locationServicesDisabled = 'locationServicesDisabled';
+  static const String locationPermissionDenied = 'locationPermissionDenied';
+  static const String locationPermissionPermanentlyDenied =
+      'locationPermissionPermanentlyDenied';
+  static const String errorGettingLocation = 'errorGettingLocation';
+  static const String errorFetchingAddress = 'errorFetchingAddress';
+  static const String pleaseSelectLocation = 'pleaseSelectLocation';
+  static const String invalidStoreCategory = 'invalidStoreCategory';
+  static const String storeCreatedSuccess = 'storeCreatedSuccess';
+  static const String failedToCreateStore = 'failedToCreateStore';
+  static const String errorStoringLocation = 'errorStoringLocation';
 }
