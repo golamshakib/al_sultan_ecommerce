@@ -239,4 +239,10 @@ class AppText {
   static const String updateStoreLocation = 'updateStoreLocation';
   static const String invalidUserType = 'invalidUserType';
   static const String errorDuringLogin = 'errorDuringLogin';
+
+  /// PasswordController strings
+  static const String oldAndNewPasswordSame = 'oldAndNewPasswordSame';
+  static const String passwordUpdatedSuccess = 'passwordUpdatedSuccess';
+  static const String failedToUpdatePassword = 'failedToUpdatePassword';
+  static const String errorChangingPassword = 'errorChangingPassword';
 }

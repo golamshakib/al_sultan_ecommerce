@@ -245,6 +245,13 @@ class AppTranslations extends Translations {
       AppText.updateStoreLocation: 'Please update store location',
       AppText.invalidUserType: 'Invalid user type',
       AppText.errorDuringLogin: 'An error occurred during login',
+
+      AppText.oldAndNewPasswordSame:
+          'Your old and new password are the same. Change password',
+      AppText.passwordUpdatedSuccess: 'Password updated successfully',
+      AppText.failedToUpdatePassword: 'Failed to update password',
+      AppText.errorChangingPassword:
+          'An error occurred while changing password',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -487,6 +494,12 @@ class AppTranslations extends Translations {
       AppText.updateStoreLocation: 'يرجى تحديث موقع المتجر',
       AppText.invalidUserType: 'نوع المستخدم غير صالح',
       AppText.errorDuringLogin: 'حدث خطأ أثناء تسجيل الدخول',
+
+      AppText.oldAndNewPasswordSame:
+          'كلمة المرور القديمة والجديدة متطابقتان. قم بتغيير كلمة المرور',
+      AppText.passwordUpdatedSuccess: 'تم تحديث كلمة المرور بنجاح',
+      AppText.failedToUpdatePassword: 'فشل في تحديث كلمة المرور',
+      AppText.errorChangingPassword: 'حدث خطأ أثناء تغيير كلمة المرور',
     },
   };
 }

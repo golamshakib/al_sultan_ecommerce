@@ -5,6 +5,10 @@ import '../../../core/common/styles/app_snackbar.dart';
 // import '../../../core/services/Auth_service.dart';
 // import '../../../core/services/network_caller.dart';
 // import '../../../core/utils/constants/app_urls.dart';
+import '../../../core/services/Auth_service.dart';
+import '../../../core/services/network_caller.dart';
+import '../../../core/utils/constants/app_texts.dart';
+import '../../../core/utils/constants/app_urls.dart';
 import '../../../core/utils/logging/logger.dart';
 
 class PasswordController extends GetxController {
@@ -38,46 +42,46 @@ class PasswordController extends GetxController {
       if (currentPasswordController.text.isEmpty ||
           newPasswordController.text.isEmpty ||
           confirmPasswordController.text.isEmpty) {
-        AppSnackBar.showError("Please fill all fields");
+        AppSnackBar.showError(AppText.pleaseFillAllFields.tr);
         return;
       }
       if (newPasswordController.text == currentPasswordController.text) {
-        AppSnackBar.showError("Your Old & New Password Same. Change Password");
+        AppSnackBar.showError(AppText.oldAndNewPasswordSame.tr);
         return;
       }
 
       if (newPasswordController.text != confirmPasswordController.text) {
-        AppSnackBar.showError("Passwords do not match");
+        AppSnackBar.showError(AppText.passwordsDoNotMatch.tr);
         return;
       }
 
       if (newPasswordController.text.length < 6) {
-        AppSnackBar.showError("Password must be at least 6 characters");
+        AppSnackBar.showError(AppText.passwordMinLength.tr);
         return;
       }
 
       isLoading.value = true;
 
-      // final Map<String, dynamic> requestBody = {
-      //   "currentPass": currentPasswordController.text.trim(),
-      //   "newPass": newPasswordController.text.trim(),
-      // };
+      final Map<String, dynamic> requestBody = {
+        "oldPassword": currentPasswordController.text.trim(),
+        "newPassword": newPasswordController.text.trim(),
+      };
 
-      // final response = await NetworkCaller().putRequest(
-      //   AppUrls.updatePassword,
-      //   body: requestBody,
-      //   token: "Bearer ${AuthService.token}",
-      // );
+      final response = await NetworkCaller().postRequest(
+        AppUrls.changePassword,
+        body: requestBody,
+        token: "Bearer ${AuthService.token}",
+      );
 
-      // if (response.isSuccess) {
-      //   Get.back();
-      //   AppSnackBar.showSuccess("Password updated successfully");
-      // } else {
-      //   AppSnackBar.showError(response.errorMessage);
-      // }
+      if (response.isSuccess) {
+        Get.back();
+        AppSnackBar.showSuccess(AppText.passwordUpdatedSuccess.tr);
+      } else {
+        AppSnackBar.showError(AppText.failedToUpdatePassword.tr);
+      }
     } catch (e) {
       AppLoggerHelper.error('Password change error: $e');
-      AppSnackBar.showError("An error occurred while changing password");
+      AppSnackBar.showError(AppText.errorChangingPassword.tr);
     } finally {
       isLoading.value = false;
     }
