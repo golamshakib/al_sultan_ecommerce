@@ -13,7 +13,8 @@ import '../../../../routes/app_routes.dart';
 import '../../controllers/location_controller.dart';
 
 class LocationScreen extends StatelessWidget {
-  LocationScreen({super.key});
+  final String accesstoken;
+  LocationScreen({super.key, required this.accesstoken});
   final Role arguments = Get.arguments as Role;
   final controller = Get.put(LocationController());
 

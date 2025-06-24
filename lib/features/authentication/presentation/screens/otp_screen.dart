@@ -8,6 +8,7 @@ import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:al_sultan_ecommerce/features/authentication/presentation/widgets/bottom_width.dart';
 import 'package:al_sultan_ecommerce/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/utils/constants/enums.dart';
@@ -15,14 +16,16 @@ import '../../controllers/otp_controller.dart';
 import '../widgets/verify_box.dart';
 
 class OtpScreen extends StatelessWidget {
-  final bool isSignup;
-  OtpScreen({super.key, required this.isSignup});
+  final String userId;
+  final String type;
+  OtpScreen({super.key, required this.userId, required this.type});
 
-  final controller = Get.put(OtpController());
   final Role arguments = Get.arguments as Role;
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(OtpController(userId: userId));
+    log("User Id $userId , type is: $type");
     log("Role is $arguments");
     return Scaffold(
       body: Padding(
@@ -42,7 +45,7 @@ class OtpScreen extends StatelessWidget {
             SizedBox(height: 12.h),
             BottomWidth(
               mainLine:
-                  isSignup == true
+                  type == "register"
                       ? AppText.haveAccount.tr
                       : AppText.rememberPassword.tr,
               subLine: AppText.login.tr,
@@ -53,29 +56,19 @@ class OtpScreen extends StatelessWidget {
             SizedBox(height: 68.h),
             CustomText(text: AppText.enterOtp.tr, fontSize: 14.sp),
             SizedBox(height: 8.h),
-            VerifyBox(),
+            VerifyBox(userId: userId),
             Spacer(),
-            CustomButton(
-              onPressed:
-                  isSignup == true
-                      ? arguments == Role.SELLER
-                          ? () {
-                            Get.toNamed(
-                              AppRoute.locationScreen,
-                              arguments: arguments,
-                            );
-                          }
-                          : () {
-                            Get.toNamed(AppRoute.buyerNavBar);
-                          }
-                      : () {
-                        Get.toNamed(
-                          AppRoute.resetPasswordScreen,
-                          arguments: arguments,
-                        );
-                      },
-              title: AppText.next.tr,
-              buttonColor: AppColors.primary,
+            Obx(
+              () =>
+                  controller.isLoading.value
+                      ? SpinKitWave(color: AppColors.primary, size: 30.0)
+                      : CustomButton(
+                        onPressed: () {
+                          controller.verifyOTP(type, arguments);
+                        },
+                        title: AppText.next.tr,
+                        buttonColor: AppColors.primary,
+                      ),
             ),
             SizedBox(height: 16.h),
           ],

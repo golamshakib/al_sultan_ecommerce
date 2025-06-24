@@ -1,7 +1,7 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'; // Add this for TextInputFormatter
 import 'package:google_fonts/google_fonts.dart';
-
 import '../../utils/constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -29,6 +29,7 @@ class CustomTextField extends StatelessWidget {
     this.borderColor,
     this.onChange,
     this.minLine,
+    this.inputFormatters, // Add inputFormatters parameter
   });
 
   final TextEditingController controller;
@@ -53,6 +54,7 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? togglePasswordVisibility;
   final bool? isPasswordVisible;
   final Function(String)? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +66,7 @@ class CustomTextField extends StatelessWidget {
       keyboardType: keyboardType,
       obscureText: obscureText,
       controller: controller,
+      inputFormatters: inputFormatters,
       style:
           style ??
           GoogleFonts.poppins(

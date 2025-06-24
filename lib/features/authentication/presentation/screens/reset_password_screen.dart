@@ -15,7 +15,8 @@ import '../../controllers/reset_password_controller.dart';
 import '../widgets/bottom_width.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
-  ResetPasswordScreen({super.key});
+  final String accessToken;
+  ResetPasswordScreen({super.key, required this.accessToken});
   final controller = Get.put(ResetPasswordController());
   final Role arguments = Get.arguments as Role;
 

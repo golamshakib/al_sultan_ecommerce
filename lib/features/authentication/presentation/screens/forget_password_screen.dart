@@ -58,7 +58,10 @@ class ForgetPasswordScreen extends StatelessWidget {
             Spacer(),
             CustomButton(
               onPressed: () {
-                Get.to(() => OtpScreen(isSignup: false), arguments: arguments);
+                Get.to(
+                  () => OtpScreen(type: '', userId: ''),
+                  arguments: arguments,
+                );
               },
               title: AppText.next.tr,
               buttonColor: AppColors.primary,

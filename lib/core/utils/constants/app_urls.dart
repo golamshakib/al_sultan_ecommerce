@@ -4,5 +4,14 @@ class AppUrls {
   // static const String _baseUrl = 'https://employee-beryl.vercel.app/api/v1';
   // static const String login = '$_baseUrl/auth/login';
 
+  static const String _baseUrl = 'http://10.0.20.19:8601/api/v1';
 
+  /// auth
+  static const String login = '$_baseUrl/auth/login';
+  static const String createUser = "$_baseUrl/auth/create-account";
+  static const String verifyOTP = "$_baseUrl/auth/email-verify";
+  static const String resendOTP = "$_baseUrl/auth/resend-otp";
+  static const String forgotPassword = "$_baseUrl/auth/forgot-password";
+  static const String resetPassword = "$_baseUrl/auth/reset-password";
+  static const String changePassword = "$_baseUrl/auth/change-password";
 }

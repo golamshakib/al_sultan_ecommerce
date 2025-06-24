@@ -171,6 +171,37 @@ class AppTranslations extends Translations {
       AppText.error: 'Error',
       AppText.success: 'Success',
       AppText.submitOffer: 'Submit Offer',
+
+      AppText.pleaseFillAllFields: 'Please fill all the fields',
+      AppText.passwordsDoNotMatch: 'Password and Confirm Password do not match',
+      AppText.otpSentToMail: 'OTP has been sent to your mail',
+      AppText.failedToCreateAccount: 'Failed to create account',
+      AppText.registrationError:
+          'An error occurred during registration. Please try again.',
+      AppText.emailExist: 'This email is already registered',
+      AppText.emailRequired: 'Email is required.',
+      AppText.invalidEmailAddress: 'Invalid email address.',
+      AppText.passwordRequired: 'Password is required.',
+      AppText.passwordMinLength: 'Password must be at least 6 characters long.',
+      AppText.passwordUppercase:
+          'Password must contain at least one uppercase letter.',
+      AppText.passwordNumber: 'Password must contain at least one number.',
+      AppText.passwordSpecialChar:
+          'Password must contain at least one special character.',
+      AppText.phoneNumberRequired: 'Phone number is required.',
+      AppText.invalidPhoneNumber:
+          'Invalid phone number format (10 digits required).',
+      AppText.nameRequired: 'Name is required.',
+      AppText.nameMinLength: 'Name must be at least 2 characters long.',
+      AppText.usernameRequired: 'Username is required.',
+      AppText.invalidUsername:
+          'Username must be 3–15 characters and contain only letters, numbers, and underscores.',
+      AppText.confirmPasswordRequired: 'Please confirm your password.',
+      AppText.fieldRequired: '%s is required.',
+      AppText.addressRequired: 'Address is required.',
+      AppText.addressMinLength: 'Address must be at least 10 characters.',
+      AppText.zipCodeRequired: 'ZIP Code is required.',
+      AppText.invalidZipCode: 'Invalid ZIP Code format.',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -337,6 +368,40 @@ class AppTranslations extends Translations {
       AppText.error: 'خطأ',
       AppText.success: 'نجاح',
       AppText.submitOffer: 'إرسال العرض',
+
+      AppText.pleaseFillAllFields: 'يرجى ملء جميع الحقول',
+      AppText.passwordsDoNotMatch:
+          'كلمة المرور وتأكيد كلمة المرور غير متطابقتين',
+      AppText.otpSentToMail: 'تم إرسال رمز التحقق إلى بريدك الإلكتروني',
+      AppText.failedToCreateAccount: 'فشل في إنشاء الحساب',
+      AppText.registrationError:
+          'حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.',
+      AppText.emailRequired: 'البريد الإلكتروني مطلوب.',
+      AppText.invalidEmailAddress: 'عنوان بريد إلكتروني غير صالح.',
+      AppText.passwordRequired: 'كلمة المرور مطلوبة.',
+      AppText.passwordMinLength:
+          'يجب أن تكون كلمة المرور مكونة من 6 أحرف على الأقل.',
+      AppText.passwordUppercase:
+          'يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل.',
+      AppText.passwordNumber:
+          'يجب أن تحتوي كلمة المرور على رقم واحد على الأقل.',
+      AppText.passwordSpecialChar:
+          'يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل.',
+      AppText.phoneNumberRequired: 'رقم الهاتف مطلوب.',
+      AppText.invalidPhoneNumber: 'تنسيق رقم الهاتف غير صالح (مطلوب 10 أرقام).',
+      AppText.nameRequired: 'الاسم مطلوب.',
+      AppText.nameMinLength: 'يجب أن يكون الاسم مكونًا من حرفين على الأقل.',
+      AppText.usernameRequired: 'اسم المستخدم مطلوب.',
+      AppText.invalidUsername:
+          'يجب أن يكون اسم المستخدم مكونًا من 3-15 حرفًا ويحتوي فقط على حروف وأرقام وشرطات سفلية.',
+      AppText.confirmPasswordRequired: 'يرجى تأكيد كلمة المرور.',
+      AppText.fieldRequired: '%s مطلوب.',
+      AppText.addressRequired: 'العنوان مطلوب.',
+      AppText.addressMinLength:
+          'يجب أن يكون العنوان مكونًا من 10 أحرف على الأقل.',
+      AppText.zipCodeRequired: 'الرمز البريدي مطلوب.',
+      AppText.invalidZipCode: 'تنسيق الرمز البريدي غير صالح.',
+      AppText.emailExist: 'عنوان البريد الإلكترونى هذا مسجل بالفعل',
     },
   };
 }
