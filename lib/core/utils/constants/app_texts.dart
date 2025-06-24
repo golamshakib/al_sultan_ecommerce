@@ -218,4 +218,14 @@ class AppText {
   static const String storeCreatedSuccess = 'storeCreatedSuccess';
   static const String failedToCreateStore = 'failedToCreateStore';
   static const String errorStoringLocation = 'errorStoringLocation';
+
+  /// ForgetPasswordController strings
+  static const String pleaseEnterEmail = 'pleaseEnterEmail';
+  static const String emailNotExist = 'emailNotExist';
+  static const String errorProcessingRequest = 'errorProcessingRequest';
+
+  /// ResetPasswordController strings
+  static const String passwordChangedSuccess = 'passwordChangedSuccess';
+  static const String failedToResetPassword = 'failedToResetPassword';
+  static const String errorResettingPassword = 'errorResettingPassword';
 }

@@ -229,6 +229,13 @@ class AppTranslations extends Translations {
       AppText.storeCreatedSuccess: 'Store created successfully',
       AppText.failedToCreateStore: 'Failed to create store',
       AppText.errorStoringLocation: 'Error storing location: %s',
+      AppText.pleaseEnterEmail: 'Please enter your email address',
+      AppText.emailNotExist: 'Email does not exist',
+      AppText.errorProcessingRequest:
+          'An error occurred while processing your request',
+      AppText.passwordChangedSuccess: 'Password changed successfully!',
+      AppText.failedToResetPassword: 'Failed to reset password',
+      AppText.errorResettingPassword: 'An error occurred. Please try again',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -455,6 +462,12 @@ class AppTranslations extends Translations {
       AppText.storeCreatedSuccess: 'تم إنشاء المتجر بنجاح',
       AppText.failedToCreateStore: 'فشل في إنشاء المتجر',
       AppText.errorStoringLocation: 'خطأ في تخزين الموقع: %s',
+      AppText.pleaseEnterEmail: 'يرجى إدخال عنوان بريدك الإلكتروني',
+      AppText.emailNotExist: 'البريد الإلكتروني غير موجود',
+      AppText.errorProcessingRequest: 'حدث خطأ أثناء معالجة طلبك',
+      AppText.passwordChangedSuccess: 'تم تغيير كلمة المرور بنجاح!',
+      AppText.failedToResetPassword: 'فشل في إعادة تعيين كلمة المرور',
+      AppText.errorResettingPassword: 'حدث خطأ. يرجى المحاولة مرة أخرى',
     },
   };
 }
