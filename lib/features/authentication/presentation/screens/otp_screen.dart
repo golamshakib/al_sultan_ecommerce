@@ -50,7 +50,7 @@ class OtpScreen extends StatelessWidget {
                       : AppText.rememberPassword.tr,
               subLine: AppText.login.tr,
               subLineOnTap: () {
-                Get.toNamed(AppRoute.loginScreen, arguments: arguments);
+                Get.offAllNamed(AppRoute.loginScreen, arguments: arguments);
               },
             ),
             SizedBox(height: 68.h),

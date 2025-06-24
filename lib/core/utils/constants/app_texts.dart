@@ -228,4 +228,15 @@ class AppText {
   static const String passwordChangedSuccess = 'passwordChangedSuccess';
   static const String failedToResetPassword = 'failedToResetPassword';
   static const String errorResettingPassword = 'errorResettingPassword';
+
+  /// LoginController strings
+  static const String pleaseEnterEmailAndPassword =
+      'pleaseEnterEmailAndPassword';
+  static const String passwordNotMatch = 'passwordNotMatch';
+  static const String userNotExist = 'userNotExist';
+  static const String userBlocked = 'userBlocked';
+  static const String confirmEmailVerification = 'confirmEmailVerification';
+  static const String updateStoreLocation = 'updateStoreLocation';
+  static const String invalidUserType = 'invalidUserType';
+  static const String errorDuringLogin = 'errorDuringLogin';
 }

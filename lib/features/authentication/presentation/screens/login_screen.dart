@@ -10,6 +10,7 @@ import 'package:al_sultan_ecommerce/features/authentication/controllers/login_co
 import 'package:al_sultan_ecommerce/features/authentication/presentation/widgets/bottom_width.dart';
 import 'package:al_sultan_ecommerce/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/utils/constants/enums.dart';
@@ -100,17 +101,19 @@ class LoginScreen extends StatelessWidget {
               ],
             ),
             Spacer(),
-            CustomButton(
-              onPressed:
-                  arguments == Role.BUYER
-                      ? () {
-                        Get.toNamed(AppRoute.buyerNavBar);
-                      }
-                      : () {
-                        Get.toNamed(AppRoute.sellerNavBar);
-                      },
-              title: AppText.login.tr,
-              buttonColor: AppColors.primary,
+
+            Obx(
+              () => Center(
+                child:
+                    controller.isLoading.value
+                        ? SpinKitWave(color: AppColors.primary, size: 30.0)
+                        : CustomButton(
+                          onPressed: () {
+                            controller.login();
+                          },
+                          title: AppText.login.tr,
+                        ),
+              ),
             ),
             SizedBox(height: 16.h),
           ],

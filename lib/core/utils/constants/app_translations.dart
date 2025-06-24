@@ -236,6 +236,15 @@ class AppTranslations extends Translations {
       AppText.passwordChangedSuccess: 'Password changed successfully!',
       AppText.failedToResetPassword: 'Failed to reset password',
       AppText.errorResettingPassword: 'An error occurred. Please try again',
+
+      AppText.pleaseEnterEmailAndPassword: 'Please enter the email & password',
+      AppText.passwordNotMatch: 'Password does not match',
+      AppText.userNotExist: 'User does not exist',
+      AppText.userBlocked: 'User is blocked',
+      AppText.confirmEmailVerification: 'Please confirm verify your email',
+      AppText.updateStoreLocation: 'Please update store location',
+      AppText.invalidUserType: 'Invalid user type',
+      AppText.errorDuringLogin: 'An error occurred during login',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -468,6 +477,16 @@ class AppTranslations extends Translations {
       AppText.passwordChangedSuccess: 'تم تغيير كلمة المرور بنجاح!',
       AppText.failedToResetPassword: 'فشل في إعادة تعيين كلمة المرور',
       AppText.errorResettingPassword: 'حدث خطأ. يرجى المحاولة مرة أخرى',
+
+      AppText.pleaseEnterEmailAndPassword:
+          'يرجى إدخال البريد الإلكتروني وكلمة المرور',
+      AppText.passwordNotMatch: 'كلمة المرور غير متطابقة',
+      AppText.userNotExist: 'المستخدم غير موجود',
+      AppText.userBlocked: 'المستخدم محظور',
+      AppText.confirmEmailVerification: 'يرجى تأكيد التحقق من بريدك الإلكتروني',
+      AppText.updateStoreLocation: 'يرجى تحديث موقع المتجر',
+      AppText.invalidUserType: 'نوع المستخدم غير صالح',
+      AppText.errorDuringLogin: 'حدث خطأ أثناء تسجيل الدخول',
     },
   };
 }

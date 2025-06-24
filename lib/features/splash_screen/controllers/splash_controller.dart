@@ -1,11 +1,19 @@
-import 'package:al_sultan_ecommerce/features/language/presentation/screen/language_screen.dart';
+import 'dart:developer';
+
+import 'package:al_sultan_ecommerce/features/nav_bar/presentation/screens/buyer_nav_bar.dart';
+import 'package:al_sultan_ecommerce/features/nav_bar/presentation/screens/seller_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../core/services/Auth_service.dart';
 import '../../../core/utils/constants/enums.dart';
+import '../../onboarding/presentation/screens/onboarding_screen.dart';
 
 class SplashController extends GetxController {
+  static const _splashDelay = Duration(seconds: 2);
+  static const _transitionDuration = Duration(milliseconds: 400);
+  static const _transitionCurve = Curves.easeOut;
+
   @override
   void onInit() {
     super.onInit();
@@ -13,56 +21,94 @@ class SplashController extends GetxController {
   }
 
   Future<void> _initAndNavigate() async {
-    // Wait for both splash delay and AuthService initialization
-    await Future.wait([
-      Future.delayed(const Duration(seconds: 2)), // Splash delay
-      AuthService.init(), // Ensure AuthService is initialized
-    ]);
+    try {
+      // Wait for splash delay and AuthService initialization
+      await Future.wait([Future.delayed(_splashDelay), AuthService.init()]);
 
-    if (!AuthService.hasToken()) {
-      _goToOnboarding();
-      return;
-    }
+      // Check authentication status
+      if (AuthService.token != null) {
+        // Get user role
+        final roleString = await AuthService.getRole();
+        log("Role is: $roleString");
+        log("Token is: ${AuthService.token}");
 
-    // Get the role directly from SharedPreferences since we can't modify AuthService
-    final role = await _getUserRoleFromPrefs();
+        // Convert string role to Role enum
+        Role? role;
+        if (roleString != null) {
+          try {
+            role = Role.values.firstWhere(
+              (e) => e.toString().split('.').last == roleString.toUpperCase(),
+            );
+          } catch (e) {
+            log("Error converting role: $e");
+          }
+        }
 
-    // ignore: unrelated_type_equality_checks
-    if (role == Role.BUYER) {
-      _goToHelper();
-      // ignore: unrelated_type_equality_checks
-    } else if (role == Role.SELLER) {
-      _goToNeeder();
-    } else {
-      _goToOnboarding();
+        if (role == null) {
+          await _logoutAndGoToOnboarding();
+          return;
+        }
+
+        // Navigate based on role
+        switch (role) {
+          case Role.SELLER:
+            _goToSeller();
+            break;
+          case Role.BUYER:
+            _goToBuyer();
+            break;
+        }
+      } else {
+        await _logoutAndGoToOnboarding();
+      }
+    } catch (e) {
+      log("Initialization error: $e");
+      await _logoutAndGoToOnboarding();
+      Get.snackbar(
+        'Error',
+        'Failed to initialize. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 3),
+      );
     }
   }
 
-  Future<String?> _getUserRoleFromPrefs() async {
-    try {
-      // Access SharedPreferences directly since we can't modify AuthService
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getString('user_role');
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to get user role');
-      return null;
+  Future<void> _logoutAndGoToOnboarding() async {
+    // Only attempt logout if token exists
+    if (AuthService.token != null) {
+      try {
+        await AuthService.logoutUser();
+      } catch (e) {
+        debugPrint('Logout error: $e');
+      }
     }
+    _goToOnboarding();
   }
 
   void _goToOnboarding() {
     Get.offAll(
-      () => LanguageScreen(),
+      () => OnboardingScreen(),
       transition: Transition.rightToLeftWithFade,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeOut,
+      duration: _transitionDuration,
+      curve: _transitionCurve,
     );
   }
 
-  void _goToHelper() {
-    // Get.offAll(() => HelperNavBar());
+  void _goToBuyer() {
+    Get.offAll(
+      () => BuyerNavBar(),
+      transition: Transition.rightToLeftWithFade,
+      duration: _transitionDuration,
+      curve: _transitionCurve,
+    );
   }
 
-  void _goToNeeder() {
-    // Get.offAll(() => NeederNavBar());
+  void _goToSeller() {
+    Get.offAll(
+      () => SellerNavBar(),
+      transition: Transition.rightToLeftWithFade,
+      duration: _transitionDuration,
+      curve: _transitionCurve,
+    );
   }
 }
