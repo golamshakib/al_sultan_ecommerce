@@ -12,6 +12,7 @@ import '../../../../core/utils/constants/app_texts.dart';
 
 class CreateCommentScreen extends StatelessWidget {
   final String postId;
+  
   CreateCommentScreen({super.key, required this.postId});
   final controller = Get.put(CommentController());
 
@@ -52,7 +53,7 @@ class CreateCommentScreen extends StatelessWidget {
             SizedBox(height: 38.h), // Adjust spacing to maintain layout
             CustomButton(
               onPressed: () {
-                controller.postComment();
+                controller.postComment(postId);
               },
               title: AppText.submitOffer.tr,
             ),
