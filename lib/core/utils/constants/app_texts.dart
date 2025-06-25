@@ -262,4 +262,18 @@ class AppText {
   static const String postCreatedSuccess = 'postCreatedSuccess';
   static const String failedToCreatePost = 'failedToCreatePost';
   static const String errorCreatingPost = 'errorCreatingPost';
+
+  /// review
+  static const String sellerReviewTitle = 'sellerReviewTitle';
+  static const String sellerLabel = 'sellerLabel';
+  static const String sellerExperienceQuestion = 'sellerExperienceQuestion';
+  static const String overallRating = 'overallRating';
+  static const String addDetailedReview = 'addDetailedReview';
+  static const String enterReviewHint = 'enterReviewHint';
+  static const String cancelButton = 'cancelButton';
+  static const String submitButton = 'submitButton';
+  static const String pleaseGiveReview = 'pleaseGiveReview';
+  static const String reviewSubmittedSuccess = 'reviewSubmittedSuccess';
+  static const String alreadyRatedUser = 'alreadyRatedUser';
+  static const String errorOccurred = 'errorOccurred';
 }

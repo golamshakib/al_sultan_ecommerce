@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../controller/seller_details_controller.dart';
+import '../screen/seller_review_screen.dart';
 import 'seller_information_box.dart';
 
 class SellerInformationList extends StatelessWidget {
@@ -78,7 +79,9 @@ class SellerInformationList extends StatelessWidget {
       if (recentPostController.recentPostModel.value == null ||
           recentPostController.recentPostModel.value!.data == null ||
           recentPostController.recentPostModel.value!.data!.isEmpty) {
-        return Center(child: CustomText(text: "No recent posts available"));
+        return Center(
+          child: CustomText(text: "No recent posts available", fontSize: 18.sp),
+        );
       }
       return ListView.separated(
         itemCount: recentPostController.recentPostModel.value!.data!.length,
@@ -87,10 +90,7 @@ class SellerInformationList extends StatelessWidget {
           final post = recentPostController.recentPostModel.value!.data![index];
           return GestureDetector(
             onTap: () {
-              // Get.to(
-              //   () =>
-              //       SingleRecentPostScreen(id: post.id ?? '', isBuyer: isBuyer),
-              // );
+              Get.to(() => SellerReviewScreen(userId: post.id ?? ''));
             },
             child: SellerInformationBox(
               seller: post.sellerName ?? "Unknown",

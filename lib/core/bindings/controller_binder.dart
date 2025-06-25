@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../features/buyer_post/controller/seller_review_controller.dart';
 import '../../features/chat/controller/message_controller.dart';
 import '../../features/splash_screen/controllers/splash_controller.dart';
 
@@ -8,5 +9,9 @@ class ControllerBinder extends Bindings {
   void dependencies() {
     Get.lazyPut<SplashController>(() => SplashController(), fenix: true);
     Get.lazyPut<MessageController>(() => MessageController(), fenix: true);
+    Get.lazyPut<SellerReviewController>(
+      () => SellerReviewController(),
+      fenix: true,
+    );
   }
 }

@@ -20,4 +20,6 @@ class AppUrls {
 
   /// post
   static const String post = '$_baseUrl/posts/create';
+
+  static const String reviews = '$_baseUrl/reviews';
 }
