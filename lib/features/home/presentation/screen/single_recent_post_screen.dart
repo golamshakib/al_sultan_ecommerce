@@ -24,7 +24,7 @@ class SingleRecentPostScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.fetchSingleRecentPostData();
+      controller.fetchSingleRecentPostData(id);
     });
 
     return Scaffold(
@@ -110,42 +110,36 @@ class SingleRecentPostScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 24.h),
-              if (postData.image != null && postData.image!.isNotEmpty)
+              // Dynamic Image Display
+              if (postData.images != null && postData.images!.isNotEmpty)
                 SizedBox(
                   height: 120.h,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(
-                      3,
+                      postData.images!.length,
                       (index) => Expanded(
                         child: Container(
-                          margin: EdgeInsets.symmetric(horizontal: 5.0),
-                          child:
-                              postData.image!.length > index
-                                  ? Image.network(
-                                    postData.image![index],
-                                    fit: BoxFit.fill,
-                                    width: double.infinity,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Image.asset(
-                                        ImagePath.placeholder,
-                                        fit: BoxFit.fill,
-                                        width: double.infinity,
-                                      );
-                                    },
-                                  )
-                                  : Image.asset(
-                                    ImagePath.placeholder,
-                                    fit: BoxFit.fill,
-                                    width: double.infinity,
-                                  ),
+                          margin: EdgeInsets.symmetric(horizontal: 12.w),
+                          child: Image.network(
+                            postData.images![index],
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset(
+                                ImagePath.placeholder,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
 
-              // Buyer Name
+              // Buyer Name (Using buyerId or fetch buyer name if needed)
               if (isBuyer == false) ...[
                 SizedBox(height: 18.h),
                 Row(
@@ -156,7 +150,7 @@ class SingleRecentPostScreen extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                     CustomText(
-                      text: postData.buyerName ?? 'N/A',
+                      text: postData.buyer?.name ?? 'N/A',
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.light,
@@ -174,7 +168,7 @@ class SingleRecentPostScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
-                    text: postData.productName ?? 'N/A',
+                    text: postData.name ?? 'N/A',
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.light,
@@ -191,7 +185,7 @@ class SingleRecentPostScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                   CustomText(
-                    text: postData.brand ?? 'N/A',
+                    text: postData.brandName ?? 'N/A',
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.light,
@@ -251,7 +245,7 @@ class SingleRecentPostScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 child: CustomText(
-                  text: postData.description ?? 'No description available',
+                  text: postData.description ?? 'N/A',
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w400,
                   color: AppColors.light,
@@ -260,7 +254,8 @@ class SingleRecentPostScreen extends StatelessWidget {
               SizedBox(height: 8.h),
               if (isBuyer == true) ...[
                 CustomText(
-                  text: "${postData.comment} ${AppText.comments.tr}",
+                  text:
+                      "${postData.numberOfOffers ?? 0} ${AppText.comments.tr}",
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w600,
                 ),

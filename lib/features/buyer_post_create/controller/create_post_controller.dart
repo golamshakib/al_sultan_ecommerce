@@ -246,6 +246,7 @@ class CreatePostController extends GetxController {
 
       if (response.statusCode >= 200 && response.statusCode < 300) {
         AppSnackBar.showSuccess(AppText.postCreatedSuccess.tr);
+        clearForm();
         final bottomNavController = Get.find<BuyerNavBarController>();
         bottomNavController.changeIndex(1);
         Get.toNamed(AppRoute.buyerNavBar);
@@ -259,5 +260,18 @@ class CreatePostController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void clearForm() {
+    productNameController.clear();
+    productCategoryController.clear();
+    cityController.clear();
+    brandNameController.clear();
+    descriptionController.clear();
+    selectedImages.fillRange(0, selectedImages.length, null);
+    selectCategory.value = AppText.selectServices.tr;
+    selectedLatLng.value = null;
+    selectedAddress.value = '';
+    distance.value = 100.0;
   }
 }
