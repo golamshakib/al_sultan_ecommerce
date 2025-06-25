@@ -17,4 +17,7 @@ class AppUrls {
 
   /// store
   static const String stores = '$_baseUrl/stores/create';
+
+  /// post
+  static const String post = '$_baseUrl/posts/create';
 }

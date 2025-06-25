@@ -245,4 +245,21 @@ class AppText {
   static const String passwordUpdatedSuccess = 'passwordUpdatedSuccess';
   static const String failedToUpdatePassword = 'failedToUpdatePassword';
   static const String errorChangingPassword = 'errorChangingPassword';
+
+  /// create post
+  static const String createPost = 'createPost';
+  static const String postInformation = 'postInformation';
+  static const String enterProductName = 'enterProductName';
+  static const String brandName = 'brandName';
+  static const String enterBrandName = 'enterBrandName';
+  static const String enterProductDescription = 'enterProductDescription';
+  static const String uploadImage = 'uploadImage';
+  static const String photo = 'photo';
+  static const String post = 'post';
+
+  /// CreatePostController strings
+  static const String invalidFileType = 'invalidFileType';
+  static const String postCreatedSuccess = 'postCreatedSuccess';
+  static const String failedToCreatePost = 'failedToCreatePost';
+  static const String errorCreatingPost = 'errorCreatingPost';
 }

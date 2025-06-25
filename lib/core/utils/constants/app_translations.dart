@@ -217,7 +217,7 @@ class AppTranslations extends Translations {
           'Email verification has been successful',
       AppText.errorVerifyingOtp: 'An error occurred during OTP verification',
 
-      AppText.selectServices: 'Select services',
+      AppText.selectServices: 'Select Category',
       AppText.locationServicesDisabled: 'Location services are disabled',
       AppText.locationPermissionDenied: 'Location permission denied',
       AppText.locationPermissionPermanentlyDenied:
@@ -252,6 +252,21 @@ class AppTranslations extends Translations {
       AppText.failedToUpdatePassword: 'Failed to update password',
       AppText.errorChangingPassword:
           'An error occurred while changing password',
+
+      AppText.createPost: "Create Post",
+      AppText.postInformation: "Post Information",
+      AppText.enterProductName: "Enter Product Name",
+      AppText.brandName: "Brand Name",
+      AppText.enterBrandName: "Enter Brand Name",
+      AppText.enterProductDescription: "Enter Product Description",
+      AppText.uploadImage: "Upload Image",
+      AppText.photo: "Photo",
+      AppText.post: "Post",
+
+      AppText.invalidFileType: 'Invalid file type: %s',
+      AppText.postCreatedSuccess: 'Post created successfully',
+      AppText.failedToCreatePost: 'Failed to create post',
+      AppText.errorCreatingPost: 'An error occurred while creating post',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -466,7 +481,7 @@ class AppTranslations extends Translations {
       AppText.emailVerificationSuccess: 'تم التحقق من البريد الإلكتروني بنجاح',
       AppText.errorVerifyingOtp: 'حدث خطأ أثناء التحقق من رمز التحقق',
 
-      AppText.selectServices: 'اختر الخدمات',
+      AppText.selectServices: 'اختر الفئة',
       AppText.locationServicesDisabled: 'خدمات الموقع معطلة',
       AppText.locationPermissionDenied: 'تم رفض إذن الموقع',
       AppText.locationPermissionPermanentlyDenied:
@@ -500,6 +515,21 @@ class AppTranslations extends Translations {
       AppText.passwordUpdatedSuccess: 'تم تحديث كلمة المرور بنجاح',
       AppText.failedToUpdatePassword: 'فشل في تحديث كلمة المرور',
       AppText.errorChangingPassword: 'حدث خطأ أثناء تغيير كلمة المرور',
+
+      AppText.createPost: "إنشاء منشور",
+      AppText.postInformation: "معلومات النشر",
+      AppText.enterProductName: "أدخل اسم المنتج",
+      AppText.brandName: "اسم العلامة التجارية",
+      AppText.enterBrandName: "أدخل اسم العلامة التجارية",
+      AppText.enterProductDescription: "أدخل وصف المنتج",
+      AppText.uploadImage: "رفع صورة",
+      AppText.photo: "الصورة",
+      AppText.post: "بريد",
+
+      AppText.invalidFileType: 'نوع الملف غير صالح: %s',
+      AppText.postCreatedSuccess: 'تم إنشاء المنشور بنجاح',
+      AppText.failedToCreatePost: 'فشل في إنشاء المنشور',
+      AppText.errorCreatingPost: 'حدث خطأ أثناء إنشاء المنشور',
     },
   };
 }
