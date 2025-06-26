@@ -31,47 +31,48 @@ class CommentModel {
 }
 
 class Data {
-  String? id;
-  String? userId;
-  String? name;
-  String? title;
-  int? distance;
-  String? brand;
-  String? comment;
-  bool? sameBrand;
+  num? distanceKm; // Changed from int? to num?
+  String? brandName;
+  String? sellerName;
+  String? sellerId;
+  String? sellerImage;
+  bool? isSameBrand;
+  String? offerDetail;
+  num? sellerAvgRating; // Changed from double? to num?
 
   Data({
-    this.id,
-    this.userId,
-    this.name,
-    this.title,
-    this.distance,
-    this.brand,
-    this.comment,
-    this.sameBrand,
+    this.distanceKm,
+    this.brandName,
+    this.sellerName,
+    this.sellerId,
+    this.sellerImage,
+    this.isSameBrand,
+    this.offerDetail,
+    this.sellerAvgRating,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    userId = json['userId'];
-    name = json['name'];
-    title = json['title'];
-    distance = json['distance'];
-    brand = json['brand'];
-    comment = json['comment'];
-    sameBrand = json['sameBrand'];
+    distanceKm = json['distanceKm']; // num? handles both int and double
+    brandName = json['brandName'];
+    sellerName = json['sellerName'];
+    sellerId = json['sellerId'];
+    sellerImage = json['sellerImage'];
+    isSameBrand = json['isSameBrand'];
+    offerDetail = json['offerDetail'];
+    sellerAvgRating =
+        json['sellerAvgRating']; // num? handles both int and double
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['userId'] = userId;
-    data['name'] = name;
-    data['title'] = title;
-    data['distance'] = distance;
-    data['brand'] = brand;
-    data['comment'] = comment;
-    data['sameBrand'] = sameBrand;
+    data['distanceKm'] = distanceKm;
+    data['brandName'] = brandName;
+    data['sellerName'] = sellerName;
+    data['sellerId'] = sellerId;
+    data['sellerImage'] = sellerImage;
+    data['isSameBrand'] = isSameBrand;
+    data['offerDetail'] = offerDetail;
+    data['sellerAvgRating'] = sellerAvgRating;
     return data;
   }
 }

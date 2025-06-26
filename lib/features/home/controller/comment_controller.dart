@@ -52,62 +52,40 @@ class CommentController extends GetxController {
     }
   }
 
-  Future<void> fetchsSellerComment() async {
+  Future<void> fetchsSellerComment(String postId) async {
     isLoading.value = true;
+
     try {
-      // Simulated demo data
-      commentModel.value = CommentModel(
-        success: true,
-        statusCode: 200,
-        message: "Tool fetched successfully",
-        data: [
-          Data(
-            id: "682dd91cd7b33eb03190063b",
-            name: "Md Rakib",
-            distance: 2,
-            brand: "mobile",
-            comment: "Mori ja tui",
-          ),
-        ],
+      final response = await NetworkCaller().getRequest(
+        "${AppUrls.detail}/$postId/offers",
+        token: "Bearer ${AuthService.token}",
       );
+
+      if (response.isSuccess) {
+        commentModel.value = CommentModel.fromJson(response.responseData);
+      }
     } catch (e) {
-      // Handle error if needed
-      log("Error: $e");
+      log("Fetch single post error: $e");
+      AppLoggerHelper.error(e.toString());
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> fetchsBuyerComment() async {
+  Future<void> fetchsBuyerComment(String postId) async {
     isLoading.value = true;
     try {
-      // Simulated demo data
-      commentModel.value = CommentModel(
-        success: true,
-        statusCode: 200,
-        message: "Tool fetched successfully",
-        data: [
-          Data(
-            id: "682dd91cd7b33eb03190063b",
-            name: "Md Rakib",
-            distance: 2,
-            brand: "mobile",
-            comment: "Mori ja tui",
-            sameBrand: true,
-          ),
-          Data(
-            id: "682dd91cd7b33eb03190063b",
-            name: "Md Rakib",
-            distance: 5,
-            brand: "mobile",
-            comment: "GOri Nam",
-            sameBrand: false,
-          ),
-        ],
+      final response = await NetworkCaller().getRequest(
+        "${AppUrls.detail}/$postId/offers",
+        token: "Bearer ${AuthService.token}",
       );
+
+      if (response.isSuccess) {
+        commentModel.value = CommentModel.fromJson(response.responseData);
+      }
     } catch (e) {
-      // Handle error if needed
-      log("Error: $e");
+      log("Fetch single post error: $e");
+      AppLoggerHelper.error(e.toString());
     } finally {
       isLoading.value = false;
     }

@@ -20,7 +20,7 @@ class ClosePostScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 10.h),
-              Expanded(child: SellerInformationList(isBuyer: true)),
+              Expanded(child: SellerInformationList(isBuyer: true, postId: postId)),
             ],
           ),
         ),
