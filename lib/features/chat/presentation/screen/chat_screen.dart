@@ -6,7 +6,8 @@ import '../../../../core/utils/constants/app_texts.dart';
 import '../widgets/messge_list.dart';
 
 class ChatScreen extends StatelessWidget {
-  const ChatScreen({super.key});
+  final bool isBuyer;
+  const ChatScreen({super.key, required this.isBuyer});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class ChatScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 35.h),
-            Expanded(child: MessageList()),
+            Expanded(child: MessageList(isBuyer: isBuyer)),
           ],
         ),
       ),

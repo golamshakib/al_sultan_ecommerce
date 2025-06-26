@@ -297,6 +297,10 @@ class AppTranslations extends Translations {
       AppText.failedImage: "Failed to update profile Image",
       AppText.markaSRead: "Notification has been Mark as Read Successfully",
       AppText.failedMark: "Failed to mark as read",
+
+      /// Message
+      AppText.typeMessage: 'Type a message...',
+      AppText.image: 'Image',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -589,6 +593,10 @@ class AppTranslations extends Translations {
       AppText.failedImage: "فشل تحديث صورة الملف الشخصي",
       AppText.markaSRead: "تم وضع علامة مقروءة على الإشعار بنجاح",
       AppText.failedMark: "فشل وضع علامة مقروءة",
+
+      /// Message
+      AppText.typeMessage: 'اكتب رسالة...',
+      AppText.image: 'صورة',
     },
   };
 }

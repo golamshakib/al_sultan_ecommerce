@@ -38,7 +38,7 @@ class Data {
   String? sellerImage;
   bool? isSameBrand;
   String? offerDetail;
-  num? sellerAvgRating; // Changed from double? to num?
+  num? sellerAvgRating; 
 
   Data({
     this.distanceKm,

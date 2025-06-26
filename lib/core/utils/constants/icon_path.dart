@@ -15,4 +15,5 @@ class IconPath {
   static const String logout = '$_basePath/logout.png';
   static const String back = '$_basePath/back.png';
   static const String crown = '$_basePath/crown.png';
+  static const String sent = '$_basePath/sent.png';
 }

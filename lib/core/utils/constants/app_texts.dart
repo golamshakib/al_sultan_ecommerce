@@ -298,4 +298,8 @@ class AppText {
   static const String failedImage = 'failedImage';
   static const String markaSRead = 'markaSRead';
   static const String failedMark = 'failedMark';
+
+  /// Message
+  static const String typeMessage = 'typeMessage';
+  static const String image = "image";
 }

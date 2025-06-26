@@ -8,6 +8,8 @@ import '../../../../core/common/styles/custom_text.dart';
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_colors.dart';
 import '../../../../core/utils/constants/app_texts.dart';
+import '../../../../core/utils/constants/image_path.dart';
+import '../../../chat/presentation/screen/chat_inbox_screens.dart';
 import '../../../home/controller/comment_controller.dart';
 import '../../../language/controller/language_controller.dart';
 
@@ -157,7 +159,7 @@ class BuyerViewCommentSceen extends StatelessWidget {
                                   children: [
                                     CustomText(text: "${AppText.brand.tr}: "),
                                     CustomText(
-                                      text: "${data.brandName ?? 'Unknown'} ",
+                                      text: "${data.brandName ?? ''} ",
                                       fontWeight: FontWeight.w400,
                                       color: AppColors.light,
                                     ),
@@ -196,7 +198,20 @@ class BuyerViewCommentSceen extends StatelessWidget {
                                 Padding(
                                   padding: EdgeInsets.only(right: 200.w),
                                   child: CustomButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Get.to(
+                                        () => ChatInboxScreen(
+                                          isBuyer: true,
+                                          user2ndId: data.sellerId ?? '',
+                                          userName: data.sellerName ?? '',
+                                          profileImage:
+                                              data.sellerImage?.isNotEmpty ==
+                                                      true
+                                                  ? data.sellerImage!
+                                                  : ImagePath.round,
+                                        ),
+                                      );
+                                    },
                                     title: AppText.sendMessage.tr,
                                   ),
                                 ),

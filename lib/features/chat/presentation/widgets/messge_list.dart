@@ -1,27 +1,30 @@
 // message_list.dart
-import 'dart:developer';
-
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/constants/image_path.dart';
 import '../../controller/message_controller.dart';
+import '../screen/chat_inbox_screens.dart';
 import 'message_box.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MessageList extends StatelessWidget {
+  final bool isBuyer;
   final controller = Get.find<MessageController>();
-  MessageList({super.key});
+  MessageList({super.key, required this.isBuyer});
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.getChartList();
+    });
     return Obx(() {
       if (controller.isLoading.value) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[300]!,
           highlightColor: Colors.grey[100]!,
           child: ListView.separated(
-            itemCount: 5, // Number of shimmer placeholders
+            itemCount: 5,
             shrinkWrap: true,
             separatorBuilder: (_, __) => SizedBox(height: 10.h),
             itemBuilder: (context, index) {
@@ -76,27 +79,27 @@ class MessageList extends StatelessWidget {
         itemBuilder: (context, index) {
           final message = chatData[index];
           final user = message.user;
-          log("Chat ${user?.name} image: ${user?.profileImage}");
+
           return MessageBox(
             title: user?.name ?? '',
             subtitle: message.lastMessage ?? '',
             time: controller.formatTime(message.lastMessageDate),
-
             image:
-                user?.profileImage?.isNotEmpty == true
-                    ? user!.profileImage!
+                user?.image?.isNotEmpty == true
+                    ? user!.image!
                     : ImagePath.round,
             onTap: () {
-              // Get.to(
-              //   () => ChatInboxScreen(
-              //     user2ndId: message.user?.id ?? '',
-              //     userName: message.user?.name ?? '',
-              //     profileImage:
-              //         message.user?.profileImage?.isNotEmpty == true
-              //             ? message.user!.profileImage!
-              //             : ImagePath.round,
-              //   ),
-              // );
+              Get.to(
+                () => ChatInboxScreen(
+                  isBuyer: isBuyer,
+                  user2ndId: message.user?.id ?? '',
+                  userName: message.user?.name ?? '',
+                  profileImage:
+                      message.user?.image?.isNotEmpty == true
+                          ? message.user!.image!
+                          : ImagePath.round,
+                ),
+              );
             },
           );
         },

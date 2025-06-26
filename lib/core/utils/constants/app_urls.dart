@@ -36,4 +36,12 @@ class AppUrls {
 
   /// notification
   static const String notifications = "$_baseUrl/notifications";
+
+  /// chat
+  static const String chat = "$_baseUrl/chats/getMyChat";
+  static const String sendFileMessage = "$_baseUrl/chats/send-file-message";
+
+  /// ws
+  static String socketUrl = "ws://10.0.20.19:8601";
+  // static String socketUrl = "ws://10.0.20.19:8602";
 }

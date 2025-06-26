@@ -7,7 +7,7 @@ import '../../../core/services/network_caller.dart';
 import '../../../core/utils/constants/app_texts.dart';
 import '../../../core/utils/constants/app_urls.dart';
 import '../../../core/utils/logging/logger.dart';
-import '../model/notificaiton_model.dart'; // Note: There's a typo in the import (notificaiton -> notification)
+import '../model/notificaiton_model.dart';
 
 class NotificationController extends GetxController {
   var hasNewNotification = false.obs;
