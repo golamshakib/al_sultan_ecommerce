@@ -1,8 +1,9 @@
 import 'dart:developer';
 
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
-import 'package:al_sultan_ecommerce/features/authentication/presentation/screens/otp_screen.dart';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/common/styles/custom_button.dart';
@@ -56,13 +57,19 @@ class ForgetPasswordScreen extends StatelessWidget {
             ),
 
             Spacer(),
-            CustomButton(
-              onPressed: () {
-                Get.to(() => OtpScreen(isSignup: false), arguments: arguments);
-              },
-              title: AppText.next.tr,
-              buttonColor: AppColors.primary,
+            Obx(
+              () =>
+                  controller.isLoading.value
+                      ? SpinKitWave(color: AppColors.primary, size: 30.0)
+                      : CustomButton(
+                        onPressed: () {
+                          controller.forgetPassword(arguments);
+                        },
+                        title: AppText.next.tr,
+                        buttonColor: AppColors.primary,
+                      ),
             ),
+
             SizedBox(height: 16.h),
           ],
         ),

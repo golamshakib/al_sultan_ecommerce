@@ -3,16 +3,26 @@ import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../../../core/utils/constants/app_texts.dart';
 import '../../controller/seller_details_controller.dart';
+import '../screen/seller_review_screen.dart';
 import 'seller_information_box.dart';
 
 class SellerInformationList extends StatelessWidget {
   final bool isBuyer;
-  SellerInformationList({super.key, required this.isBuyer});
+  final String postId;
+  SellerInformationList({
+    super.key,
+    required this.isBuyer,
+    required this.postId,
+  });
   final recentPostController = Get.put(SellerDetailsController());
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      recentPostController.fetchSellerData(postId);
+    });
     return Obx(() {
       if (recentPostController.isLoading.value) {
         return ListView.separated(
@@ -75,28 +85,28 @@ class SellerInformationList extends StatelessWidget {
           },
         );
       }
-      if (recentPostController.recentPostModel.value == null ||
-          recentPostController.recentPostModel.value!.data == null ||
-          recentPostController.recentPostModel.value!.data!.isEmpty) {
-        return Center(child: CustomText(text: "No recent posts available"));
+      if (recentPostController.sellerDetailsModel.value == null ||
+          recentPostController.sellerDetailsModel.value!.data == null ||
+          recentPostController.sellerDetailsModel.value!.data!.isEmpty) {
+        return Center(
+          child: CustomText(text: AppText.noSellerList.tr, fontSize: 18.sp),
+        );
       }
       return ListView.separated(
-        itemCount: recentPostController.recentPostModel.value!.data!.length,
+        itemCount: recentPostController.sellerDetailsModel.value!.data!.length,
         separatorBuilder: (context, index) => SizedBox(height: 10.h),
         itemBuilder: (context, index) {
-          final post = recentPostController.recentPostModel.value!.data![index];
+          final post =
+              recentPostController.sellerDetailsModel.value!.data![index];
           return GestureDetector(
             onTap: () {
-              // Get.to(
-              //   () =>
-              //       SingleRecentPostScreen(id: post.id ?? '', isBuyer: isBuyer),
-              // );
+              Get.to(() => SellerReviewScreen(userId: post.sellerId ?? ''));
             },
             child: SellerInformationBox(
-              seller: post.sellerName ?? "Unknown",
-              image: post.image ?? "",
-              shopName: post.shopName ?? "Unknown",
-              location: post.location ?? "Unknown",
+              seller: post.sellerName ?? "",
+              image: post.sellerImage ?? "",
+              shopName: post.shopName ?? "",
+              location: post.address ?? "",
             ),
           );
         },

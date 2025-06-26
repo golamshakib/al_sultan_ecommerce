@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:flutter/material.dart';
@@ -9,12 +10,14 @@ import '../../../../core/utils/constants/app_colors.dart';
 import '../../controllers/otp_controller.dart';
 
 class VerifyBox extends StatelessWidget {
-  VerifyBox({super.key});
-
-  final controller = Get.find<OtpController>();
+  final String userId;
+  const VerifyBox({super.key, required this.userId});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(OtpController(userId: userId));
+    log('VerifyBox built with userId: $userId');
+
     return Column(
       children: [
         Padding(
@@ -34,7 +37,7 @@ class VerifyBox extends StatelessWidget {
               inactiveFillColor: Colors.white,
               activeColor: AppColors.primary,
               selectedColor: AppColors.light,
-              inactiveColor: Color(0xffE8E8E8),
+              inactiveColor: const Color(0xffE8E8E8),
               inactiveBorderWidth: 1.5.w,
             ),
             cursorColor: AppColors.primary,
@@ -48,15 +51,14 @@ class VerifyBox extends StatelessWidget {
           ),
         ),
         SizedBox(height: 10.h),
-        // Timer or Resend
         Obx(() {
           return Center(
             child:
                 controller.isResendEnabled.value
                     ? GestureDetector(
                       onTap: () {
-                        // controller.resendOtp();
-                        controller.startTimer();
+                        log('Resend OTP tapped');
+                        controller.resendOtp();
                       },
                       child: Wrap(
                         alignment: WrapAlignment.center,
@@ -85,7 +87,7 @@ class VerifyBox extends StatelessWidget {
                           text: AppText.receiveCode.tr,
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xff696969),
+                          color: const Color(0xff696969),
                         ),
                         CustomText(
                           text:

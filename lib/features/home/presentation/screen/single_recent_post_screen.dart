@@ -12,6 +12,7 @@ import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../../buyer_post/presentation/screen/buyer_view_comment_sceen.dart';
 import '../../../buyer_post/presentation/screen/close_post_screen.dart';
+import '../../../language/controller/language_controller.dart';
 import 'create_comment_screen.dart';
 import 'view_comment_screen.dart';
 
@@ -23,8 +24,11 @@ class SingleRecentPostScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isArabic =
+        Get.find<LanguageController>(tag: null).language.value == 'ar';
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.fetchSingleRecentPostData();
+      controller.fetchSingleRecentPostData(id);
     });
 
     return Scaffold(
@@ -98,7 +102,12 @@ class SingleRecentPostScreen extends StatelessWidget {
         // Handle null or empty data
         if (controller.singleRecentPostModel.value == null ||
             controller.singleRecentPostModel.value!.data == null) {
-          return Center(child: CustomText(text: "No data available"));
+          return Center(
+            child: CustomText(
+              text: AppText.noCommentsFound.tr,
+              fontSize: 18.sp,
+            ),
+          );
         }
 
         // Get the post data
@@ -106,214 +115,215 @@ class SingleRecentPostScreen extends StatelessWidget {
 
         return SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 24.h),
-              if (postData.image != null && postData.image!.isNotEmpty)
-                SizedBox(
-                  height: 120.h,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(
-                      3,
-                      (index) => Expanded(
-                        child: Container(
-                          margin: EdgeInsets.symmetric(horizontal: 5.0),
-                          child:
-                              postData.image!.length > index
-                                  ? Image.network(
-                                    postData.image![index],
-                                    fit: BoxFit.fill,
-                                    width: double.infinity,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Image.asset(
-                                        ImagePath.placeholder,
-                                        fit: BoxFit.fill,
-                                        width: double.infinity,
-                                      );
-                                    },
-                                  )
-                                  : Image.asset(
-                                    ImagePath.placeholder,
-                                    fit: BoxFit.fill,
-                                    width: double.infinity,
-                                  ),
+          child: Directionality(
+            textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 24.h),
+                // Dynamic Image Display
+                if (postData.images != null && postData.images!.isNotEmpty)
+                  SizedBox(
+                    height: 120.h,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(
+                        postData.images!.length,
+                        (index) => Expanded(
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 12.w),
+                            child: Image.network(
+                              postData.images![index],
+                              fit: BoxFit.fill,
+                              width: double.infinity,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Image.asset(
+                                  ImagePath.placeholder,
+                                  fit: BoxFit.fill,
+                                  width: double.infinity,
+                                );
+                              },
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
 
-              // Buyer Name
-              if (isBuyer == false) ...[
-                SizedBox(height: 18.h),
+                // Buyer Name (Using buyerId or fetch buyer name if needed)
+                if (isBuyer == false) ...[
+                  SizedBox(height: 18.h),
+                  Row(
+                    children: [
+                      CustomText(
+                        text: "${AppText.buyerName.tr}: ",
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      CustomText(
+                        text: postData.buyer?.name ?? 'N/A',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.light,
+                      ),
+                    ],
+                  ),
+                ],
+                SizedBox(height: 12.h),
+                // Product Name
                 Row(
                   children: [
                     CustomText(
-                      text: "${AppText.buyerName.tr}: ",
+                      text: "${AppText.productName.tr}: ",
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
                     ),
                     CustomText(
-                      text: postData.buyerName ?? 'N/A',
+                      text: postData.name ?? 'N/A',
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.light,
                     ),
                   ],
                 ),
-              ],
-              SizedBox(height: 12.h),
-              // Product Name
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.productName.tr}: ",
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: postData.productName ?? 'N/A',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.light,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              // Brand
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.brand.tr}: ",
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: postData.brand ?? 'N/A',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.light,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              // Category
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.category.tr}: ",
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: postData.category ?? 'N/A',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.light,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              // Address
-              Row(
-                children: [
-                  CustomText(
-                    text: "${AppText.address.tr}: ",
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  CustomText(
-                    text: postData.address ?? 'N/A',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.light,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              // Description
-              CustomText(
-                text: "${AppText.description.tr}: ",
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w700,
-              ),
-              SizedBox(height: 12.h),
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 22.5.w,
-                  vertical: 12.h,
+                SizedBox(height: 12.h),
+                // Brand
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.brand.tr}: ",
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    CustomText(
+                      text: postData.brandName ?? 'N/A',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.light,
+                    ),
+                  ],
                 ),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Color(0xffDCDCDC)),
-                  borderRadius: BorderRadius.circular(8.0),
+                SizedBox(height: 12.h),
+                // Category
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.category.tr}: ",
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    CustomText(
+                      text: postData.category ?? 'N/A',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.light,
+                    ),
+                  ],
                 ),
-                child: CustomText(
-                  text: postData.description ?? 'No description available',
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.light,
+                SizedBox(height: 12.h),
+                // Address
+                Row(
+                  children: [
+                    CustomText(
+                      text: "${AppText.address.tr}: ",
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    Expanded(
+                      child: CustomText(
+                        text: postData.address ?? 'N/A',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.light,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(height: 8.h),
-              if (isBuyer == true) ...[
+                SizedBox(height: 12.h),
+                // Description
                 CustomText(
-                  text: "${postData.comment} ${AppText.comments.tr}",
+                  text: "${AppText.description.tr}: ",
                   fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                 ),
-              ],
-              SizedBox(height: 49.h),
-
-              /// Buyer View Comment Button
-              if (isBuyer == true) ...[
-                CustomButton(
-                  onPressed: () {
-                    Get.to(
-                      () => BuyerViewCommentSceen(postId: postData.id ?? ''),
-                    );
-                  },
-                  title: AppText.viewComment.tr,
-                ),
-                SizedBox(height: 22.h),
-                CustomButton(
-                  onPressed: () {
-                    Get.to(() => ClosePostScreen(postId: postData.id ?? ''));
-                  },
-                  title: AppText.closePost.tr,
-                  buttonColor: AppColors.white,
-                  buttonTextColor: AppColors.primary,
-                ),
-              ],
-
-              /// Comment Button
-              if (isBuyer == false) ...[
-                if (postData.isComment == false)
-                  CustomButton(
-                    onPressed: () {
-                      Get.to(
-                        () => CreateCommentScreen(postId: postData.id ?? ''),
-                      );
-                    },
-                    title: AppText.comment.tr,
+                SizedBox(height: 12.h),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 22.5.w,
+                    vertical: 12.h,
                   ),
-                // View Comment Button
-                if (postData.isComment == true) ...[
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Color(0xffDCDCDC)),
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  child: CustomText(
+                    text: postData.description ?? 'N/A',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.light,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                if (isBuyer == true) ...[
+                  CustomText(
+                    text:
+                        "${postData.numberOfOffers ?? 0} ${AppText.comments.tr}",
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+                SizedBox(height: 49.h),
+
+                /// Buyer View Comment Button
+                if (isBuyer == true) ...[
                   CustomButton(
                     onPressed: () {
                       Get.to(
-                        () => ViewCommentScreen(postId: postData.id ?? ''),
+                        () => BuyerViewCommentSceen(postId: postData.id ?? ''),
                       );
                     },
                     title: AppText.viewComment.tr,
+                  ),
+                  SizedBox(height: 22.h),
+                  CustomButton(
+                    onPressed: () {
+                      Get.to(() => ClosePostScreen(postId: postData.id ?? ''));
+                    },
+                    title: AppText.closePost.tr,
                     buttonColor: AppColors.white,
                     buttonTextColor: AppColors.primary,
                   ),
                 ],
+
+                /// Comment Button
+                if (isBuyer == false) ...[
+                  if (postData.isComment == false)
+                    CustomButton(
+                      onPressed: () {
+                        Get.to(
+                          () => CreateCommentScreen(postId: postData.id ?? ''),
+                        );
+                      },
+                      title: AppText.comment.tr,
+                    ),
+                  // View Comment Button
+                  if (postData.isComment == true) ...[
+                    CustomButton(
+                      onPressed: () {
+                        Get.to(
+                          () => ViewCommentScreen(postId: postData.id ?? ''),
+                        );
+                      },
+                      title: AppText.viewComment.tr,
+                      buttonColor: AppColors.white,
+                      buttonTextColor: AppColors.primary,
+                    ),
+                  ],
+                ],
               ],
-            ],
+            ),
           ),
         );
       }),

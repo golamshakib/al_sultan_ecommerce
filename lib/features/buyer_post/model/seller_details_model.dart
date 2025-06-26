@@ -13,7 +13,7 @@ class SellerDetailsModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(Data.fromJson(v));
+        data!.add( Data.fromJson(v));
       });
     }
   }
@@ -31,29 +31,35 @@ class SellerDetailsModel {
 }
 
 class Data {
-  String? id;
   String? sellerName;
-  String? location;
-  String? image;
+  String? sellerId;
+  String? sellerImage;
   String? shopName;
+  String? address;
 
-  Data({this.id, this.sellerName, this.location, this.image, this.shopName});
+  Data({
+    this.sellerName,
+    this.sellerId,
+    this.sellerImage,
+    this.shopName,
+    this.address,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     sellerName = json['sellerName'];
-    location = json['location'];
-    image = json['image'];
+    sellerId = json['sellerId'];
+    sellerImage = json['sellerImage'];
     shopName = json['shopName'];
+    address = json['address'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
     data['sellerName'] = sellerName;
-    data['location'] = location;
-    data['image'] = image;
+    data['sellerId'] = sellerId;
+    data['sellerImage'] = sellerImage;
     data['shopName'] = shopName;
+    data['address'] = address;
     return data;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -9,11 +10,11 @@ import '../../../../core/common/styles/custom_text_field.dart';
 import '../../../../core/utils/constants/app_colors.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../../../core/utils/constants/enums.dart';
-import '../../../../routes/app_routes.dart';
 import '../../controllers/location_controller.dart';
 
 class LocationScreen extends StatelessWidget {
-  LocationScreen({super.key});
+  final String accesstoken;
+  LocationScreen({super.key, required this.accesstoken});
   final Role arguments = Get.arguments as Role;
   final controller = Get.put(LocationController());
 
@@ -49,28 +50,35 @@ class LocationScreen extends StatelessWidget {
               SizedBox(height: 16.h),
               CustomText(text: AppText.productCategory.tr, fontSize: 16.sp),
               SizedBox(height: 8.h),
-              CustomTextField(
-                readOnly: true,
-                controller: controller.productCategoryController,
-                hintText: AppText.selectproductCategory.tr,
-                suffix: PopupMenuButton<String>(
-                  color: AppColors.white,
-                  icon: Icon(Icons.keyboard_arrow_down, color: AppColors.light),
-                  onSelected: controller.setCategory,
-                  itemBuilder:
-                      (_) =>
-                          controller.categoryType
-                              .map(
-                                (category) => PopupMenuItem(
-                                  value: category,
-                                  child: CustomText(
-                                    text: category,
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w600,
+              Obx(
+                () => CustomTextField(
+                  readOnly: true,
+                  controller: TextEditingController(
+                    text: controller.selectCategory.value,
+                  ),
+                  hintText: AppText.selectproductCategory.tr,
+                  suffix: PopupMenuButton<CategoryItem>(
+                    color: AppColors.white,
+                    icon: Icon(
+                      Icons.keyboard_arrow_down,
+                      color: AppColors.light,
+                    ),
+                    onSelected: controller.setCategory,
+                    itemBuilder:
+                        (_) =>
+                            controller.categoryType
+                                .map(
+                                  (category) => PopupMenuItem(
+                                    value: category,
+                                    child: CustomText(
+                                      text: category.displayText,
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                ),
-                              )
-                              .toList(),
+                                )
+                                .toList(),
+                  ),
                 ),
               ),
               SizedBox(height: 16.h),
@@ -95,7 +103,7 @@ class LocationScreen extends StatelessWidget {
                               final initialPosition =
                                   controller.userLocation.value ??
                                   controller.selectedLatLng.value ??
-                                  LatLng(0.00, 0.00);
+                                  const LatLng(0.0, 0.0);
 
                               return GoogleMap(
                                 myLocationEnabled: true,
@@ -103,14 +111,17 @@ class LocationScreen extends StatelessWidget {
                                   target: initialPosition,
                                   zoom: 14.0,
                                 ),
-                                onTap: (latLng) {
-                                  controller.handleMapTap(latLng);
+                                onTap: (latLng) async {
+                                  await controller.handleMapTap(latLng);
+                                  Get.back();
                                 },
                                 markers:
                                     controller.selectedLatLng.value != null
                                         ? {
                                           Marker(
-                                            markerId: MarkerId("selected"),
+                                            markerId: const MarkerId(
+                                              "selected",
+                                            ),
                                             position:
                                                 controller
                                                     .selectedLatLng
@@ -128,12 +139,17 @@ class LocationScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 263.h),
-              CustomButton(
-                onPressed: () {
-                  Get.toNamed(AppRoute.sellerNavBar);
-                },
-                title: AppText.next.tr,
-                buttonColor: AppColors.primary,
+              Obx(
+                () =>
+                    controller.isLoading.value
+                        ? SpinKitWave(color: AppColors.primary, size: 30.0)
+                        : CustomButton(
+                          onPressed: () {
+                            controller.storeLocation(accesstoken, arguments);
+                          },
+                          title: AppText.next.tr,
+                          buttonColor: AppColors.primary,
+                        ),
               ),
               SizedBox(height: 16.h),
             ],

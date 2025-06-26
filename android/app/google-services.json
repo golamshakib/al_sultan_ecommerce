@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "516180102317",
+    "project_id": "al-sultan-7671c",
+    "storage_bucket": "al-sultan-7671c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516180102317:android:852353cf4586e059154a24",
+        "android_client_info": {
+          "package_name": "com.example.al_sultan_ecommerce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAd0sdmURVSoANVIaRjdKrw54m7pzfQe4U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

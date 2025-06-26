@@ -2,20 +2,16 @@ class SingleRecentPostModel {
   bool? success;
   int? statusCode;
   String? message;
-  Datum? data;
+  Data? data;
 
-  SingleRecentPostModel({
-    this.success,
-    this.statusCode,
-    this.message,
-    this.data,
-  });
+  SingleRecentPostModel(
+      {this.success, this.statusCode, this.message, this.data});
 
   SingleRecentPostModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     statusCode = json['statusCode'];
     message = json['message'];
-    data = json['data'] != null ? Datum.fromJson(json['data']) : null;
+    data = json['data'] != null ?  Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -30,56 +26,76 @@ class SingleRecentPostModel {
   }
 }
 
-class Datum {
+class Data {
   String? id;
-  String? buyerName;
-  String? productName;
-  String? brand;
-  String? category;
+  String? brandName;
+  String? name;
   String? address;
+  String? category;
+  List<String>? images;
   String? description;
-  int? comment;
-  List<String>? image;
+  Buyer? buyer;
+  int? numberOfOffers;
   bool? isComment;
 
-  Datum({
-    this.id,
-    this.buyerName,
-    this.productName,
-    this.brand,
-    this.category,
-    this.address,
-    this.description,
-    this.image,
-    this.comment,
-    this.isComment,
-  });
+  Data(
+      {this.id,
+      this.brandName,
+      this.name,
+      this.address,
+      this.category,
+      this.images,
+      this.description,
+      this.buyer,
+      this.numberOfOffers,
+      this.isComment});
 
-  Datum.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    buyerName = json['buyerName'];
-    productName = json['productName'];
-    brand = json['brand'];
-    category = json['category'];
+    brandName = json['brandName'];
+    name = json['name'];
     address = json['address'];
+    category = json['category'];
+    images = json['images'].cast<String>();
     description = json['description'];
-    description = json['description'];
-    comment = json['comment'];
-    image = json['image'].cast<String>();
+    buyer = json['buyer'] != null ?  Buyer.fromJson(json['buyer']) : null;
+    numberOfOffers = json['numberOfOffers'];
+    isComment = json['isComment'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['buyerName'] = buyerName;
-    data['productName'] = productName;
-    data['brand'] = brand;
-    data['category'] = category;
+    data['brandName'] = brandName;
+    data['name'] = name;
     data['address'] = address;
+    data['category'] = category;
+    data['images'] = images;
     data['description'] = description;
+    if (buyer != null) {
+      data['buyer'] = buyer!.toJson();
+    }
+    data['numberOfOffers'] = numberOfOffers;
     data['isComment'] = isComment;
-    data['comment'] = comment;
-    data['image'] = image;
+    return data;
+  }
+}
+
+class Buyer {
+  String? id;
+  String? name;
+
+  Buyer({this.id, this.name});
+
+  Buyer.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
     return data;
   }
 }

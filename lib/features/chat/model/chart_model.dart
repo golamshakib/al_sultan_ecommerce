@@ -13,7 +13,7 @@ class ChartModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add( Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
@@ -36,12 +36,16 @@ class Data {
   String? lastMessage;
   String? lastMessageDate;
 
-  Data(
-      {this.conversationId, this.user, this.lastMessage, this.lastMessageDate});
+  Data({
+    this.conversationId,
+    this.user,
+    this.lastMessage,
+    this.lastMessageDate,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     conversationId = json['conversationId'];
-    user = json['user'] != null ?  User.fromJson(json['user']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
     lastMessage = json['lastMessage'];
     lastMessageDate = json['lastMessageDate'];
   }
@@ -61,24 +65,24 @@ class Data {
 class User {
   String? id;
   String? name;
+  String? image;
   String? email;
-  String? profileImage;
 
-  User({this.id, this.name, this.email, this.profileImage});
+  User({this.id, this.name, this.image, this.email});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
+    image = json['image'];
     email = json['email'];
-    profileImage = json['profileImage'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
+    data['image'] = image;
     data['email'] = email;
-    data['profileImage'] = profileImage;
     return data;
   }
 }

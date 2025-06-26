@@ -1,5 +1,6 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_colors.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
+import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
 import 'package:al_sultan_ecommerce/features/notification/presentation/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,6 +15,9 @@ class HomeProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      profileController.fetchProfileData();
+    });
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -35,9 +39,7 @@ class HomeProfileHeader extends StatelessWidget {
           }
           final profile = profileController.profileModel.value;
           if (profile == null || profile.data == null) {
-            return const Center(
-              child: CustomText(text: 'No profile data available'),
-            );
+            return Center(child: CustomText(text: AppText.noProfileAvailbe.tr));
           }
 
           return Column(

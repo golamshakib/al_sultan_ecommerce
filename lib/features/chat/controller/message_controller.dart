@@ -2,6 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../core/services/Auth_service.dart';
+import '../../../core/services/network_caller.dart';
+import '../../../core/utils/constants/app_urls.dart';
 import '../model/chart_model.dart';
 
 class MessageController extends GetxController {
@@ -12,95 +15,30 @@ class MessageController extends GetxController {
   var isLoading = false.obs;
   var chartModel = Rxn<ChartModel>();
   var isSearching = false.obs;
+  var isDotList = <RxBool>[].obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    // Load mock chat list when controller is initialized
-    getChartList();
-  }
 
   Future<void> getChartList() async {
     isLoading.value = true;
     await Future.delayed(const Duration(seconds: 2));
     try {
-      // Populate chartModel with mock data
-      chartModel.value = _generateMockChartModel();
+      final response = await NetworkCaller().getRequest(
+        AppUrls.chat,
+        token: 'Bearer ${AuthService.token}',
+      );
+      if (response.isSuccess) {
+        chartModel.value = ChartModel.fromJson(response.responseData);
+        // Initialize isDotList based on the number of chats
+        isDotList.value = List.generate(
+          chartModel.value?.data?.length ?? 0,
+          (index) => true.obs,
+        );
+      }
     } catch (e) {
       log("Error generating mock data: $e");
     } finally {
       isLoading.value = false;
     }
-  }
-
-  ChartModel _generateMockChartModel() {
-    return ChartModel(
-      success: true,
-      statusCode: 200,
-      message: "Success",
-      data: [
-        Data(
-          conversationId: "conv_001",
-          user: User(
-            id: "user_001",
-            name: "John Doe",
-            email: "john.doe@example.com",
-            profileImage:
-                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-          ),
-          lastMessage: "Hey, how's it going?",
-          lastMessageDate:
-              DateTime.now()
-                  .subtract(const Duration(minutes: 5))
-                  .toIso8601String(),
-        ),
-        Data(
-          conversationId: "conv_002",
-          user: User(
-            id: "user_002",
-            name: "Jane Smith",
-            email: "jane.smith@example.com",
-            profileImage:
-                "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-          ),
-          lastMessage: "Can we meet tomorrow?",
-          lastMessageDate:
-              DateTime.now()
-                  .subtract(const Duration(hours: 2))
-                  .toIso8601String(),
-        ),
-        Data(
-          conversationId: "conv_003",
-          user: User(
-            id: "user_003",
-            name: "Alice Johnson",
-            email: "alice.johnson@example.com",
-            profileImage:
-                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-          ),
-          lastMessage: "Thanks for the update!",
-          lastMessageDate:
-              DateTime.now()
-                  .subtract(const Duration(days: 1))
-                  .toIso8601String(),
-        ),
-        Data(
-          conversationId: "conv_004",
-          user: User(
-            id: "user_004",
-            name: "Bob Williams",
-            email: "bob.williams@example.com",
-            profileImage:
-                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-          ),
-          lastMessage: "Check out this link!",
-          lastMessageDate:
-              DateTime.now()
-                  .subtract(const Duration(hours: 10))
-                  .toIso8601String(),
-        ),
-      ],
-    );
   }
 
   String formatTime(String? dateString) {

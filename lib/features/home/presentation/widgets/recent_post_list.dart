@@ -15,6 +15,9 @@ class RecentPostList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      recentPostController.fetchRecentPostData(isBuyer);
+    });
     return Obx(() {
       if (recentPostController.isLoading.value) {
         return ListView.separated(
@@ -96,10 +99,10 @@ class RecentPostList extends StatelessWidget {
               );
             },
             child: RecentPostBox(
-              name: post.productName ?? "Unknown",
-              image: post.image ?? "",
-              brand: post.brand ?? "Unknown",
-              location: post.location ?? "Unknown",
+              name: post.name ?? "",
+              image: post.images?.isNotEmpty == true ? post.images![0] : "",
+              brand: post.brandName ?? "",
+              location: post.address ?? "",
             ),
           );
         },

@@ -12,6 +12,7 @@ import '../../../../core/utils/validators/app_validator.dart';
 import '../../controller/password_controller.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
+  
   ChangePasswordScreen({super.key});
   final controller = Get.put(PasswordController());
   final changePasswordFormKey = GlobalKey<FormState>();

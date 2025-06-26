@@ -1,6 +1,11 @@
 import 'dart:developer';
 
+import 'package:al_sultan_ecommerce/core/models/response_data.dart';
 import 'package:get/get.dart';
+import '../../../core/services/Auth_service.dart';
+import '../../../core/services/network_caller.dart';
+import '../../../core/utils/constants/app_urls.dart';
+import '../../../core/utils/logging/logger.dart';
 import '../model/recent_post_model.dart';
 import '../model/single_recent_post_model.dart';
 
@@ -9,83 +14,50 @@ class RecentPostController extends GetxController {
   var singleRecentPostModel = Rxn<SingleRecentPostModel>();
   var isLoading = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchRecentPostData();
-  }
-
-  Future<void> fetchRecentPostData() async {
+  Future<void> fetchRecentPostData(bool isBuyer) async {
     isLoading.value = true;
     try {
-      // Simulated demo data
-      recentPostModel.value = RecentPostModel(
-        success: true,
-        statusCode: 200,
-        message: "Success",
-        data: [
-          Data(
-            id: "1",
-            productName: "iPhone 12 Pro",
-            location: "89 Tree Lane, Suite 5, Boston",
-            image:
-                "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-            brand: "Apple",
-          ),
-          Data(
-            id: "2",
-            productName: "iPhone 12 Pro",
-            location: "89 Tree Lane, Suite 5, Boston",
-            image:
-                "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-            brand: "Apple",
-          ),
-          Data(
-            id: "3",
-            productName: "iPhone 12 Pro",
-            location: "89 Tree Lane, Suite 5, Boston",
-            image:
-                "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-            brand: "Apple",
-          ),
-        ],
-      );
+      // Declare response outside the conditional blocks
+      ResponseData response;
+      if (isBuyer == true) {
+        response = await NetworkCaller().getRequest(
+          AppUrls.myPost,
+          token: "Bearer ${AuthService.token}",
+        );
+      } else {
+        response = await NetworkCaller().getRequest(
+          AppUrls.forSeller,
+          token: "Bearer ${AuthService.token}",
+        );
+      }
+
+      if (response.isSuccess) {
+        recentPostModel.value = RecentPostModel.fromJson(response.responseData);
+      }
     } catch (e) {
-      // Handle error if needed
-      log("Error: $e");
+      log("Fetch recent posts error: $e");
+      AppLoggerHelper.error(e.toString());
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> fetchSingleRecentPostData() async {
+  Future<void> fetchSingleRecentPostData(String postId) async {
     isLoading.value = true;
     try {
-      // Simulated demo data
-      singleRecentPostModel.value = SingleRecentPostModel(
-        success: true,
-        statusCode: 200,
-        message: "Tool fetched successfully",
-        data: Datum(
-          id: "682dd91cd7b33eb03190063b",
-          buyerName: "Md Rakib",
-          productName: "Iphone",
-          brand: "mobile",
-          category: "mobile",
-          address: "Dhaka",
-          description: "nothing",
-          isComment: false,
-          comment: 150,
-          image: [
-            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-            "https://images.unsplash.com/photo-1607936854279-55e8a4c64888?q=80&w=1364&auto=format&fit=crop",
-          ],
-        ),
+      final response = await NetworkCaller().getRequest(
+        "${AppUrls.detail}/$postId",
+        token: "Bearer ${AuthService.token}",
       );
+
+      if (response.isSuccess) {
+        singleRecentPostModel.value = SingleRecentPostModel.fromJson(
+          response.responseData,
+        );
+      }
     } catch (e) {
-      // Handle error if needed
-      log("Error: $e");
+      log("Fetch single post error: $e");
+      AppLoggerHelper.error(e.toString());
     } finally {
       isLoading.value = false;
     }

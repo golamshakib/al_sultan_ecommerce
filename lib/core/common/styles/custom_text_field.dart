@@ -1,7 +1,7 @@
 import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import '../../utils/constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -14,6 +14,7 @@ class CustomTextField extends StatelessWidget {
     this.validator,
     this.keyboardType = TextInputType.text,
     this.readOnly = false,
+    this.enabled = true,
     this.prefixIcon,
     this.fillColor,
     this.maxLine = 1,
@@ -29,6 +30,7 @@ class CustomTextField extends StatelessWidget {
     this.borderColor,
     this.onChange,
     this.minLine,
+    this.inputFormatters,
   });
 
   final TextEditingController controller;
@@ -43,6 +45,7 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
   final bool readOnly;
+  final bool enabled;
   final int? maxLine;
   final double radius;
   final TextStyle? hintStyle;
@@ -53,6 +56,7 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? togglePasswordVisibility;
   final bool? isPasswordVisible;
   final Function(String)? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +65,11 @@ class CustomTextField extends StatelessWidget {
       maxLines: maxLine,
       minLines: minLine,
       readOnly: readOnly,
+      enabled: enabled,
       keyboardType: keyboardType,
       obscureText: obscureText,
       controller: controller,
+      inputFormatters: inputFormatters,
       style:
           style ??
           GoogleFonts.poppins(

@@ -32,28 +32,42 @@ class RecentPostModel {
 
 class Data {
   String? id;
-  String? productName;
-  String? location;
-  String? image;
-  String? brand;
+  String? brandName;
+  String? name;
+  String? address;
+  String? category;
+  String? description;
+  List<String>? images;
 
-  Data({this.id, this.productName, this.location, this.image, this.brand});
+  Data({
+    this.id,
+    this.brandName,
+    this.name,
+    this.address,
+    this.category,
+    this.description,
+    this.images,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    productName = json['productName'];
-    location = json['location'];
-    image = json['image'];
-    brand = json['brand'];
+    brandName = json['brandName'];
+    name = json['name'];
+    address = json['address'];
+    category = json['category'];
+    description = json['description'];
+    images = json['images'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['productName'] = productName;
-    data['location'] = location;
-    data['image'] = image;
-    data['brand'] = brand;
+    data['brandName'] = brandName;
+    data['name'] = name;
+    data['address'] = address;
+    data['category'] = category;
+    data['description'] = description;
+    data['images'] = images;
     return data;
   }
 }

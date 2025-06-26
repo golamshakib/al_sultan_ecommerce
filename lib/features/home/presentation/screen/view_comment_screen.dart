@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
+import '../../../language/controller/language_controller.dart';
 import '../../controller/comment_controller.dart';
 
 class ViewCommentScreen extends StatelessWidget {
@@ -15,17 +16,22 @@ class ViewCommentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.fetchsSellerComment();
+    final isArabic =
+        Get.find<LanguageController>(tag: null).language.value == 'ar';
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.fetchsSellerComment(postId);
+    });
 
     return Scaffold(
       appBar: CustomAppBar(title: AppText.viewComment.tr),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.h),
-        child: Column(
-          children: [
-            SizedBox(height: 36.h),
-            GetBuilder<CommentController>(
-              builder: (controller) {
+        child: Directionality(
+          textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+          child: Column(
+            children: [
+              SizedBox(height: 36.h),
+              Obx(() {
                 if (controller.isLoading.value) {
                   return Shimmer.fromColors(
                     baseColor: Colors.grey[300]!,
@@ -68,7 +74,9 @@ class ViewCommentScreen extends StatelessWidget {
                 } else if (controller.commentModel.value == null ||
                     controller.commentModel.value!.data == null ||
                     controller.commentModel.value!.data!.isEmpty) {
-                  return Center(child: CustomText(text: "No comments found"));
+                  return Center(
+                    child: CustomText(text: AppText.noCommentsFound.tr),
+                  );
                 } else {
                   final data = controller.commentModel.value!.data![0];
                   return Container(
@@ -81,13 +89,13 @@ class ViewCommentScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomText(text: data.name ?? "Unknown User"),
+                        CustomText(text: data.sellerName ?? ""),
                         SizedBox(height: 4.h),
                         Row(
                           children: [
                             CustomText(text: "${AppText.distance.tr}: "),
                             CustomText(
-                              text: "${data.distance ?? 0}km",
+                              text: "${data.distanceKm ?? 0} km",
                               fontWeight: FontWeight.w400,
                               color: AppColors.light,
                             ),
@@ -98,11 +106,11 @@ class ViewCommentScreen extends StatelessWidget {
                           children: [
                             CustomText(text: "${AppText.brand.tr}: "),
                             CustomText(
-                              text: "${data.brand ?? 'Unknown'} ",
+                              text: "${data.brandName ?? ''} ",
                               fontWeight: FontWeight.w400,
                               color: AppColors.light,
                             ),
-                            if (data.sameBrand == true) ...[
+                            if (data.isSameBrand == true) ...[
                               CustomText(
                                 text: "(${AppText.sameBrand.tr})",
                                 fontWeight: FontWeight.w400,
@@ -127,7 +135,7 @@ class ViewCommentScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8.h),
                           ),
                           child: CustomText(
-                            text: data.comment ?? "",
+                            text: data.offerDetail ?? "",
                             fontWeight: FontWeight.w400,
                             fontSize: 16.sp,
                             color: AppColors.light,
@@ -137,9 +145,9 @@ class ViewCommentScreen extends StatelessWidget {
                     ),
                   );
                 }
-              },
-            ),
-          ],
+              }),
+            ],
+          ),
         ),
       ),
     );

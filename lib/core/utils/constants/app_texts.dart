@@ -159,6 +159,147 @@ class AppText {
   /// AppSnackBar
   static const String error = 'error';
   static const String success = 'success';
-
   static const String submitOffer = 'submitOffer';
+
+  /// New strings for SingUpController
+  static const String pleaseFillAllFields = 'pleaseFillAllFields';
+  static const String passwordsDoNotMatch = 'passwordsDoNotMatch';
+  static const String otpSentToMail = 'otpSentToMail';
+  static const String failedToCreateAccount = 'failedToCreateAccount';
+  static const String registrationError = 'registrationError';
+  static const String emailExist = "emailExist";
+
+  /// Validator strings
+  static const String emailRequired = 'emailRequired';
+  static const String invalidEmailAddress = 'invalidEmailAddress';
+  static const String passwordRequired = 'passwordRequired';
+  static const String passwordMinLength = 'passwordMinLength';
+  static const String passwordUppercase = 'passwordUppercase';
+  static const String passwordNumber = 'passwordNumber';
+  static const String passwordSpecialChar = 'passwordSpecialChar';
+  static const String phoneNumberRequired = 'phoneNumberRequired';
+  static const String invalidPhoneNumber = 'invalidPhoneNumber';
+  static const String nameRequired = 'nameRequired';
+  static const String nameMinLength = 'nameMinLength';
+  static const String usernameRequired = 'usernameRequired';
+  static const String invalidUsername = 'invalidUsername';
+  static const String confirmPasswordRequired = 'confirmPasswordRequired';
+  static const String fieldRequired = 'fieldRequired';
+  static const String addressRequired = 'addressRequired';
+  static const String addressMinLength = 'addressMinLength';
+  static const String zipCodeRequired = 'zipCodeRequired';
+  static const String invalidZipCode = 'invalidZipCode';
+
+  /// OtpController strings
+  static const String otpResentSuccess = 'otpResentSuccess';
+  static const String failedToResendOtp = 'failedToResendOtp';
+  static const String requestTimedOut = 'requestTimedOut';
+  static const String errorResendingOtp = 'errorResendingOtp';
+  static const String pleaseEnterOtp = 'pleaseEnterOtp';
+  static const String otpInvalid = 'otpInvalid';
+  static const String otpIncorrect = 'otpIncorrect';
+  static const String otpExpired = 'otpExpired';
+  static const String otpVerificationSuccess = 'otpVerificationSuccess';
+  static const String failedToRetrieveAccessToken =
+      'failedToRetrieveAccessToken';
+  static const String emailVerificationSuccess = 'emailVerificationSuccess';
+  static const String errorVerifyingOtp = 'errorVerifyingOtp';
+
+  /// LocationController strings
+  static const String selectServices = 'selectServices';
+  static const String locationServicesDisabled = 'locationServicesDisabled';
+  static const String locationPermissionDenied = 'locationPermissionDenied';
+  static const String locationPermissionPermanentlyDenied =
+      'locationPermissionPermanentlyDenied';
+  static const String errorGettingLocation = 'errorGettingLocation';
+  static const String errorFetchingAddress = 'errorFetchingAddress';
+  static const String pleaseSelectLocation = 'pleaseSelectLocation';
+  static const String invalidStoreCategory = 'invalidStoreCategory';
+  static const String storeCreatedSuccess = 'storeCreatedSuccess';
+  static const String failedToCreateStore = 'failedToCreateStore';
+  static const String errorStoringLocation = 'errorStoringLocation';
+
+  /// ForgetPasswordController strings
+  static const String pleaseEnterEmail = 'pleaseEnterEmail';
+  static const String emailNotExist = 'emailNotExist';
+  static const String errorProcessingRequest = 'errorProcessingRequest';
+
+  /// ResetPasswordController strings
+  static const String passwordChangedSuccess = 'passwordChangedSuccess';
+  static const String failedToResetPassword = 'failedToResetPassword';
+  static const String errorResettingPassword = 'errorResettingPassword';
+
+  /// LoginController strings
+  static const String pleaseEnterEmailAndPassword =
+      'pleaseEnterEmailAndPassword';
+  static const String passwordNotMatch = 'passwordNotMatch';
+  static const String userNotExist = 'userNotExist';
+  static const String userBlocked = 'userBlocked';
+  static const String confirmEmailVerification = 'confirmEmailVerification';
+  static const String updateStoreLocation = 'updateStoreLocation';
+  static const String invalidUserType = 'invalidUserType';
+  static const String errorDuringLogin = 'errorDuringLogin';
+
+  /// PasswordController strings
+  static const String oldAndNewPasswordSame = 'oldAndNewPasswordSame';
+  static const String passwordUpdatedSuccess = 'passwordUpdatedSuccess';
+  static const String failedToUpdatePassword = 'failedToUpdatePassword';
+  static const String errorChangingPassword = 'errorChangingPassword';
+
+  /// create post
+  static const String createPost = 'createPost';
+  static const String postInformation = 'postInformation';
+  static const String enterProductName = 'enterProductName';
+  static const String brandName = 'brandName';
+  static const String enterBrandName = 'enterBrandName';
+  static const String enterProductDescription = 'enterProductDescription';
+  static const String uploadImage = 'uploadImage';
+  static const String photo = 'photo';
+  static const String post = 'post';
+
+  /// CreatePostController strings
+  static const String invalidFileType = 'invalidFileType';
+  static const String postCreatedSuccess = 'postCreatedSuccess';
+  static const String failedToCreatePost = 'failedToCreatePost';
+  static const String errorCreatingPost = 'errorCreatingPost';
+
+  /// review
+  static const String sellerReviewTitle = 'sellerReviewTitle';
+  static const String sellerLabel = 'sellerLabel';
+  static const String sellerExperienceQuestion = 'sellerExperienceQuestion';
+  static const String overallRating = 'overallRating';
+  static const String addDetailedReview = 'addDetailedReview';
+  static const String enterReviewHint = 'enterReviewHint';
+  static const String cancelButton = 'cancelButton';
+  static const String submitButton = 'submitButton';
+  static const String pleaseGiveReview = 'pleaseGiveReview';
+  static const String reviewSubmittedSuccess = 'reviewSubmittedSuccess';
+  static const String alreadyRatedUser = 'alreadyRatedUser';
+  static const String errorOccurred = 'errorOccurred';
+  static const String failedReview = "failedReview";
+
+  /// Seller Information
+  static const String noSellerList = 'noSellerList';
+
+  /// Comment Screen
+  static const String noCommentsFound = 'noCommentsFound';
+  static const String unknownUser = 'unknownUser';
+
+  /// Post
+  static const String offerSentSuccessfully = 'offerSentSuccessfully';
+  static const String failedToSendOffer = 'failedToSendOffer';
+
+  /// Profile
+  static const String noProfileAvailbe = "noProfileAvailbe";
+  static const String nameError = 'nameError';
+  static const String updateProfile = 'updateProfile';
+  static const String failedProfile = 'failedProfile';
+  static const String updateImage = 'updateImage';
+  static const String failedImage = 'failedImage';
+  static const String markaSRead = 'markaSRead';
+  static const String failedMark = 'failedMark';
+
+  /// Message
+  static const String typeMessage = 'typeMessage';
+  static const String image = "image";
 }

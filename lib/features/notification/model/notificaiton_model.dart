@@ -2,7 +2,7 @@ class NotificationModel {
   bool? success;
   int? statusCode;
   String? message;
-  NotificationDataWrapper? data;
+  List<Data>? data;
 
   NotificationModel({this.success, this.statusCode, this.message, this.data});
 
@@ -10,42 +10,19 @@ class NotificationModel {
     success = json['success'];
     statusCode = json['statusCode'];
     message = json['message'];
-    data = json['data'] != null ? NotificationDataWrapper.fromJson(json['data']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['success'] = success;
-    data['statusCode'] = statusCode;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
-  }
-}
-
-class NotificationDataWrapper {
-  Meta? meta;
-  List<NotificationData>? data;
-
-  NotificationDataWrapper({this.meta, this.data});
-
-  NotificationDataWrapper.fromJson(Map<String, dynamic> json) {
-    meta = json['meta'] != null ? Meta.fromJson(json['meta']) : null;
     if (json['data'] != null) {
-      data = <NotificationData>[];
+      data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(NotificationData.fromJson(v));
+        data!.add( Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    if (meta != null) {
-      data['meta'] = meta!.toJson();
-    }
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['success'] = success;
+    data['statusCode'] = statusCode;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -53,70 +30,48 @@ class NotificationDataWrapper {
   }
 }
 
-class NotificationData {
+class Data {
   String? id;
   String? title;
   String? body;
   String? senderId;
   String? createdAt;
-  bool? read;
+  String? goTo;
+  String? type;
+  bool? isRead;
 
-
-  NotificationData({
+  Data({
     this.id,
     this.title,
     this.body,
     this.senderId,
     this.createdAt,
-    this.read,
-
+    this.goTo,
+    this.type,
+    this.isRead,
   });
 
-  NotificationData.fromJson(Map<String, dynamic> json) {
+  Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     body = json['body'];
     senderId = json['senderId'];
     createdAt = json['createdAt'];
-    read = json['read'];
-
+    goTo = json['goTo'];
+    type = json['type'];
+    isRead = json['isRead'];
   }
 
   Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
     data['body'] = body;
     data['senderId'] = senderId;
     data['createdAt'] = createdAt;
-    data['read'] = read;
-
+    data['goTo'] = goTo;
+    data['type'] = type;
+    data['isRead'] = isRead;
     return data;
   }
 }
-
-class Meta {
-  int? page;
-  int? limit;
-  int? total;
-  int? totalPage;
-
-  Meta({this.page, this.limit, this.total, this.totalPage});
-
-  Meta.fromJson(Map<String, dynamic> json) {
-    page = json['page'];
-    limit = json['limit'];
-    total = json['total'];
-    totalPage = json['totalPage'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['page'] = page;
-    data['limit'] = limit;
-    data['total'] = total;
-    data['totalPage'] = totalPage;
-    return data;
-  }
-}
-

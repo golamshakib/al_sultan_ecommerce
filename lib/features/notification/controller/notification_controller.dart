@@ -1,21 +1,21 @@
-import 'package:al_sultan_ecommerce/core/utils/constants/app_texts.dart';
-import 'package:flutter/material.dart';
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import '../../../core/common/styles/app_snackbar.dart';
-import '../model/notificaiton_model.dart'; // Note: There's a typo in the import (notificaiton -> notification)
+import '../../../core/services/Auth_service.dart';
+import '../../../core/services/network_caller.dart';
+import '../../../core/utils/constants/app_texts.dart';
+import '../../../core/utils/constants/app_urls.dart';
+import '../../../core/utils/logging/logger.dart';
+import '../model/notificaiton_model.dart';
 
 class NotificationController extends GetxController {
   var hasNewNotification = false.obs;
   var isLoading = false.obs;
   var notificationModel = Rxn<NotificationModel>();
-  var notifications = <NotificationData>[].obs;
-  var updatingNotifications = <String>{}.obs;
+  var notifications = <Data>[].obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchNotificationData();
-  }
+  var updatingNotifications = <String>{}.obs;
 
   void onNewNotificationReceived() {
     hasNewNotification.value = true;
@@ -26,83 +26,48 @@ class NotificationController extends GetxController {
     hasNewNotification.value = false;
   }
 
-  Future<void> singleNotificationMark(
-    String notificationId,
-    BuildContext context,
-  ) async {
+  Future<void> singleNotificationMark(String notificationId) async {
     // Update local state immediately (optimistic update)
-    final index = notifications.indexWhere((n) => n.id == notificationId);
-    if (index != -1) {
-      notifications[index].read = true;
-      notifications.refresh();
-      AppSnackBar.showSuccess(AppText.notificationRead.tr);
+
+    try {
+      final response = await NetworkCaller().getRequest(
+        "${AppUrls.notifications}/$notificationId",
+        token: "Bearer ${AuthService.token}",
+      );
+
+      if (response.isSuccess) {
+        // Revert if API fails
+        AppSnackBar.showSuccess(AppText.markaSRead.tr);
+        fetchNotificationData();
+      } else {
+        AppSnackBar.showError(AppText.failedMark.tr);
+      }
+    } catch (e, stackTrace) {
+      log("Exception: $e\nStack trace: $stackTrace");
+      AppLoggerHelper.error(e.toString());
+    } finally {
+      isLoading.value = false;
     }
   }
 
   Future<void> fetchNotificationData() async {
+    isLoading.value = true;
+
     try {
-      isLoading.value = true;
-
       // Simulate network delay
-      await Future.delayed(const Duration(seconds: 1));
-
-      // Create demo data
-      final demoNotifications = NotificationModel(
-        success: true,
-        statusCode: 200,
-        message: "Notifications fetched successfully",
-        data: NotificationDataWrapper(
-          meta: Meta(page: 1, limit: 10, total: 3, totalPage: 1),
-          data: [
-            NotificationData(
-              id: "notif_001",
-              title: "Welcome to our app!",
-              body:
-                  "Thank you for joining our community. Explore new features now!",
-              senderId: "system_001",
-              createdAt:
-                  DateTime.now()
-                      .subtract(const Duration(days: 1))
-                      .toIso8601String(),
-              read: false,
-            ),
-            NotificationData(
-              id: "notif_002",
-              title: "New Feature Released",
-              body: "Check out our new sharing feature in the latest update.",
-              senderId: "system_001",
-              createdAt:
-                  DateTime.now()
-                      .subtract(const Duration(hours: 12))
-                      .toIso8601String(),
-              read: false,
-            ),
-            NotificationData(
-              id: "notif_003",
-              title: "Profile Update Reminder",
-              body:
-                  "Complete your profile to get personalized recommendations.",
-              senderId: "system_001",
-              createdAt:
-                  DateTime.now()
-                      .subtract(const Duration(hours: 100))
-                      .toIso8601String(),
-              read: true,
-            ),
-          ],
-        ),
+      final response = await NetworkCaller().getRequest(
+        AppUrls.notifications,
+        token: "Bearer ${AuthService.token}",
       );
 
-      // Update controller state
-      notificationModel.value = demoNotifications;
-      notifications.assignAll(demoNotifications.data?.data ?? []);
-
-      // Update hasNewNotification based on unread notifications
-      hasNewNotification.value = notifications.any(
-        (notification) => notification.read == false,
-      );
+      if (response.isSuccess) {
+        notificationModel.value = NotificationModel.fromJson(
+          response.responseData,
+        );
+      }
     } catch (e) {
-      AppSnackBar.showError("Failed to fetch notifications: $e");
+      log("Fetch single post error: $e");
+      AppLoggerHelper.error(e.toString());
     } finally {
       isLoading.value = false;
     }
