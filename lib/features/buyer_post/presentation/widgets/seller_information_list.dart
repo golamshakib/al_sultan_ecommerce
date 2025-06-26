@@ -3,6 +3,7 @@ import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
+import '../../../../core/utils/constants/app_texts.dart';
 import '../../controller/seller_details_controller.dart';
 import '../screen/seller_review_screen.dart';
 import 'seller_information_box.dart';
@@ -88,7 +89,7 @@ class SellerInformationList extends StatelessWidget {
           recentPostController.sellerDetailsModel.value!.data == null ||
           recentPostController.sellerDetailsModel.value!.data!.isEmpty) {
         return Center(
-          child: CustomText(text: "No Seller List available", fontSize: 18.sp),
+          child: CustomText(text: AppText.noSellerList.tr, fontSize: 18.sp),
         );
       }
       return ListView.separated(

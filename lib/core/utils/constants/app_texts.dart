@@ -276,4 +276,16 @@ class AppText {
   static const String reviewSubmittedSuccess = 'reviewSubmittedSuccess';
   static const String alreadyRatedUser = 'alreadyRatedUser';
   static const String errorOccurred = 'errorOccurred';
+  static const String failedReview = "failedReview";
+
+  /// Seller Information
+  static const String noSellerList = 'noSellerList';
+
+  /// Comment Screen
+  static const String noCommentsFound = 'noCommentsFound';
+  static const String unknownUser = 'unknownUser';
+
+  /// Post
+  static const String offerSentSuccessfully = 'offerSentSuccessfully';
+  static const String failedToSendOffer = 'failedToSendOffer';
 }

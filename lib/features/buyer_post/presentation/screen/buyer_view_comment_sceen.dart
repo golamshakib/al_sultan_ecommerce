@@ -71,7 +71,12 @@ class BuyerViewCommentSceen extends StatelessWidget {
                 } else if (controller.commentModel.value == null ||
                     controller.commentModel.value!.data == null ||
                     controller.commentModel.value!.data!.isEmpty) {
-                  return Center(child: CustomText(text: "No comments found"));
+                  return Center(
+                    child: CustomText(
+                      text: AppText.noCommentsFound.tr,
+                      fontSize: 18.sp,
+                    ),
+                  );
                 } else {
                   return ListView.builder(
                     shrinkWrap: true,
@@ -95,7 +100,9 @@ class BuyerViewCommentSceen extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   CustomText(
-                                    text: data.sellerName ?? "Unknown User",
+                                    text:
+                                        data.sellerName ??
+                                        AppText.unknownUser.tr,
                                   ),
                                   Row(
                                     children: List.generate(5, (index) {

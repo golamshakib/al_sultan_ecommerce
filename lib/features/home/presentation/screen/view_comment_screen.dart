@@ -65,7 +65,9 @@ class ViewCommentScreen extends StatelessWidget {
               } else if (controller.commentModel.value == null ||
                   controller.commentModel.value!.data == null ||
                   controller.commentModel.value!.data!.isEmpty) {
-                return Center(child: CustomText(text: "No comments found"));
+                return Center(
+                  child: CustomText(text: AppText.noCommentsFound.tr),
+                );
               } else {
                 final data = controller.commentModel.value!.data![0];
                 return Container(
@@ -78,7 +80,7 @@ class ViewCommentScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomText(text: data.sellerName ?? "Unknown User"),
+                      CustomText(text: data.sellerName ?? ""),
                       SizedBox(height: 4.h),
                       Row(
                         children: [
@@ -95,7 +97,7 @@ class ViewCommentScreen extends StatelessWidget {
                         children: [
                           CustomText(text: "${AppText.brand.tr}: "),
                           CustomText(
-                            text: "${data.brandName ?? 'Unknown'} ",
+                            text: "${data.brandName ?? ''} ",
                             fontWeight: FontWeight.w400,
                             color: AppColors.light,
                           ),

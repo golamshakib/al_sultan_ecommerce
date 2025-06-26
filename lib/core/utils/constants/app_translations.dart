@@ -280,6 +280,13 @@ class AppTranslations extends Translations {
       AppText.reviewSubmittedSuccess: 'Review has been submitted successfully',
       AppText.alreadyRatedUser: 'You have already rated this user',
       AppText.errorOccurred: 'An error occurred',
+      AppText.failedReview: "Failed to Review submit",
+
+      AppText.noSellerList: 'No Seller List available',
+      AppText.noCommentsFound: 'No comments found',
+      AppText.unknownUser: 'Unknown User',
+      AppText.offerSentSuccessfully: 'Offer Has been Sent Successfully',
+      AppText.failedToSendOffer: 'Failed to send Offer',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -556,6 +563,13 @@ class AppTranslations extends Translations {
       AppText.reviewSubmittedSuccess: 'تم إرسال المراجعة بنجاح',
       AppText.alreadyRatedUser: 'لقد قمت بالفعل بتقييم هذا المستخدم',
       AppText.errorOccurred: 'حدث خطأ',
+      AppText.failedReview: "فشل في مراجعة الإرسال",
+
+      AppText.noSellerList: 'لا توجد قائمة بائعين متاحة',
+      AppText.noCommentsFound: 'لا توجد تعليقات',
+      AppText.unknownUser: 'مستخدم غير معروف',
+      AppText.offerSentSuccessfully: 'تم إرسال العرض بنجاح',
+      AppText.failedToSendOffer: 'فشل في إرسال العرض',
     },
   };
 }

@@ -98,7 +98,12 @@ class SingleRecentPostScreen extends StatelessWidget {
         // Handle null or empty data
         if (controller.singleRecentPostModel.value == null ||
             controller.singleRecentPostModel.value!.data == null) {
-          return Center(child: CustomText(text: "No data available"));
+          return Center(
+            child: CustomText(
+              text: AppText.noCommentsFound.tr,
+              fontSize: 18.sp,
+            ),
+          );
         }
 
         // Get the post data

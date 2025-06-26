@@ -25,7 +25,7 @@ class SellerReviewScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 10.h),
-                Center(child: SellerProfileDetails()),
+                Center(child: SellerProfileDetails(userId: userId)),
                 SizedBox(height: 24.h),
                 SellerReview(userId: userId),
               ],

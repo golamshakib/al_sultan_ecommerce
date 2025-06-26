@@ -40,9 +40,9 @@ class CommentController extends GetxController {
         final bottomNavController = Get.find<SellerNavBarController>();
         bottomNavController.changeIndex(0);
         Get.toNamed(AppRoute.sellerNavBar);
-        AppSnackBar.showSuccess("Offer Has been Send Succesfully");
+        AppSnackBar.showSuccess(AppText.offerSentSuccessfully.tr);
       } else {
-        AppSnackBar.showError("Failed to send Offer");
+        AppSnackBar.showError(AppText.failedToSendOffer.tr);
       }
     } catch (e, stack) {
       AppLoggerHelper.error('Error: $e stack: $stack');

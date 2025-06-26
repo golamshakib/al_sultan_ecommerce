@@ -24,5 +24,9 @@ class AppUrls {
   static const String forSeller = '$_baseUrl/posts/for-seller';
   static const String detail = '$_baseUrl/posts/detail';
 
+  /// review
   static const String reviews = '$_baseUrl/reviews';
+
+  /// user
+  static const String seller = "$_baseUrl/users/seller";
 }
