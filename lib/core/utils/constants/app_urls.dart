@@ -33,4 +33,7 @@ class AppUrls {
   static const String updateProfile = "$_baseUrl/users/update-profile";
   static const String uploadsProfilePhoto =
       "$_baseUrl/users/me/uploads-profile-photo";
+
+  /// notification
+  static const String notifications = "$_baseUrl/notifications";
 }

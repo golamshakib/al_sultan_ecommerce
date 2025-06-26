@@ -37,6 +37,9 @@ class NotificationList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      notificationController.fetchNotificationData();
+    });
     return Obx(() {
       if (notificationController.isLoading.value) {
         return ListView.separated(
@@ -49,7 +52,6 @@ class NotificationList extends StatelessWidget {
               baseColor: Colors.grey[300]!,
               highlightColor: Colors.grey[100]!,
               child: Container(
-                // margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 padding: EdgeInsets.all(16.w),
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -92,7 +94,20 @@ class NotificationList extends StatelessWidget {
           ),
         );
       }
-      final notifications = notificationController.notifications;
+
+      final notifications =
+          notificationController.notificationModel.value?.data;
+      // Check if notifications is null or empty
+      if (notifications == null || notifications.isEmpty) {
+        return Center(
+          child: CustomText(
+            text: AppText.noNotifications.tr,
+            fontSize: 20.sp,
+            fontWeight: FontWeight.w700,
+          ),
+        );
+      }
+
       return Column(
         children: [
           Expanded(
@@ -100,18 +115,17 @@ class NotificationList extends StatelessWidget {
               separatorBuilder: (context, index) => SizedBox(height: 0.h),
               shrinkWrap: true,
               physics: const BouncingScrollPhysics(),
-              itemCount: notifications.length,
+              itemCount: notifications.length, // Safe to access length now
               itemBuilder: (context, index) {
-                final notification = notifications[index];
+                final notification = notifications[index]; // Safe to index now
                 return NotificationBox(
                   title: notification.title ?? '',
                   subtitle: notification.body ?? '',
                   time: formatTimeAgo(notification.createdAt ?? ''),
-                  isRead: notification.read ?? false,
+                  isRead: notification.isRead ?? false,
                   onTap: () {
                     notificationController.singleNotificationMark(
                       notification.id!,
-                      context,
                     );
                   },
                 );

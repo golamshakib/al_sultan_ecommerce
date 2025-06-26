@@ -296,4 +296,6 @@ class AppText {
   static const String failedProfile = 'failedProfile';
   static const String updateImage = 'updateImage';
   static const String failedImage = 'failedImage';
+  static const String markaSRead = 'markaSRead';
+  static const String failedMark = 'failedMark';
 }
