@@ -141,7 +141,7 @@ class OtpController extends GetxController {
         if (accesstoken != null) {
           log('Access token retrieved: $accesstoken');
           AppSnackBar.showSuccess(AppText.otpVerificationSuccess.tr);
-          Get.to(
+          Get.offAll(
             () => LocationScreen(accesstoken: accesstoken),
             arguments: arguments,
           );
@@ -154,7 +154,7 @@ class OtpController extends GetxController {
         if (accesstoken != null) {
           log('Access token retrieved: $accesstoken');
           AppSnackBar.showSuccess(AppText.otpVerificationSuccess.tr);
-          Get.to(
+          Get.offAll(
             () => ResetPasswordScreen(accessToken: accesstoken),
             arguments: arguments,
           );

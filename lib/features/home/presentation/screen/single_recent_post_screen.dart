@@ -134,12 +134,12 @@ class SingleRecentPostScreen extends StatelessWidget {
                             margin: EdgeInsets.symmetric(horizontal: 12.w),
                             child: Image.network(
                               postData.images![index],
-                              fit: BoxFit.cover,
+                              fit: BoxFit.fill,
                               width: double.infinity,
                               errorBuilder: (context, error, stackTrace) {
                                 return Image.asset(
                                   ImagePath.placeholder,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.fill,
                                   width: double.infinity,
                                 );
                               },
@@ -229,11 +229,14 @@ class SingleRecentPostScreen extends StatelessWidget {
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w700,
                     ),
-                    CustomText(
-                      text: postData.address ?? 'N/A',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.light,
+                    Expanded(
+                      child: CustomText(
+                        text: postData.address ?? 'N/A',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.light,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),
