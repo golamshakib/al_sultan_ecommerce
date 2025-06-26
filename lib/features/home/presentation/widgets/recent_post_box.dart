@@ -44,6 +44,18 @@ class RecentPostBox extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
+            SizedBox(
+              width: 75.w,
+              height: 84.h,
+              child: Image.network(
+                image,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(ImagePath.placeholder, fit: BoxFit.cover);
+                },
+              ),
+            ),
+            SizedBox(width: 15.w),
             Expanded(
               child: Column(
                 crossAxisAlignment:
@@ -121,18 +133,6 @@ class RecentPostBox extends StatelessWidget {
                     ],
                   ),
                 ],
-              ),
-            ),
-            SizedBox(width: 15.w),
-            SizedBox(
-              width: 75.w,
-              height: 84.h,
-              child: Image.network(
-                image,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Image.asset(ImagePath.placeholder, fit: BoxFit.cover);
-                },
               ),
             ),
           ],

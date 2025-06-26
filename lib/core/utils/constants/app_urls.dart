@@ -29,4 +29,8 @@ class AppUrls {
 
   /// user
   static const String seller = "$_baseUrl/users/seller";
+  static const String profile = "$_baseUrl/users/me";
+  static const String updateProfile = "$_baseUrl/users/update-profile";
+  static const String uploadsProfilePhoto =
+      "$_baseUrl/users/me/uploads-profile-photo";
 }

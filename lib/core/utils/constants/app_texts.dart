@@ -288,4 +288,12 @@ class AppText {
   /// Post
   static const String offerSentSuccessfully = 'offerSentSuccessfully';
   static const String failedToSendOffer = 'failedToSendOffer';
+
+  /// Profile
+  static const String noProfileAvailbe = "noProfileAvailbe";
+  static const String nameError = 'nameError';
+  static const String updateProfile = 'updateProfile';
+  static const String failedProfile = 'failedProfile';
+  static const String updateImage = 'updateImage';
+  static const String failedImage = 'failedImage';
 }

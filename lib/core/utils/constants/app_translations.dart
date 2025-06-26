@@ -287,6 +287,14 @@ class AppTranslations extends Translations {
       AppText.unknownUser: 'Unknown User',
       AppText.offerSentSuccessfully: 'Offer Has been Sent Successfully',
       AppText.failedToSendOffer: 'Failed to send Offer',
+
+      AppText.noProfileAvailbe: "No Profile Data Available",
+      AppText.nameError: "Name cannot be empty.",
+
+      AppText.updateProfile: "Name has beed update Successfully",
+      AppText.failedProfile: "Failed to update name",
+      AppText.updateImage: "Profile Image has beed update Successfully",
+      AppText.failedImage: "Failed to update profile Image",
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -570,6 +578,13 @@ class AppTranslations extends Translations {
       AppText.unknownUser: 'مستخدم غير معروف',
       AppText.offerSentSuccessfully: 'تم إرسال العرض بنجاح',
       AppText.failedToSendOffer: 'فشل في إرسال العرض',
+
+      AppText.noProfileAvailbe: "لا توجد بيانات ملف تعريف متاحة",
+      AppText.nameError: "لا يمكن أن يكون الإسم فارغًا.",
+      AppText.updateProfile: "تم تحديث الاسم بنجاح",
+      AppText.failedProfile: "فشل تحديث الاسم",
+      AppText.updateImage: "تم تحديث صورة الملف الشخصي بنجاح",
+      AppText.failedImage: "فشل تحديث صورة الملف الشخصي",
     },
   };
 }
