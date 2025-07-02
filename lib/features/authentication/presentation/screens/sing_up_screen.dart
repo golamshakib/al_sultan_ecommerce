@@ -6,6 +6,7 @@ import 'package:al_sultan_ecommerce/features/authentication/controllers/sing_up_
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
+import '../../../../core/common/styles/app_snackbar.dart';
 import '../../../../core/common/styles/custom_button.dart';
 import '../../../../core/common/styles/custom_text.dart';
 import '../../../../core/common/styles/custom_text_field.dart';
@@ -14,6 +15,7 @@ import '../../../../core/utils/constants/app_texts.dart';
 import '../../../../core/utils/constants/enums.dart';
 import '../../../../routes/app_routes.dart';
 import '../widgets/bottom_width.dart';
+import '../widgets/terms.dart';
 
 class SignUpScreen extends StatelessWidget {
   SignUpScreen({super.key});
@@ -59,8 +61,8 @@ class SignUpScreen extends StatelessWidget {
                   keyboardType: TextInputType.name, // Text-friendly keyboard
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
-                      RegExp(r'[a-zA-Z]'),
-                    ), // Only letters (no numbers, symbols, or spaces)
+                      RegExp(r'[a-zA-Z\s]'), // Allow letters and spaces
+                    ),
                   ],
                 ),
                 SizedBox(height: 16.h),
@@ -136,6 +138,8 @@ class SignUpScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                SizedBox(height: 16.h),
+                Terms(),
                 SizedBox(height: 81.h),
                 Obx(
                   () =>
@@ -145,10 +149,14 @@ class SignUpScreen extends StatelessWidget {
                             onPressed: () {
                               if (controller.signUpFormKey.currentState!
                                   .validate()) {
-                                controller.completeRegistration(
-                                  arguments.toString().split('.').last,
-                                  arguments,
-                                );
+                                if (controller.isAgreed.value) {
+                                  controller.completeRegistration(
+                                    arguments.toString().split('.').last,
+                                    arguments,
+                                  );
+                                } else {
+                                  AppSnackBar.showError(AppText.accpetTerms.tr);
+                                }
                               }
                             },
                             title: AppText.signUp.tr,

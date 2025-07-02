@@ -14,7 +14,7 @@ class SingUpController extends GetxController {
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
+  var isAgreed = false.obs;
   var isPasswordVisible = true.obs;
   var isConfirmPasswordVisible = true.obs;
 

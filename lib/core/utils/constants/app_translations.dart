@@ -18,7 +18,7 @@ class AppTranslations extends Translations {
       AppText.seller: 'Be a Seller',
       AppText.onborading2Title: "Unlock a Better Experience",
       AppText.onborading2Subtitle:
-          "Access Personalized Recommendations & Live Updates",
+          "Access Personalized Recommendations & Live Updates",
       AppText.buyerLoginTitle: "Log In to Your Buyer Account",
       AppText.sellerLoginTitle: "Log In to Your Seller Account",
       AppText.noAccount: "Don’t have an account?",
@@ -32,23 +32,17 @@ class AppTranslations extends Translations {
       AppText.enterPassword: "Enter your password",
       AppText.remember: "Remember me",
       AppText.forget: "Forget Password",
-
-      /// sing up
       AppText.confirm: "Confirm",
       AppText.buyerSingUpTitle: "Create Your Buyer Account",
       AppText.sellerSingUpTitle: "Create Your Seller Account",
       AppText.haveAccount: "Already have an account?",
       AppText.name: "Name",
-
-      /// otp
       AppText.otpVerification: "OTP Verification",
       AppText.otpTitle:
           "We’ve sent a 6-digit verification code to your email. Enter it below to confirm your account",
       AppText.enterOtp: "Enter the OTP",
       AppText.send: "Send again",
       AppText.rememberPassword: "Remember Password?",
-
-      /// location
       AppText.addLocation: 'Store Details',
       AppText.locationSubTitle:
           'Please provide the Details of your shop or Business',
@@ -58,19 +52,13 @@ class AppTranslations extends Translations {
       AppText.productCategory: 'Product Category',
       AppText.enterbusinessName: 'Enter your Business name',
       AppText.selectproductCategory: 'Select Your Product Category',
-
-      /// reset Password
       AppText.resetPassword: 'Reset your password',
       AppText.resetPasswordTitle:
           'Enter your new password below. Make sure it’s strong and secure',
       AppText.resetPasswordButton: 'Reset Password',
-
-      /// verificaiton
       AppText.receiveCode: 'Didn’t receive a code? ',
       AppText.requestAgain: 'Request again',
       AppText.resendCode: 'Resend code in',
-
-      /// Product Category
       AppText.electronics: 'Electronics',
       AppText.food: 'Food & Groceries',
       AppText.clothing: 'Clothing & Shoes',
@@ -81,57 +69,37 @@ class AppTranslations extends Translations {
       AppText.construction: 'Construction & Hardware',
       AppText.pharmacy: 'Pharmacy & Medical Supplies',
       AppText.logistics: 'Logistics & Service',
-
-      /// Nav Bar
       AppText.homeNav: 'Home',
       AppText.posts: 'My Posts',
       AppText.chat: 'Chat',
       AppText.profile: 'Profile',
-
-      /// profile
       AppText.language: 'Language',
       AppText.passwordManager: 'Password Manager',
-      AppText.help: 'Help Center',
+      AppText.help: 'Terms and Condition',
       AppText.policy: 'Privacy Policy',
       AppText.delete: 'Delete Account',
       AppText.logOut: 'Log Out',
       AppText.subcription: 'Subscription',
-
-      ///logout
       AppText.yes: 'Yes, Logout',
       AppText.cancel: 'Cancel',
       AppText.areYou: 'Are you sure you want to log out?',
-
-      /// Delete
       AppText.yesDelete: 'Yes, Delete',
       AppText.areDelete: 'Are you sure you want to Delete Account?',
       AppText.saveChanges: 'Save Change',
       AppText.languageSuccessful: 'Language has been Change Successfully',
       AppText.new1: 'New',
       AppText.current: 'Current',
-
-      /// chat
       AppText.messages: "Inbox",
-
-      /// help
-      AppText.helpCenter:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
-
-      /// Subscription
       AppText.subscribe: "Subscribe",
       AppText.month: "One Month",
       AppText.year: "One Year",
       AppText.monthly: "Billed monthly",
       AppText.yearly: "Billed Yearly",
       AppText.access: "Full access to rituals, meditations and journeys",
-
-      /// Seller Home Screen
       AppText.recentPost: 'Recent Post',
       AppText.productName: 'Product Name',
       AppText.brand: 'Brand',
       AppText.address: 'Address',
-
-      /// post
       AppText.postDetail: 'Post Details',
       AppText.buyerName: 'Buyer Name',
       AppText.category: 'Category',
@@ -142,36 +110,25 @@ class AppTranslations extends Translations {
       AppText.distance: 'Distance',
       AppText.enterComment: 'Please Enter the Offer',
       AppText.sameBrand: 'Same Brand',
-
-      /// Buyer Home Screen
       AppText.categories: 'Categories',
       AppText.userGuideline: 'User Guideline',
       AppText.homeScreenTitle:
           'In this marketplace app, buyers initiate the process by submitting a request, selecting their desired item category from a dropdown list that includes options like electronics, food, pharmaceuticals, and more. The request is then published and made visible to relevant sellers, who are notified and can browse active requests. Interested sellers submit offers with detailed information, pricing, and availability. The app facilitates geographic connections using tools like Google Maps, allowing buyers to consider offers based on price, quality, seller ratings, and location. Once a buyer selects an offer, secure payment is processed through the app, with an option for onsite payment if the seller is subscribed. Sellers handle delivery, and the app provides real-time shipping updates. After completion, both parties can leave ratings and feedback, fostering trust and improving the platform’s reliability.',
-
-      /// Buyer Post
       AppText.closePost: 'Close Post',
       AppText.comments: 'Offers',
       AppText.sendMessage: 'Send Message',
-
-      /// Seller Detail
       AppText.sellerDetails: "Seller Details",
       AppText.sellerTitle: "Seller",
       AppText.shopName: "Shop Name",
-
-      /// Notification
       AppText.notifications: 'Notification',
       AppText.yesterday: 'Yesterday',
       AppText.noNotifications: 'No notifications available',
       AppText.hour: 'hour',
       AppText.newNotifications: 'New Notifications',
       AppText.notificationRead: 'Notification marked as read',
-
-      /// AppSnackBar
       AppText.error: 'Error',
       AppText.success: 'Success',
       AppText.submitOffer: 'Submit Offer',
-
       AppText.pleaseFillAllFields: 'Please fill all the fields',
       AppText.passwordsDoNotMatch: 'Password and Confirm Password do not match',
       AppText.otpSentToMail: 'OTP has been sent to your mail',
@@ -202,7 +159,6 @@ class AppTranslations extends Translations {
       AppText.addressMinLength: 'Address must be at least 10 characters.',
       AppText.zipCodeRequired: 'ZIP Code is required.',
       AppText.invalidZipCode: 'Invalid ZIP Code format.',
-
       AppText.otpResentSuccess: 'OTP resent successfully',
       AppText.failedToResendOtp: 'Failed to resend OTP',
       AppText.requestTimedOut: 'Request timed out. Please try again.',
@@ -216,7 +172,6 @@ class AppTranslations extends Translations {
       AppText.emailVerificationSuccess:
           'Email verification has been successful',
       AppText.errorVerifyingOtp: 'An error occurred during OTP verification',
-
       AppText.selectServices: 'Select Category',
       AppText.locationServicesDisabled: 'Location services are disabled',
       AppText.locationPermissionDenied: 'Location permission denied',
@@ -236,7 +191,6 @@ class AppTranslations extends Translations {
       AppText.passwordChangedSuccess: 'Password changed successfully!',
       AppText.failedToResetPassword: 'Failed to reset password',
       AppText.errorResettingPassword: 'An error occurred. Please try again',
-
       AppText.pleaseEnterEmailAndPassword: 'Please enter the email & password',
       AppText.passwordNotMatch: 'Password does not match',
       AppText.userNotExist: 'User does not exist',
@@ -245,14 +199,12 @@ class AppTranslations extends Translations {
       AppText.updateStoreLocation: 'Please update store location',
       AppText.invalidUserType: 'Invalid user type',
       AppText.errorDuringLogin: 'An error occurred during login',
-
       AppText.oldAndNewPasswordSame:
           'Your old and new password are the same. Change password',
       AppText.passwordUpdatedSuccess: 'Password updated successfully',
       AppText.failedToUpdatePassword: 'Failed to update password',
       AppText.errorChangingPassword:
           'An error occurred while changing password',
-
       AppText.createPost: "Create Post",
       AppText.postInformation: "Post Information",
       AppText.enterProductName: "Enter Product Name",
@@ -262,12 +214,10 @@ class AppTranslations extends Translations {
       AppText.uploadImage: "Upload Image",
       AppText.photo: "Photo",
       AppText.post: "Post",
-
       AppText.invalidFileType: 'Invalid file type: %s',
       AppText.postCreatedSuccess: 'Post created successfully',
       AppText.failedToCreatePost: 'Failed to create post',
       AppText.errorCreatingPost: 'An error occurred while creating post',
-
       AppText.sellerReviewTitle: 'Seller Review',
       AppText.sellerLabel: 'Seller',
       AppText.sellerExperienceQuestion: 'How was Seller Experience with you?',
@@ -281,26 +231,91 @@ class AppTranslations extends Translations {
       AppText.alreadyRatedUser: 'You have already rated this user',
       AppText.errorOccurred: 'An error occurred',
       AppText.failedReview: "Failed to Review submit",
-
       AppText.noSellerList: 'No Seller List available',
       AppText.noCommentsFound: 'No comments found',
       AppText.unknownUser: 'Unknown User',
       AppText.offerSentSuccessfully: 'Offer Has been Sent Successfully',
       AppText.failedToSendOffer: 'Failed to send Offer',
-
       AppText.noProfileAvailbe: "No Profile Data Available",
       AppText.nameError: "Name cannot be empty.",
-
       AppText.updateProfile: "Name has beed update Successfully",
       AppText.failedProfile: "Failed to update name",
       AppText.updateImage: "Profile Image has beed update Successfully",
       AppText.failedImage: "Failed to update profile Image",
       AppText.markaSRead: "Notification has been Mark as Read Successfully",
       AppText.failedMark: "Failed to mark as read",
-
-      /// Message
       AppText.typeMessage: 'Type a message...',
       AppText.image: 'Image',
+      AppText.accpetTerms: "Please accept terms and conditions",
+      AppText.agree: "I agree to the",
+      AppText.terms: "Terms",
+      AppText.and: "and",
+      AppText.termsAndConditions: 'Terms of Subscription and Use',
+      AppText.privacyPolicy: 'Privacy Policy for Al Sultan Application',
+      AppText.termsAndConditionsTitle: 'Terms of Subscription and Use',
+      AppText.intermediaryRoleOnlyTitle: 'Intermediary Role Only',
+      AppText.financialTransactionsTitle: 'Financial Transactions',
+      AppText.medicalProductsTitle: 'Medical Products and Pharmaceuticals',
+      AppText.productQualityTitle: 'Product Quality and Compliance',
+      AppText.registrationTitle: 'Registration and User Data',
+      AppText.notificationsTitle: 'Notifications',
+      AppText.userCommunicationTitle: 'User Communication',
+      AppText.accountSuspensionTitle: 'Account Suspension or Cancellation',
+      AppText.legalDisclaimerTitle: 'Legal Disclaimer',
+      AppText.termsAndConditionsDescription:
+          'The "Al Sultan" application is an electronic platform that aims to facilitate the process of searching for products and services for buyers and enable sellers to view and respond to buyer requests.\nThe platform does not intervene in completing the sale or purchase transactions between the parties and operates purely as an information intermediary.',
+      AppText.financialTransactionsDescription:
+          'The application does not provide any payment gateway or method, and it assumes no financial responsibility regarding the price, delivery, or any form of payment.\nAll payment, delivery, and negotiations are conducted outside the platform and are the full responsibility of the buyer and seller.',
+      AppText.medicalProductsDescription:
+          'In the event that the requested product is pharmaceutical or medical, the seller or pharmacist must ensure the product is dispensed only based on a valid and approved medical prescription, in accordance with local regulations.\nThe platform is not responsible for any violations of health regulations or for the sale of medications without prescriptions.',
+      AppText.productQualityDescription:
+          'The seller is fully responsible for the quality of the product or service offered, and for ensuring it matches the description, images, and any attached files.\nAl Sultan application does not provide any explicit or implicit guarantees regarding product quality or information accuracy, nor does it guarantee the credibility of either party.',
+      AppText.registrationDescription:
+          'Users (both buyers and sellers) must submit accurate and complete information, including full name, mobile number, email, address, and GPS-based location.\nThe platform reserves the right to request additional documents, particularly from sellers, to verify business identity or legality.',
+      AppText.notificationsDescription:
+          'Sellers will receive automatic alerts when new requests are posted in their selected category.\nSellers may respond by marking items as “Available” and providing price and specifications.',
+      AppText.userCommunicationDescription:
+          'Buyers and sellers may communicate directly via the app’s internal contact tools, including phone or email buttons.\nThe platform does not intervene in any communication or negotiation between the parties.',
+      AppText.accountSuspensionDescription:
+          'The platform reserves the right to suspend or cancel any account if the user:\n⁃ Provides false or misleading information.\n⁃ Misuses the app or violates its terms.\n⁃ Engages in any unlawful or prohibited activity.',
+      AppText.legalDisclaimerDescription:
+          'The platform is not a party to any dispute between buyer and seller.\nAl Sultan holds no legal or financial liability for misuse, for the quality of sold products, or for fulfillment of agreements made outside the platform.',
+      AppText.introductionTitle: 'Introduction',
+      AppText.informationCollectionTitle: 'Information We Collect',
+      AppText.informationUseTitle: 'How We Use Your Information',
+      AppText.informationSharingTitle: 'Information Sharing and Disclosure',
+      AppText.dataStorageTitle: 'Data Storage and Security',
+      AppText.userResponsibilitiesTitle: 'User Responsibilities',
+      AppText.noFinancialDataTitle: 'No Financial Data Collection',
+      AppText.userRightsTitle: 'User Rights',
+      AppText.accountSuspensionPrivacyTitle: 'Account Suspension or Termination',
+      AppText.noLiabilityTitle: 'No Liability for User Interactions',
+      AppText.policyChangesTitle: 'Changes to This Privacy Policy',
+      AppText.contactUsTitle: 'Contact Us',
+      AppText.introductionDescription:
+          'Al Sultan is committed to protecting the privacy and security of our users\' personal information. This Privacy Policy outlines how we collect, use, store, and protect the data provided by users (buyers and sellers) on the Al Sultan platform, in accordance with the Terms of Subscription and Use.',
+      AppText.informationCollectionDescription:
+          'Personal Information: Full name, mobile number, email address, physical address, and GPS-based location, as provided during registration.\nBusiness Information: For sellers, additional documents may be requested to verify business identity or legality.\nUser Activity: Information related to posted requests, responses (e.g., marking items as “Available,” price, and specifications), and communications conducted via the app’s internal contact tools (phone or email buttons).\nTechnical Data: Device information, IP address, and usage data to improve platform performance and user experience.',
+      AppText.informationUseDescription:
+          'Facilitate the connection between buyers and sellers for product and service requests.\nSend automatic notifications to sellers about new requests in their selected categories.\nEnable direct communication between buyers and sellers through the app’s contact tools.\nVerify user identity and ensure compliance with platform policies, particularly for sellers.\nImprove and optimize the platform’s functionality and user experience.',
+      AppText.informationSharingDescription:
+          'No Third-Party Involvement: Al Sultan operates as an intermediary platform and does not share user information with third parties for sales, purchases, or financial transactions, as all such activities occur outside the platform.\nUser-to-User Communication: Buyers and sellers may share information directly via the app’s internal contact tools. Al Sultan does not intervene in or monitor these communications.\nLegal Compliance: We may disclose user information if required by law or to comply with legal processes, such as responding to court orders or regulatory authorities.',
+      AppText.dataStorageDescription:
+          'Storage: User data is stored securely on our servers and is accessible only to authorized personnel for platform operations.\nSecurity Measures: We implement industry-standard security measures to protect user data from unauthorized access, alteration, or disclosure. However, no system is completely secure, and users share information at their own risk.\nRetention: User data is retained only for as long as necessary to fulfill the purposes outlined in this policy or as required by law.',
+      AppText.userResponsibilitiesDescription:
+          'Accuracy of Information: Users are responsible for providing accurate and complete information during registration, including full name, mobile number, email, address, and GPS-based location.\nAccount Security: Users must safeguard their account credentials and report any unauthorized access to Al Sultan immediately.\nCompliance with Regulations: Sellers offering pharmaceutical or medical products must ensure compliance with local regulations, including dispensing products only with valid prescriptions. Al Sultan is not responsible for any violations.',
+      AppText.noFinancialDataDescription:
+          'As outlined in the Terms of Subscription and Use, Al Sultan does not provide payment gateways or collect financial information. All payment-related activities occur outside the platform and are the sole responsibility of the buyer and seller.',
+      AppText.userRightsDescription:
+          'Access and Correction: Users may access and update their personal information through the app’s settings or by contacting Al Sultan support.\nAccount Deletion: Users may request account deletion, subject to verification. Upon deletion, all associated data will be removed, except as required by law.\nOpt-Out of Notifications: Sellers may adjust notification settings to stop receiving alerts for new requests.',
+      AppText.accountSuspensionPrivacyDescription:
+          'Al Sultan reserves the right to suspend or terminate accounts if users:\n⁃ Provide false or misleading information.\n⁃ Misuse the platform or violate its terms or this Privacy Policy.\n⁃ Engage in unlawful or prohibited activities.\n⁃ Upon suspension or termination, access to user data may be restricted, and data may be retained only as required by law.',
+      AppText.noLiabilityDescription:
+          'Al Sultan is not a party to disputes between buyers and sellers and holds no responsibility for the quality of products, accuracy of information, or agreements made outside the platform. Users are solely responsible for their interactions and transactions.',
+      AppText.policyChangesDescription:
+          'Al Sultan may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. Users will be notified of significant changes via the app or email. Continued use of the platform after such changes constitutes acceptance of the updated policy.',
+      AppText.contactUsDescription:
+          'For questions or concerns about this Privacy Policy, please contact us via the app’s support feature or at alsultan@gmail.com.',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -329,23 +344,17 @@ class AppTranslations extends Translations {
       AppText.enterPassword: "أدخل كلمة مرورك",
       AppText.remember: "تذكرني",
       AppText.forget: "نسيت كلمة المرور",
-
-      ///
       AppText.confirm: "تأكيد",
       AppText.buyerSingUpTitle: "أنشئ حساب المشتري",
       AppText.sellerSingUpTitle: "أنشئ حساب البائع",
       AppText.haveAccount: "هل لديك حساب بالفعل؟",
       AppText.name: "الاسم",
-
-      /// otp
       AppText.otpVerification: "التحقق من كلمة المرور لمرة واحدة",
       AppText.otpTitle:
           "لقد أرسلنا رمز تحقق مكونًا من 6 أرقام إلى بريدك الإلكتروني. أدخله أدناه لتأكيد حسابك",
       AppText.enterOtp: "أدخل كلمة المرور لمرة واحدة",
       AppText.send: "أرسل مرة أخرى",
       AppText.rememberPassword: "تذكر كلمة المرور؟",
-
-      /// location
       AppText.addLocation: "تفاصيل المتجر",
       AppText.locationSubTitle: "يرجى إدخال تفاصيل متجرك أو عملك",
       AppText.selectLocation: "حدد موقعك",
@@ -354,19 +363,13 @@ class AppTranslations extends Translations {
       AppText.productCategory: "فئة المنتج",
       AppText.enterbusinessName: "أدخل اسم عملك",
       AppText.selectproductCategory: "اختر فئة المنتج الخاص بك",
-
-      /// reset Password
       AppText.resetPassword: "إعادة تعيين كلمة المرور",
       AppText.resetPasswordTitle:
           "أدخل كلمة المرور الجديدة أدناه. تأكد من أنها قوية وآمنة",
       AppText.resetPasswordButton: 'إعادة تعيين كلمة المرور',
-
-      /// verificaiton
       AppText.receiveCode: 'لم تستلم الرمز؟',
       AppText.requestAgain: 'طلب مرة أخرى',
       AppText.resendCode: 'إعادة إرسال الرمز في',
-
-      /// Product Category
       AppText.electronics: "إلكترونيات",
       AppText.food: "أطعمة وبقالة",
       AppText.clothing: "ملابس وأحذية",
@@ -377,57 +380,37 @@ class AppTranslations extends Translations {
       AppText.construction: "إنشاءات ومعدات",
       AppText.pharmacy: "صيدليات ولوازم طبية",
       AppText.logistics: 'الخدمات اللوجستية والخدمات',
-
-      /// Nav Bar
       AppText.homeNav: "الرئيسية",
       AppText.posts: "منشوراتي",
       AppText.chat: "دردشة",
       AppText.profile: "الملف الشخصي",
-
-      /// profile
       AppText.language: "اللغة",
       AppText.passwordManager: "مدير كلمات المرور",
-      AppText.help: "مركز المساعدة",
+      AppText.help: "الشروط والأحكام",
       AppText.policy: "سياسة الخصوصية",
       AppText.delete: "حذف الحساب",
       AppText.logOut: "تسجيل الخروج",
       AppText.subcription: 'الاشتراك',
-
-      ///logout
       AppText.yes: ' نعم، تسجيل الخروج',
       AppText.cancel: 'إلغاء',
       AppText.areYou: ' هل أنت متأكد من رغبتك في تسجيل الخروج؟',
-
-      /// Delete
       AppText.yesDelete: ' نعم، حذف',
       AppText.areDelete: ' هل أنت متأكد من رغبتك في حذف الحساب؟',
       AppText.saveChanges: 'حفظ التغيير',
       AppText.languageSuccessful: 'تم تغيير اللغة بنجاح',
       AppText.new1: 'جديد',
       AppText.current: 'حاضِر',
-
-      /// chat
       AppText.messages: "صندوق الوارد",
-
-      /// help
-      AppText.helpCenter:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut Labore et dolore magna aliqua. إننا لا نسمح إلا بالحد الأدنى من النشاط الذي نمارسه من خلال العمل، ولا نتركه بعيدًا عن أي شيء يترتب على ذلك.',
-
-      /// Subscription
       AppText.subscribe: "يشترك",
       AppText.month: "شهر واحد",
       AppText.year: "سنة واحدة",
       AppText.monthly: "يتم دفع الفاتورة شهريًا",
       AppText.yearly: "يتم الفوترة سنويًا",
       AppText.access: "الوصول الكامل إلى الطقوس والتأملات والرحلات",
-
-      /// Seller Home Screen
       AppText.recentPost: 'آخر المشاركات',
       AppText.productName: 'اسم المنتج',
       AppText.brand: 'ماركة',
       AppText.address: 'عنوان',
-
-      /// Post
       AppText.postDetail: 'تفاصيل المنشور',
       AppText.buyerName: 'اسم المشتري',
       AppText.category: 'فئة',
@@ -438,36 +421,25 @@ class AppTranslations extends Translations {
       AppText.distance: 'مسافة',
       AppText.enterComment: 'الرجاء إدخال العرض',
       AppText.sameBrand: 'نفس العلامة التجارية',
-
-      /// Buyer Home Screen
       AppText.categories: 'فئات',
       AppText.userGuideline: 'دليل المستخدم',
       AppText.homeScreenTitle:
           'في تطبيق السوق هذا، يبدأ المشترون عملية الشراء بإرسال طلب، واختيار فئة المنتج المطلوبة من قائمة منسدلة تتضمن خيارات مثل الإلكترونيات، والمواد الغذائية، والأدوية، وغيرها. يُنشر الطلب بعد ذلك ويُتاح للبائعين المعنيين، الذين يتلقون إشعارًا ويتمكنون من تصفح الطلبات النشطة. يُقدم البائعون المهتمون عروضًا تتضمن معلومات مفصلة، ​​والأسعار، والتوافر. يُسهّل التطبيق التواصل الجغرافي باستخدام أدوات مثل خرائط جوجل، مما يسمح للمشترين بتقييم العروض بناءً على السعر، والجودة، وتقييمات البائع، والموقع. بمجرد اختيار المشتري لعرض ما، تتم معالجة الدفع الآمن من خلال التطبيق، مع إمكانية الدفع في الموقع إذا كان البائع مشتركًا. يتولى البائعون عملية التسليم، ويوفر التطبيق تحديثات فورية للشحن. بعد إتمام عملية الشراء، يمكن لكلا الطرفين ترك تقييماتهم وملاحظاتهم، مما يعزز الثقة ويعزز موثوقية المنصة.',
-
-      /// Buyer Post
       AppText.closePost: 'إغلاق المنشور',
       AppText.comments: 'العروض',
       AppText.sendMessage: 'إرسال رسالة',
-
-      /// Seller Detail
       AppText.sellerDetails: "تفاصيل البائع",
       AppText.sellerTitle: "بائع",
       AppText.shopName: "اسم المتجر",
-
-      /// Notification
       AppText.notifications: 'إشعار',
       AppText.yesterday: 'أمس',
       AppText.noNotifications: 'لا توجد إشعارات متاحة',
       AppText.hour: 'ساعة',
       AppText.newNotifications: 'الإشعارات الجديدة',
       AppText.notificationRead: 'تم وضع علامة على الإشعار كمقروء',
-
-      /// AppSnackBar
       AppText.error: 'خطأ',
       AppText.success: 'نجاح',
       AppText.submitOffer: 'إرسال العرض',
-
       AppText.pleaseFillAllFields: 'يرجى ملء جميع الحقول',
       AppText.passwordsDoNotMatch:
           'كلمة المرور وتأكيد كلمة المرور غير متطابقتين',
@@ -475,6 +447,7 @@ class AppTranslations extends Translations {
       AppText.failedToCreateAccount: 'فشل في إنشاء الحساب',
       AppText.registrationError:
           'حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.',
+      AppText.emailExist: 'عنوان البريد الإلكترونى هذا مسجل بالفعل',
       AppText.emailRequired: 'البريد الإلكتروني مطلوب.',
       AppText.invalidEmailAddress: 'عنوان بريد إلكتروني غير صالح.',
       AppText.passwordRequired: 'كلمة المرور مطلوبة.',
@@ -500,8 +473,6 @@ class AppTranslations extends Translations {
           'يجب أن يكون العنوان مكونًا من 10 أحرف على الأقل.',
       AppText.zipCodeRequired: 'الرمز البريدي مطلوب.',
       AppText.invalidZipCode: 'تنسيق الرمز البريدي غير صالح.',
-      AppText.emailExist: 'عنوان البريد الإلكترونى هذا مسجل بالفعل',
-
       AppText.otpResentSuccess: 'تم إعادة إرسال رمز التحقق بنجاح',
       AppText.failedToResendOtp: 'فشل في إعادة إرسال رمز التحقق',
       AppText.requestTimedOut: 'انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.',
@@ -514,7 +485,6 @@ class AppTranslations extends Translations {
       AppText.failedToRetrieveAccessToken: 'فشل في استرداد رمز الوصول',
       AppText.emailVerificationSuccess: 'تم التحقق من البريد الإلكتروني بنجاح',
       AppText.errorVerifyingOtp: 'حدث خطأ أثناء التحقق من رمز التحقق',
-
       AppText.selectServices: 'اختر الفئة',
       AppText.locationServicesDisabled: 'خدمات الموقع معطلة',
       AppText.locationPermissionDenied: 'تم رفض إذن الموقع',
@@ -533,7 +503,6 @@ class AppTranslations extends Translations {
       AppText.passwordChangedSuccess: 'تم تغيير كلمة المرور بنجاح!',
       AppText.failedToResetPassword: 'فشل في إعادة تعيين كلمة المرور',
       AppText.errorResettingPassword: 'حدث خطأ. يرجى المحاولة مرة أخرى',
-
       AppText.pleaseEnterEmailAndPassword:
           'يرجى إدخال البريد الإلكتروني وكلمة المرور',
       AppText.passwordNotMatch: 'كلمة المرور غير متطابقة',
@@ -543,13 +512,11 @@ class AppTranslations extends Translations {
       AppText.updateStoreLocation: 'يرجى تحديث موقع المتجر',
       AppText.invalidUserType: 'نوع المستخدم غير صالح',
       AppText.errorDuringLogin: 'حدث خطأ أثناء تسجيل الدخول',
-
       AppText.oldAndNewPasswordSame:
           'كلمة المرور القديمة والجديدة متطابقتان. قم بتغيير كلمة المرور',
       AppText.passwordUpdatedSuccess: 'تم تحديث كلمة المرور بنجاح',
       AppText.failedToUpdatePassword: 'فشل في تحديث كلمة المرور',
       AppText.errorChangingPassword: 'حدث خطأ أثناء تغيير كلمة المرور',
-
       AppText.createPost: "إنشاء منشور",
       AppText.postInformation: "معلومات النشر",
       AppText.enterProductName: "أدخل اسم المنتج",
@@ -559,12 +526,10 @@ class AppTranslations extends Translations {
       AppText.uploadImage: "رفع صورة",
       AppText.photo: "الصورة",
       AppText.post: "بريد",
-
       AppText.invalidFileType: 'نوع الملف غير صالح: %s',
       AppText.postCreatedSuccess: 'تم إنشاء المنشور بنجاح',
       AppText.failedToCreatePost: 'فشل في إنشاء المنشور',
       AppText.errorCreatingPost: 'حدث خطأ أثناء إنشاء المنشور',
-
       AppText.sellerReviewTitle: 'مراجعة البائع',
       AppText.sellerLabel: 'البائع',
       AppText.sellerExperienceQuestion: 'كيف كانت تجربتك مع البائع؟',
@@ -578,13 +543,11 @@ class AppTranslations extends Translations {
       AppText.alreadyRatedUser: 'لقد قمت بالفعل بتقييم هذا المستخدم',
       AppText.errorOccurred: 'حدث خطأ',
       AppText.failedReview: "فشل في مراجعة الإرسال",
-
       AppText.noSellerList: 'لا توجد قائمة بائعين متاحة',
       AppText.noCommentsFound: 'لا توجد تعليقات',
       AppText.unknownUser: 'مستخدم غير معروف',
       AppText.offerSentSuccessfully: 'تم إرسال العرض بنجاح',
       AppText.failedToSendOffer: 'فشل في إرسال العرض',
-
       AppText.noProfileAvailbe: "لا توجد بيانات ملف تعريف متاحة",
       AppText.nameError: "لا يمكن أن يكون الإسم فارغًا.",
       AppText.updateProfile: "تم تحديث الاسم بنجاح",
@@ -593,10 +556,79 @@ class AppTranslations extends Translations {
       AppText.failedImage: "فشل تحديث صورة الملف الشخصي",
       AppText.markaSRead: "تم وضع علامة مقروءة على الإشعار بنجاح",
       AppText.failedMark: "فشل وضع علامة مقروءة",
-
-      /// Message
       AppText.typeMessage: 'اكتب رسالة...',
       AppText.image: 'صورة',
+      AppText.accpetTerms: "الرجاء قبول الشروط والأحكام",
+      AppText.agree: "أوافق على",
+      AppText.terms: "الشروط",
+      AppText.and: "و",
+      AppText.termsAndConditions: 'شروط الاشتراك والاستخدام',
+      AppText.privacyPolicy: 'سياسة الخصوصية لتطبيق السلطان',
+      AppText.termsAndConditionsTitle: 'شروط الاشتراك والاستخدام',
+      AppText.intermediaryRoleOnlyTitle: 'دور الوسيط فقط',
+      AppText.financialTransactionsTitle: 'المعاملات المالية',
+      AppText.medicalProductsTitle: 'المنتجات الطبية والصيدلانية',
+      AppText.productQualityTitle: 'جودة المنتج والامتثال',
+      AppText.registrationTitle: 'التسجيل وبيانات المستخدم',
+      AppText.notificationsTitle: 'الإشعارات',
+      AppText.userCommunicationTitle: 'تواصل المستخدم',
+      AppText.accountSuspensionTitle: 'تعليق أو إلغاء الحساب',
+      AppText.legalDisclaimerTitle: 'إخلاء المسؤولية القانونية',
+      AppText.termsAndConditionsDescription:
+          'تطبيق "السلطان" هو منصة إلكترونية تهدف إلى تسهيل عملية البحث عن المنتجات والخدمات للمشترين وتمكين البائعين من عرض الطلبات والرد عليها.\nالمنصة لا تتدخل في إتمام معاملات البيع أو الشراء بين الأطراف وتعمل فقط كوسيط معلومات.',
+      AppText.financialTransactionsDescription:
+          'التطبيق لا يوفر أي بوابة دفع أو طريقة دفع، ولا يتحمل أي مسؤولية مالية بخصوص السعر أو التسليم أو أي شكل من أشكال الدفع.\nجميع عمليات الدفع والتسليم والتفاوض تتم خارج المنصة وتكون مسؤولية المشتري والبائع بالكامل.',
+      AppText.medicalProductsDescription:
+          'في حال كان المنتج المطلوب صيدلانيًا أو طبيًا، يجب على البائع أو الصيدلي التأكد من صرف المنتج بناءً على وصفة طبية صالحة ومعتمدة، وفقًا للوائح المحلية.\nالمنصة غير مسؤولة عن أي انتهاكات للوائح الصحية أو بيع الأدوية بدون وصفات طبية.',
+      AppText.productQualityDescription:
+          'البائع مسؤول بالكامل عن جودة المنتج أو الخدمة المقدمة، وعن التأكد من تطابقها مع الوصف والصور وأي ملفات مرفقة.\nتطبيق السلطان لا يقدم أي ضمانات صريحة أو ضمنية بخصوص جودة المنتج أو دقة المعلومات، ولا يضمن مصداقية أي من الطرفين.',
+      AppText.registrationDescription:
+          'يجب على المستخدمين (المشترين والبائعين) تقديم معلومات دقيقة وكاملة، بما في ذلك الاسم الكامل ورقم الهاتف والبريد الإلكتروني والعنوان وموقع GPS.\nتحتفظ المنصة بالحق في طلب وثائق إضافية، خاصة من البائعين، للتحقق من هوية العمل أو شرعيته.',
+      AppText.notificationsDescription:
+          'سيتلقى البائعون تنبيهات تلقائية عند نشر طلبات جديدة في الفئة التي اختاروها.\nيمكن للبائعين الرد عن طريق وضع علامة "متوفر" على العناصر وتقديم السعر والمواصفات.',
+      AppText.userCommunicationDescription:
+          'يمكن للمشترين والبائعين التواصل مباشرة عبر أدوات الاتصال الداخلية في التطبيق، بما في ذلك أزرار الهاتف أو البريد الإلكتروني.\nالمنصة لا تتدخل في أي تواصل أو تفاوض بين الأطراف.',
+      AppText.accountSuspensionDescription:
+          'تحتفظ المنصة بالحق في تعليق أو إلغاء أي حساب إذا قام المستخدم:\n⁃ بتقديم معلومات خاطئة أو مضللة.\n⁃ بإساءة استخدام التطبيق أو انتهاك شروطه.\n⁃ بالانخراط في أي نشاط غير قانوني أو محظور.',
+      AppText.legalDisclaimerDescription:
+          'المنصة ليست طرفًا في أي نزاع بين المشتري والبائع.\nالسلطان لا يتحمل أي مسؤولية قانونية أو مالية عن سوء الاستخدام، أو جودة المنتجات المباعة، أو تنفيذ الاتفاقيات التي تتم خارج المنصة.',
+      AppText.introductionTitle: 'مقدمة',
+      AppText.informationCollectionTitle: 'المعلومات التي نجمعها',
+      AppText.informationUseTitle: 'كيفية استخدامنا لمعلوماتك',
+      AppText.informationSharingTitle: 'مشاركة المعلومات والكشف عنها',
+      AppText.dataStorageTitle: 'تخزين البيانات والأمان',
+      AppText.userResponsibilitiesTitle: 'مسؤوليات المستخدم',
+      AppText.noFinancialDataTitle: 'عدم جمع البيانات المالية',
+      AppText.userRightsTitle: 'حقوق المستخدم',
+      AppText.accountSuspensionPrivacyTitle: 'تعليق أو إنهاء الحساب',
+      AppText.noLiabilityTitle: 'عدم المسؤولية عن تفاعلات المستخدم',
+      AppText.policyChangesTitle: 'التغييرات على سياسة الخصوصية هذه',
+      AppText.contactUsTitle: 'اتصل بنا',
+      AppText.introductionDescription:
+          'السلطان ملتزم بحماية خصوصية وأمان المعلومات الشخصية لمستخدمينا. توضح سياسة الخصوصية هذه كيفية جمعنا واستخدامنا وتخزيننا وحمايتنا للبيانات التي يقدمها المستخدمون (المشترون والبائعون) على منصة السلطان، وفقًا لشروط الاشتراك والاستخدام.',
+      AppText.informationCollectionDescription:
+          'المعلومات الشخصية: الاسم الكامل، رقم الهاتف، عنوان البريد الإلكتروني، العنوان الفعلي، وموقع GPS، كما يتم تقديمها أثناء التسجيل.\nمعلومات الأعمال: بالنسبة للبائعين، قد يتم طلب وثائق إضافية للتحقق من هوية الأعمال أو شرعيتها.\nنشاط المستخدم: المعلومات المتعلقة بالطلبات المنشورة، والردود (مثل وضع علامة "متوفر"، والسعر، والمواصفات)، والتواصل الذي يتم عبر أدوات الاتصال الداخلية في التطبيق (أزرار الهاتف أو البريد الإلكتروني).\nالبيانات التقنية: معلومات الجهاز، عنوان IP، وبيانات الاستخدام لتحسين أداء المنصة وتجربة المستخدم.',
+      AppText.informationUseDescription:
+          'تسهيل الاتصال بين المشترين والبائعين لطلبات المنتجات والخدمات.\nإرسال إشعارات تلقائية للبائعين حول الطلبات الجديدة في الفئات التي اختاروها.\nتمكين التواصل المباشر بين المشترين والبائعين من خلال أدوات الاتصال في التطبيق.\nالتحقق من هوية المستخدم والتأكد من الامتثال لسياسات المنصة، خاصة بالنسبة للبائعين.\nتحسين وتطوير وظائف المنصة وتجربة المستخدم.',
+      AppText.informationSharingDescription:
+          'عدم إشراك أطراف ثالثة: يعمل السلطان كمنصة وسيطة ولا يشارك معلومات المستخدم مع أطراف ثالثة لأغراض البيع أو الشراء أو المعاملات المالية، حيث تتم جميع هذه الأنشطة خارج المنصة.\nتواصل بين المستخدمين: يمكن للمشترين والبائعين مشاركة المعلومات مباشرة عبر أدوات الاتصال الداخلية في التطبيق. لا يتدخل السلطان أو يراقب هذه الاتصالات.\nالامتثال القانوني: قد نكشف عن معلومات المستخدم إذا اقتضى الأمر القانون أو للامتثال للإجراءات القانونية، مثل الرد على أوامر المحكمة أو السلطات التنظيمية.',
+      AppText.dataStorageDescription:
+          'التخزين: يتم تخزين بيانات المستخدم بشكل آمن على خوادمنا ولا يمكن الوصول إليها إلا من قبل الأفراد المخولين لعمليات المنصة.\nإجراءات الأمان: ننفذ تدابير أمان قياسية في الصناعة لحماية بيانات المستخدم من الوصول غير المصرح به أو التغيير أو الكشف عنها. ومع ذلك، لا يوجد نظام آمن تمامًا، ويشارك المستخدمون المعلومات على مسؤوليتهم الخاصة.\nالاحتفاظ: يتم الاحتفاظ ببيانات المستخدم فقط طالما كان ذلك ضروريًا لتحقيق الأغراض الموضحة في هذه السياسة أو حسب ما يقتضيه القانون.',
+      AppText.userResponsibilitiesDescription:
+          'دقة المعلومات: المستخدمون مسؤولون عن تقديم معلومات دقيقة وكاملة أثناء التسجيل، بما في ذلك الاسم الكامل، رقم الهاتف، البريد الإلكتروني، العنوان، وموقع GPS.\nأمان الحساب: يجب على المستخدمين حماية بيانات تسجيل الدخول الخاصة بهم والإبلاغ عن أي وصول غير مصرح به إلى السلطان على الفور.\nالامتثال للوائح: يجب على البائعين الذين يقدمون منتجات صيدلانية أو طبية التأكد من الامتثال للوائح المحلية، بما في ذلك صرف المنتجات فقط بوصفات طبية صالحة. السلطان غير مسؤول عن أي انتهاكات.',
+      AppText.noFinancialDataDescription:
+          'كما هو موضح في شروط الاشتراك والاستخدام، لا يوفر السلطان بوابات دفع أو يجمع معلومات مالية. جميع الأنشطة المتعلقة بالدفع تتم خارج المنصة وهي مسؤولية المشتري والبائع فقط.',
+      AppText.userRightsDescription:
+          'الوصول والتصحيح: يمكن للمستخدمين الوصول إلى معلوماتهم الشخصية وتحديثها من خلال إعدادات التطبيق أو عن طريق الاتصال بدعم السلطان.\nحذف الحساب: يمكن للمستخدمين طلب حذف الحساب، مع مراعاة التحقق. عند الحذف، سيتم إزالة جميع البيانات المرتبطة، باستثناء ما يقتضيه القانون.\nإلغاء الاشتراك في الإشعارات: يمكن للبائعين ضبط إعدادات الإشعارات للتوقف عن تلقي تنبيهات الطلبات الجديدة.',
+      AppText.accountSuspensionPrivacyDescription:
+          'يحتفظ السلطان بالحق في تعليق أو إنهاء الحسابات إذا قام المستخدمون:\n⁃ بتقديم معلومات خاطئة أو مضللة.\n⁃ بإساءة استخدام المنصة أو انتهاك شروطها أو سياسة الخصوصية هذه.\n⁃ بالانخراط في أنشطة غير قانونية أو محظورة.\n⁃ عند التعليق أو الإنهاء، قد يتم تقييد الوصول إلى بيانات المستخدم، وقد يتم الاحتفاظ بالبيانات فقط حسب ما يقتضيه القانون.',
+      AppText.noLiabilityDescription:
+          'السلطان ليس طرفًا في النزاعات بين المشترين والبائعين ولا يتحمل أي مسؤولية عن جودة المنتجات أو دقة المعلومات أو الاتفاقيات التي تتم خارج المنصة. المستخدمون مسؤولون بالكامل عن تفاعلاتهم ومعاملاتهم.',
+      AppText.policyChangesDescription:
+          'قد يقوم السلطان بتحديث سياسة الخصوصية هذه بشكل دوري لتعكس التغييرات في ممارساتنا أو المتطلبات القانونية. سيتم إخطار المستخدمين بالتغييرات المهمة عبر التطبيق أو البريد الإلكتروني. يشكل استمرار استخدام المنصة بعد هذه التغييرات قبولًا للسياسة المحدثة.',
+      AppText.contactUsDescription:
+          'للأسئلة أو الاستفسارات حول سياسة الخصوصية هذه، يرجى الاتصال بنا عبر ميزة الدعم في التطبيق أو على alsultan@gmail.com.',
     },
   };
 }
+
