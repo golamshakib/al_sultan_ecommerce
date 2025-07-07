@@ -288,7 +288,8 @@ class AppTranslations extends Translations {
       AppText.userResponsibilitiesTitle: 'User Responsibilities',
       AppText.noFinancialDataTitle: 'No Financial Data Collection',
       AppText.userRightsTitle: 'User Rights',
-      AppText.accountSuspensionPrivacyTitle: 'Account Suspension or Termination',
+      AppText.accountSuspensionPrivacyTitle:
+          'Account Suspension or Termination',
       AppText.noLiabilityTitle: 'No Liability for User Interactions',
       AppText.policyChangesTitle: 'Changes to This Privacy Policy',
       AppText.contactUsTitle: 'Contact Us',
@@ -316,6 +317,8 @@ class AppTranslations extends Translations {
           'Al Sultan may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. Users will be notified of significant changes via the app or email. Continued use of the platform after such changes constitutes acceptance of the updated policy.',
       AppText.contactUsDescription:
           'For questions or concerns about this Privacy Policy, please contact us via the app’s support feature or at alsultan@gmail.com.',
+
+      AppText.incorrectCurrentPassword: 'Incorrect current password',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -628,7 +631,7 @@ class AppTranslations extends Translations {
           'قد يقوم السلطان بتحديث سياسة الخصوصية هذه بشكل دوري لتعكس التغييرات في ممارساتنا أو المتطلبات القانونية. سيتم إخطار المستخدمين بالتغييرات المهمة عبر التطبيق أو البريد الإلكتروني. يشكل استمرار استخدام المنصة بعد هذه التغييرات قبولًا للسياسة المحدثة.',
       AppText.contactUsDescription:
           'للأسئلة أو الاستفسارات حول سياسة الخصوصية هذه، يرجى الاتصال بنا عبر ميزة الدعم في التطبيق أو على alsultan@gmail.com.',
+      AppText.incorrectCurrentPassword: 'كلمة المرور الحالية غير صحيحة',
     },
   };
 }
-

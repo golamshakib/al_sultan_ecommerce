@@ -287,4 +287,5 @@ class AppText {
   static const String noLiabilityDescription = 'noLiabilityDescription';
   static const String policyChangesDescription = 'policyChangesDescription';
   static const String contactUsDescription = 'contactUsDescription';
+  static const String incorrectCurrentPassword = 'incorrectCurrentPassword';
 }

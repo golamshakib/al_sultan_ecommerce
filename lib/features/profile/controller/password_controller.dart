@@ -76,6 +76,8 @@ class PasswordController extends GetxController {
       if (response.isSuccess) {
         Get.back();
         AppSnackBar.showSuccess(AppText.passwordUpdatedSuccess.tr);
+      } else if (response.statusCode == 400) {
+        AppSnackBar.showError(AppText.incorrectCurrentPassword.tr);
       } else {
         AppSnackBar.showError(AppText.failedToUpdatePassword.tr);
       }
