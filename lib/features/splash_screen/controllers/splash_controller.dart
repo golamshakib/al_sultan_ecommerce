@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:al_sultan_ecommerce/features/language/presentation/screen/language_screen.dart';
 import 'package:al_sultan_ecommerce/features/nav_bar/presentation/screens/buyer_nav_bar.dart';
 import 'package:al_sultan_ecommerce/features/nav_bar/presentation/screens/seller_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +8,6 @@ import 'package:get/get.dart';
 
 import '../../../core/services/Auth_service.dart';
 import '../../../core/utils/constants/enums.dart';
-import '../../onboarding/presentation/screens/onboarding_screen.dart';
 
 class SplashController extends GetxController {
   static const _splashDelay = Duration(seconds: 2);
@@ -87,7 +87,7 @@ class SplashController extends GetxController {
 
   void _goToOnboarding() {
     Get.offAll(
-      () => OnboardingScreen(),
+      () => LanguageScreen(),
       transition: Transition.rightToLeftWithFade,
       duration: _transitionDuration,
       curve: _transitionCurve,

@@ -26,22 +26,16 @@ class AppText {
   static const String enterPassword = "enterPassword";
   static const String remember = "remember";
   static const String forget = "forget";
-
-  /// sing up
   static const String confirm = "confirm";
   static const String buyerSingUpTitle = "buyerSingUpTitle";
   static const String sellerSingUpTitle = "sellerSingUpTitle";
   static const String haveAccount = "haveAccount";
   static const String name = "name";
-
-  /// otp
   static const String otpVerification = "otpVerification";
   static const String otpTitle = "otpTitle";
   static const String enterOtp = "enterOtp";
   static const String send = "send";
   static const String rememberPassword = "rememberPassword";
-
-  /// location
   static const String addLocation = "addLocation";
   static const String locationSubTitle = "locationSubTitle";
   static const String selectLocation = "selectLocation";
@@ -50,18 +44,12 @@ class AppText {
   static const String productCategory = 'productCategory';
   static const String enterbusinessName = 'enterbusinessName';
   static const String selectproductCategory = 'selectproductCategory';
-
-  /// reset password
   static const String resetPassword = 'resetPassword';
   static const String resetPasswordButton = 'resetPasswordButton';
   static const String resetPasswordTitle = 'resetPasswordTitle';
-
-  /// verification
   static const String receiveCode = 'receiveCode';
   static const String resendCode = 'resendCode';
   static const String requestAgain = 'requestAgain';
-
-  /// Product Category
   static const String electronics = 'electronics';
   static const String food = 'food';
   static const String clothing = 'clothing';
@@ -72,14 +60,10 @@ class AppText {
   static const String construction = 'construction';
   static const String pharmacy = 'pharmacy';
   static const String logistics = 'logistics';
-
-  /// Nav Bar
   static const String homeNav = 'homeNav';
   static const String posts = 'posts';
   static const String chat = 'chat';
   static const String profile = 'profile';
-
-  /// profile
   static const String language = 'language';
   static const String passwordManager = 'passwordManager';
   static const String help = 'help';
@@ -87,41 +71,26 @@ class AppText {
   static const String delete = 'delete';
   static const String logOut = 'logOut';
   static const String subcription = 'subcription';
-
-  ///logout
   static const String cancel = 'cancel';
   static const String yes = 'yes';
   static const String areYou = 'areYou';
-
-  ///Delete
   static const String areDelete = 'areDelete';
   static const String yesDelete = 'yesDelete';
   static const String saveChanges = 'saveChanges';
   static const String languageSuccessful = 'languageSuccessful';
   static const String current = 'current';
   static const String new1 = 'new1';
-
-  /// chat
   static const String messages = "messages";
-
-  /// Help
-  static const String helpCenter = 'helpCenter';
-
-  /// Subscription
   static const String subscribe = 'subscribe';
   static const String month = 'month';
   static const String year = 'year';
   static const String monthly = 'monthly';
   static const String yearly = 'yearly';
   static const String access = 'access';
-
-  /// Seller Home Screen
   static const String recentPost = 'recentPost';
   static const String productName = 'productName';
   static const String brand = 'brand';
   static const String address = 'address';
-
-  /// post
   static const String postDetail = 'postDetail';
   static const String buyerName = 'buyerName';
   static const String category = 'category';
@@ -132,44 +101,30 @@ class AppText {
   static const String distance = "distance";
   static const String enterComment = "enterComment";
   static const String sameBrand = "sameBrand";
-
-  /// Buyer Home Screen
   static const String categories = 'categories';
   static const String userGuideline = 'userGuideline';
   static const String homeScreenTitle = 'homeScreenTitle';
-
-  /// Buyer Post
   static const String closePost = "closePost";
   static const String comments = "comments";
   static const String sendMessage = "sendMessage";
-
-  /// Seller Detail
   static const String sellerDetails = "sellerDetails";
   static const String sellerTitle = "sellerTitle";
   static const String shopName = "shopName";
-
-  /// Notification
   static const String notifications = "notifications";
   static const String yesterday = 'yesterday';
   static const String noNotifications = 'noNotifications';
   static const String hour = 'hour';
   static const String newNotifications = 'newNotifications';
   static const String notificationRead = 'notificationRead';
-
-  /// AppSnackBar
   static const String error = 'error';
   static const String success = 'success';
   static const String submitOffer = 'submitOffer';
-
-  /// New strings for SingUpController
   static const String pleaseFillAllFields = 'pleaseFillAllFields';
   static const String passwordsDoNotMatch = 'passwordsDoNotMatch';
   static const String otpSentToMail = 'otpSentToMail';
   static const String failedToCreateAccount = 'failedToCreateAccount';
   static const String registrationError = 'registrationError';
   static const String emailExist = "emailExist";
-
-  /// Validator strings
   static const String emailRequired = 'emailRequired';
   static const String invalidEmailAddress = 'invalidEmailAddress';
   static const String passwordRequired = 'passwordRequired';
@@ -189,8 +144,6 @@ class AppText {
   static const String addressMinLength = 'addressMinLength';
   static const String zipCodeRequired = 'zipCodeRequired';
   static const String invalidZipCode = 'invalidZipCode';
-
-  /// OtpController strings
   static const String otpResentSuccess = 'otpResentSuccess';
   static const String failedToResendOtp = 'failedToResendOtp';
   static const String requestTimedOut = 'requestTimedOut';
@@ -204,8 +157,6 @@ class AppText {
       'failedToRetrieveAccessToken';
   static const String emailVerificationSuccess = 'emailVerificationSuccess';
   static const String errorVerifyingOtp = 'errorVerifyingOtp';
-
-  /// LocationController strings
   static const String selectServices = 'selectServices';
   static const String locationServicesDisabled = 'locationServicesDisabled';
   static const String locationPermissionDenied = 'locationPermissionDenied';
@@ -218,18 +169,12 @@ class AppText {
   static const String storeCreatedSuccess = 'storeCreatedSuccess';
   static const String failedToCreateStore = 'failedToCreateStore';
   static const String errorStoringLocation = 'errorStoringLocation';
-
-  /// ForgetPasswordController strings
   static const String pleaseEnterEmail = 'pleaseEnterEmail';
   static const String emailNotExist = 'emailNotExist';
   static const String errorProcessingRequest = 'errorProcessingRequest';
-
-  /// ResetPasswordController strings
   static const String passwordChangedSuccess = 'passwordChangedSuccess';
   static const String failedToResetPassword = 'failedToResetPassword';
   static const String errorResettingPassword = 'errorResettingPassword';
-
-  /// LoginController strings
   static const String pleaseEnterEmailAndPassword =
       'pleaseEnterEmailAndPassword';
   static const String passwordNotMatch = 'passwordNotMatch';
@@ -239,14 +184,10 @@ class AppText {
   static const String updateStoreLocation = 'updateStoreLocation';
   static const String invalidUserType = 'invalidUserType';
   static const String errorDuringLogin = 'errorDuringLogin';
-
-  /// PasswordController strings
   static const String oldAndNewPasswordSame = 'oldAndNewPasswordSame';
   static const String passwordUpdatedSuccess = 'passwordUpdatedSuccess';
   static const String failedToUpdatePassword = 'failedToUpdatePassword';
   static const String errorChangingPassword = 'errorChangingPassword';
-
-  /// create post
   static const String createPost = 'createPost';
   static const String postInformation = 'postInformation';
   static const String enterProductName = 'enterProductName';
@@ -256,14 +197,10 @@ class AppText {
   static const String uploadImage = 'uploadImage';
   static const String photo = 'photo';
   static const String post = 'post';
-
-  /// CreatePostController strings
   static const String invalidFileType = 'invalidFileType';
   static const String postCreatedSuccess = 'postCreatedSuccess';
   static const String failedToCreatePost = 'failedToCreatePost';
   static const String errorCreatingPost = 'errorCreatingPost';
-
-  /// review
   static const String sellerReviewTitle = 'sellerReviewTitle';
   static const String sellerLabel = 'sellerLabel';
   static const String sellerExperienceQuestion = 'sellerExperienceQuestion';
@@ -277,19 +214,11 @@ class AppText {
   static const String alreadyRatedUser = 'alreadyRatedUser';
   static const String errorOccurred = 'errorOccurred';
   static const String failedReview = "failedReview";
-
-  /// Seller Information
   static const String noSellerList = 'noSellerList';
-
-  /// Comment Screen
   static const String noCommentsFound = 'noCommentsFound';
   static const String unknownUser = 'unknownUser';
-
-  /// Post
   static const String offerSentSuccessfully = 'offerSentSuccessfully';
   static const String failedToSendOffer = 'failedToSendOffer';
-
-  /// Profile
   static const String noProfileAvailbe = "noProfileAvailbe";
   static const String nameError = 'nameError';
   static const String updateProfile = 'updateProfile';
@@ -298,8 +227,64 @@ class AppText {
   static const String failedImage = 'failedImage';
   static const String markaSRead = 'markaSRead';
   static const String failedMark = 'failedMark';
-
-  /// Message
   static const String typeMessage = 'typeMessage';
   static const String image = "image";
+  static const String accpetTerms = "accpetTerms";
+  static const String agree = "agree";
+  static const String terms = "terms";
+  static const String and = "and";
+  static const String termsAndConditions = 'termsAndConditions';
+  static const String privacyPolicy = 'privacyPolicy';
+  static const String termsAndConditionsTitle = 'termsAndConditionsTitle';
+  static const String intermediaryRoleOnlyTitle = 'intermediaryRoleOnlyTitle';
+  static const String financialTransactionsTitle = 'financialTransactionsTitle';
+  static const String medicalProductsTitle = 'medicalProductsTitle';
+  static const String productQualityTitle = 'productQualityTitle';
+  static const String registrationTitle = 'registrationTitle';
+  static const String notificationsTitle = 'notificationsTitle';
+  static const String userCommunicationTitle = 'userCommunicationTitle';
+  static const String accountSuspensionTitle = 'accountSuspensionTitle';
+  static const String legalDisclaimerTitle = 'legalDisclaimerTitle';
+  static const String termsAndConditionsDescription =
+      'termsAndConditionsDescription';
+  static const String financialTransactionsDescription =
+      'financialTransactionsDescription';
+  static const String medicalProductsDescription = 'medicalProductsDescription';
+  static const String productQualityDescription = 'productQualityDescription';
+  static const String registrationDescription = 'registrationDescription';
+  static const String notificationsDescription = 'notificationsDescription';
+  static const String userCommunicationDescription =
+      'userCommunicationDescription';
+  static const String accountSuspensionDescription =
+      'accountSuspensionDescription';
+  static const String legalDisclaimerDescription = 'legalDisclaimerDescription';
+  static const String introductionTitle = 'introductionTitle';
+  static const String informationCollectionTitle = 'informationCollectionTitle';
+  static const String informationUseTitle = 'informationUseTitle';
+  static const String informationSharingTitle = 'informationSharingTitle';
+  static const String dataStorageTitle = 'dataStorageTitle';
+  static const String userResponsibilitiesTitle = 'userResponsibilitiesTitle';
+  static const String noFinancialDataTitle = 'noFinancialDataTitle';
+  static const String userRightsTitle = 'userRightsTitle';
+  static const String accountSuspensionPrivacyTitle =
+      'accountSuspensionPrivacyTitle';
+  static const String noLiabilityTitle = 'noLiabilityTitle';
+  static const String policyChangesTitle = 'policyChangesTitle';
+  static const String contactUsTitle = 'contactUsTitle';
+  static const String introductionDescription = 'introductionDescription';
+  static const String informationCollectionDescription =
+      'informationCollectionDescription';
+  static const String informationUseDescription = 'informationUseDescription';
+  static const String informationSharingDescription =
+      'informationSharingDescription';
+  static const String dataStorageDescription = 'dataStorageDescription';
+  static const String userResponsibilitiesDescription =
+      'userResponsibilitiesDescription';
+  static const String noFinancialDataDescription = 'noFinancialDataDescription';
+  static const String userRightsDescription = 'userRightsDescription';
+  static const String accountSuspensionPrivacyDescription =
+      'accountSuspensionPrivacyDescription';
+  static const String noLiabilityDescription = 'noLiabilityDescription';
+  static const String policyChangesDescription = 'policyChangesDescription';
+  static const String contactUsDescription = 'contactUsDescription';
 }
