@@ -4,7 +4,8 @@ class AppUrls {
   // static const String _baseUrl = 'https://employee-beryl.vercel.app/api/v1';
   // static const String login = '$_baseUrl/auth/login';
 
-  static const String _baseUrl = 'http://168.231.82.17:8601/api/v1';
+  // static const String _baseUrl = 'http://168.231.82.17:8601/api/v1';
+  static const String _baseUrl = 'http://10.0.30.6:8601/api/v1';
 
   /// auth
   static const String login = '$_baseUrl/auth/login';

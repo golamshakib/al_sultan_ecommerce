@@ -5,13 +5,14 @@ import 'package:al_sultan_ecommerce/core/utils/constants/app_sizer.dart';
 import 'package:al_sultan_ecommerce/core/utils/constants/image_path.dart';
 import 'package:al_sultan_ecommerce/features/home/controller/recent_post_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
 import '../../../buyer_post/presentation/screen/buyer_view_comment_sceen.dart';
-import '../../../buyer_post/presentation/screen/close_post_screen.dart';
+// import '../../../buyer_post/presentation/screen/close_post_screen.dart';
 import '../../../language/controller/language_controller.dart';
 import 'create_comment_screen.dart';
 import 'view_comment_screen.dart';
@@ -287,13 +288,19 @@ class SingleRecentPostScreen extends StatelessWidget {
                     title: AppText.viewComment.tr,
                   ),
                   SizedBox(height: 22.h),
-                  CustomButton(
-                    onPressed: () {
-                      Get.to(() => ClosePostScreen(postId: postData.id ?? ''));
-                    },
-                    title: AppText.closePost.tr,
-                    buttonColor: AppColors.white,
-                    buttonTextColor: AppColors.primary,
+                  Obx(
+                    () =>
+                        controller.isLoading.value
+                            ? SpinKitWave(color: AppColors.primary, size: 30.0)
+                            : CustomButton(
+                              onPressed: () {
+                                // Get.to(() => ClosePostScreen(postId: postData.id ?? ''));
+                                controller.closePost(postData.id ?? '');
+                              },
+                              title: AppText.closePost.tr,
+                              buttonColor: AppColors.white,
+                              buttonTextColor: AppColors.primary,
+                            ),
                   ),
                 ],
 

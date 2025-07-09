@@ -288,4 +288,6 @@ class AppText {
   static const String policyChangesDescription = 'policyChangesDescription';
   static const String contactUsDescription = 'contactUsDescription';
   static const String incorrectCurrentPassword = 'incorrectCurrentPassword';
+  static const String failedToClose = 'failedToClose';
+  static const String closePostSuccessful = 'closePostSuccessful';
 }

@@ -319,6 +319,8 @@ class AppTranslations extends Translations {
           'For questions or concerns about this Privacy Policy, please contact us via the app’s support feature or at alsultan@gmail.com.',
 
       AppText.incorrectCurrentPassword: 'Incorrect current password',
+      AppText.failedToClose: "Failed to Close Post",
+      AppText.closePostSuccessful: 'Close Post Successfully',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -632,6 +634,8 @@ class AppTranslations extends Translations {
       AppText.contactUsDescription:
           'للأسئلة أو الاستفسارات حول سياسة الخصوصية هذه، يرجى الاتصال بنا عبر ميزة الدعم في التطبيق أو على alsultan@gmail.com.',
       AppText.incorrectCurrentPassword: 'كلمة المرور الحالية غير صحيحة',
+      AppText.failedToClose: "فشل إغلاق المنشور",
+      AppText.closePostSuccessful: "تم إغلاق المنشور بنجاح",
     },
   };
 }
