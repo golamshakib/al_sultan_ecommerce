@@ -4,7 +4,8 @@ class AppUrls {
   // static const String _baseUrl = 'https://employee-beryl.vercel.app/api/v1';
   // static const String login = '$_baseUrl/auth/login';
 
-  static const String _baseUrl = 'http://168.231.82.17:8601/api/v1';
+  static const String _baseUrl = 'http://102.213.182.126:8601/api/v1';
+  // static const String _baseUrl = 'http://10.0.30.6:8601/api/v1';
 
   /// auth
   static const String login = '$_baseUrl/auth/login';
@@ -41,7 +42,11 @@ class AppUrls {
   static const String chat = "$_baseUrl/chats/getMyChat";
   static const String sendFileMessage = "$_baseUrl/chats/send-file-message";
 
+  /// Payment
+  static const String payments = "$_baseUrl/payments/initiate";
+  static const String confirm = "$_baseUrl/payments/confirm";
+
   /// ws
-  static String socketUrl = "ws://168.231.82.17:8601";
+  static String socketUrl = "ws://102.213.182.126:8601";
   // static String socketUrl = "ws://10.0.20.19:8602";
 }

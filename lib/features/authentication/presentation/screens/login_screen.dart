@@ -48,15 +48,11 @@ class LoginScreen extends StatelessWidget {
                 },
               ),
               SizedBox(height: 60.h),
-              CustomText(
-                text:
-                    "${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr}",
-              ),
+              CustomText(text: AppText.email.tr),
               SizedBox(height: 8.h),
               CustomTextField(
                 controller: controller.emailController,
-                hintText:
-                    "${AppText.enter.tr} ${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr} ${AppText.number.tr} ",
+                hintText: "${AppText.enter.tr} ${AppText.email.tr}",
               ),
               SizedBox(height: 16.h),
               CustomText(text: AppText.password.tr, fontSize: 16.sp),

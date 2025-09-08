@@ -288,7 +288,8 @@ class AppTranslations extends Translations {
       AppText.userResponsibilitiesTitle: 'User Responsibilities',
       AppText.noFinancialDataTitle: 'No Financial Data Collection',
       AppText.userRightsTitle: 'User Rights',
-      AppText.accountSuspensionPrivacyTitle: 'Account Suspension or Termination',
+      AppText.accountSuspensionPrivacyTitle:
+          'Account Suspension or Termination',
       AppText.noLiabilityTitle: 'No Liability for User Interactions',
       AppText.policyChangesTitle: 'Changes to This Privacy Policy',
       AppText.contactUsTitle: 'Contact Us',
@@ -316,6 +317,34 @@ class AppTranslations extends Translations {
           'Al Sultan may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. Users will be notified of significant changes via the app or email. Continued use of the platform after such changes constitutes acceptance of the updated policy.',
       AppText.contactUsDescription:
           'For questions or concerns about this Privacy Policy, please contact us via the app’s support feature or at alsultan@gmail.com.',
+
+      AppText.incorrectCurrentPassword: 'Incorrect current password',
+      AppText.failedToClose: "Failed to Close Post",
+      AppText.closePostSuccessful: 'Close Post Successfully',
+      AppText.paymentList: 'Payment List',
+      AppText.sadad: 'Sadad',
+      AppText.adfali: 'Adfali',
+      AppText.localBankCards: 'Local Bank Cards',
+      AppText.mpgs: 'MPGS',
+      AppText.tLyncService: 'T-Lync Service',
+      AppText.information: 'Information',
+
+      AppText.mobileNumber: 'Mobile Number',
+      AppText.enterMobileNumber: 'Enter Mobile Number',
+      AppText.yearOfBirth: 'Year Of Birth',
+      AppText.enterYearOfBirth: 'Enter Year Of Birth',
+      AppText.payment: 'Payment',
+      AppText.pleaseEnterMobileNumber: 'Please Enter Mobile Number',
+      AppText.pleaseEnterBirth: 'Please Enter Birth',
+      AppText.errorDuringPayment: 'An error occurred during Payment',
+
+      AppText.otpSend: 'OTP has been sent to your mobile number',
+      AppText.otpVerify: 'OTP Verification',
+
+      AppText.otp: "OTP",
+      AppText.enterOTP: "Enter OTP",
+      AppText.pleaseEnterOTP: 'Please Enter OTP',
+      AppText.subsriptionSuccess: 'Transaction completed successfully',
     },
     'ar_AR': {
       AppText.onboradingTitle: "احصل على أفضل تجربة",
@@ -628,7 +657,32 @@ class AppTranslations extends Translations {
           'قد يقوم السلطان بتحديث سياسة الخصوصية هذه بشكل دوري لتعكس التغييرات في ممارساتنا أو المتطلبات القانونية. سيتم إخطار المستخدمين بالتغييرات المهمة عبر التطبيق أو البريد الإلكتروني. يشكل استمرار استخدام المنصة بعد هذه التغييرات قبولًا للسياسة المحدثة.',
       AppText.contactUsDescription:
           'للأسئلة أو الاستفسارات حول سياسة الخصوصية هذه، يرجى الاتصال بنا عبر ميزة الدعم في التطبيق أو على alsultan@gmail.com.',
+      AppText.incorrectCurrentPassword: 'كلمة المرور الحالية غير صحيحة',
+      AppText.failedToClose: "فشل إغلاق المنشور",
+      AppText.closePostSuccessful: "تم إغلاق المنشور بنجاح",
+      AppText.paymentList: 'قائمة الدفع',
+      AppText.sadad: "سداد",
+      AppText.adfali: "أدفالي",
+      AppText.localBankCards: "بطاقات البنوك المحلية",
+      AppText.mpgs: "MPGS",
+      AppText.tLyncService: "خدمة T-Lync",
+      AppText.information: 'المعلومات',
+
+      AppText.mobileNumber: "رقم الجوال",
+      AppText.enterMobileNumber: "أدخل رقم الجوال",
+      AppText.yearOfBirth: "سنة الميلاد",
+      AppText.enterYearOfBirth: "أدخل سنة الميلاد",
+      AppText.payment: "الدفع",
+
+      AppText.pleaseEnterMobileNumber: 'الرجاء إدخال رقم الهاتف المحمول',
+      AppText.pleaseEnterBirth: 'الرجاء إدخال تاريخ الميلاد',
+      AppText.errorDuringPayment: 'حدث خطأ أثناء الدفع',
+      AppText.otpSend: 'تم إرسال كلمة مرور لمرة واحدة إلى رقم هاتفك المحمول',
+      AppText.otpVerify: 'التحقق من كلمة مرور لمرة واحدة',
+      AppText.otp: "كلمة مرور لمرة واحدة",
+      AppText.enterOTP: "أدخل كلمة المرور لمرة واحدة",
+      AppText.pleaseEnterOTP: 'الرجاء إدخال كلمة المرور لمرة واحدة',
+      AppText.subsriptionSuccess: 'تم إتمام المعاملة بنجاح',
     },
   };
 }
-

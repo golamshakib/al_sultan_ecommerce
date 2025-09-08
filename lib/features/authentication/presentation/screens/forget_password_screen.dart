@@ -45,15 +45,11 @@ class ForgetPasswordScreen extends StatelessWidget {
               },
             ),
             SizedBox(height: 60.h),
-            CustomText(
-              text: "${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr}",
-              fontSize: 16.sp,
-            ),
+            CustomText(text: AppText.email.tr, fontSize: 16.sp),
             SizedBox(height: 8.h),
             CustomTextField(
               controller: controller.emailController,
-              hintText:
-                  "${AppText.enter.tr} ${AppText.email.tr} ${AppText.or.tr} ${AppText.phone.tr} ${AppText.number.tr} ",
+              hintText: "${AppText.enter.tr} ${AppText.email.tr}",
             ),
 
             Spacer(),

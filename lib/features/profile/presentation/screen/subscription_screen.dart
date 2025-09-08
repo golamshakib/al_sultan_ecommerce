@@ -7,14 +7,14 @@ import 'package:get/get.dart';
 
 import '../../../../core/common/widgets/custom_app_bar.dart';
 import '../../../../core/utils/constants/app_texts.dart';
-import '../../controller/subscription_controller.dart';
+import '../../../../core/utils/constants/enums.dart';
+import 'payment_list_screen.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final SubscriptionController controller = Get.put(SubscriptionController());
     return Scaffold(
       appBar: CustomAppBar(title: AppText.subcription.tr),
       body: Padding(
@@ -24,16 +24,30 @@ class SubscriptionScreen extends StatelessWidget {
             SizedBox(height: 18.h),
             box(
               mainTitle: AppText.month.tr,
-              subtitle1: '• ${AppText.monthly.tr} \$7.99 USD',
+              subtitle1: '• ${AppText.monthly.tr} LD 7.99',
               subtitle2: '• ${AppText.access.tr}',
-              onPressed: () => controller.selectMonth(),
+              onPressed: () {
+                Get.to(
+                  () => PaymentListScreen(
+                    amount: '7.99',
+                    time: SubscriptionItem.monthly,
+                  ),
+                );
+              },
             ),
             SizedBox(height: 18.h),
             box(
               mainTitle: AppText.year.tr,
-              subtitle1: '• ${AppText.yearly.tr} \$59.99 USD',
+              subtitle1: '• ${AppText.yearly.tr} LD 59.99',
               subtitle2: '• ${AppText.access.tr}',
-              onPressed: () => controller.selectYear(),
+              onPressed: () {
+                Get.to(
+                  () => PaymentListScreen(
+                    amount: '5.99',
+                    time: SubscriptionItem.annual,
+                  ),
+                );
+              },
             ),
           ],
         ),
