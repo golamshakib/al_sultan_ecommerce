@@ -38,3 +38,7 @@ enum StoreCategory {
   // ignore: constant_identifier_names
   LOGISTICS_SERVICES,
 }
+
+enum PaymentType { sadadapi, edfali, localBankCards, mpgs, tLyncService }
+
+enum SubscriptionItem { annual, monthly }
